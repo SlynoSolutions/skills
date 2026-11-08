@@ -26,14 +26,6 @@ Keep a durable decision tree for a software planning or build conversation. One 
 
 Usage: `/slyno:tree`, or just talk — `show` prints it, `skip` parks a branch, `new` starts a fresh one, `done` closes one.
 
-### grill-me
-
-Interview you relentlessly about a plan or design until you reach shared understanding — walking each branch of the decision tree, recommending an answer at every step.
-
-**Superseded by `/slyno:tree`**, which does the same interview and writes the branches down instead of holding them in context. Kept on disk for standalone use; nothing references it.
-
-Usage: `/slyno:grill-me`
-
 ### create-epic
 
 Plan a feature as a GitHub tracking issue with native sub-issues. Explores the code, shapes the plan in the tracking-issue body itself (durable across `/clear` and fresh clones), and creates placeholder children that get blueprinted later, one at a time, via `/slyno:create-issue <number>`. Supports resume.
