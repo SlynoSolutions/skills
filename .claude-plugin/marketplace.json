@@ -1,0 +1,15 @@
+{
+  "name": "slyno",
+  "owner": {
+    "name": "Slyno Solutions",
+    "url": "https://slyno.com"
+  },
+  "description": "Slyno Solutions' skills for planning and building software.",
+  "plugins": [
+    {
+      "name": "slyno",
+      "source": "./",
+      "description": "Plan in a durable decision tree, author issues, build, and review — the Slyno build loop."
+    }
+  ]
+}
