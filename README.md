@@ -19,8 +19,6 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 |---|---|---|
 | Grounding | [`audit-domain`](#audit-domain) | Build the glossary, stress-test terms, record ADRs |
 | Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
-| Planning | [`create-epic`](#create-epic) | Plan a feature as a GitHub tracking issue |
-| Planning | [`create-issue`](#create-issue) | Write or upgrade one well-formed issue |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
 | Planning | [`quick-idea`](#quick-idea) | Capture an idea of any size as an `idea` issue |
 | Building | [`start-coding`](#start-coding) | The build loop, from idea or issue to PR |
@@ -49,21 +47,9 @@ Keep a durable decision tree for a software planning conversation. One question 
 
 **Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, `/slyno:tree <artifact-url>` to resume from an artifact, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
 
-### create-epic
-
-Plan a feature as a GitHub tracking issue with native sub-issues. Explores the code, shapes the plan in the tracking-issue body itself (durable across `/clear` and fresh clones), and creates placeholder children that get blueprinted later, one at a time, via `/slyno:create-issue <number>`. Supports resume.
-
-**Usage:** `/slyno:create-epic`, or `/slyno:create-epic <number>` to resume
-
-### create-issue
-
-Create a single, well-formed GitHub issue from the current repo context — grilled on what we're doing, why, and how we'll know it's done, never on how to build it. Also upgrades an existing thin or stale issue in place when given a number, checking first that the work is still needed at all.
-
-**Usage:** `/slyno:create-issue`, `/slyno:create-issue <one-liner>`, or `/slyno:create-issue <number>`
-
 ### quick-issue
 
-Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — gated so hygiene never becomes a tracked issue. A finding that clears the bar (correctness, security, MVP-blocking, needs a decision) becomes a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:create-issue <number>` or `/slyno:create-epic`.
+Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — gated so hygiene never becomes a tracked issue. A finding that clears the bar (correctness, security, MVP-blocking, needs a decision) becomes a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:tree <number>`.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
 

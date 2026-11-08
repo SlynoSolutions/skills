@@ -28,14 +28,14 @@ If the result doesn't match `$PWD`, tell the user to `cd` first — `CONTEXT.md`
 The user brings one of:
 - **Nothing — the repo has no `CONTEXT.md` yet.** The bootstrap case; see below.
 - A verbal idea or concept for a new feature or change
-- A tracking-issue body / plan (e.g., from `/slyno:create-epic`)
+- A plan or issue body (e.g., from `/slyno:tree`)
 - An existing feature they want to extend or revisit
 
 If the input is vague, ask what the user-facing surface looks like (UI, API, CLI, background job) to ground the conversation.
 
 ### Bootstrap — no `CONTEXT.md` yet
 
-`/slyno:create-issue` and `/slyno:create-epic` both send the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there.
+`/slyno:tree` sends the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there.
 
 Then run the session normally against that draft. **The terms worth grilling are the ones the code fights over:** a noun that means two things in two places, two nouns that mean the same thing, a name that stopped matching what it does. Skim `docs/adr/` if it exists; there may be decisions already recorded that the glossary should use the vocabulary of.
 
@@ -111,10 +111,9 @@ Summarize what was resolved, what changed in `CONTEXT.md`, and any ADRs created.
 2. Push immediately.
 3. Write the PR body to a scratchpad file `audit-domain-pr_<repo>.md` (the *Scratchpad Directory* path in your system prompt) — what shifted in the domain language and why — then `gh pr create --title "<concise title>" --body-file <that path>`. Surface the URL. **Never merge.**
 
-If the design is heading toward implementation, suggest `/slyno:create-epic` as the next step.
+If the design is heading toward implementation, suggest `/slyno:tree` as the next step.
 
 ## Relationship to other skills
 
-- **`/slyno:create-epic`** turns a clear goal into a GitHub tracking issue carrying a routed feature checklist (the plan lives in the tracking-issue body). Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet.
-- **`/slyno:create-issue`** authors one issue's outcome — goal, acceptance criteria, scope. If it surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads. (`/slyno:quick-issue` is the one-shot capture; it never explores, so it never lands here.)
+- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads. (`/slyno:quick-issue` is the one-shot capture; it never explores, so it never lands here.)
 - **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *recorded*; the build is where one gets *flagged*.

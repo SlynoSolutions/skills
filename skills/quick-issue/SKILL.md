@@ -1,6 +1,6 @@
 ---
 name: quick-issue
-description: Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — and gate it so hygiene never becomes a tracked issue. For when you're deep in a coding session, notice a bug or improvement, and say "log a quick issue" / "flag this for later". Findings that clear the bar (correctness, security, MVP-blocking, needs-a-decision) become a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:create-issue <number>` or `/slyno:create-epic`. Use as `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`.
+description: Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — and gate it so hygiene never becomes a tracked issue. For when you're deep in a coding session, notice a bug or improvement, and say "log a quick issue" / "flag this for later". Findings that clear the bar (correctness, security, MVP-blocking, needs-a-decision) become a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:tree <number>`. Use as `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`.
 user-invocable: true
 arguments: summary (optional)
 allowed-tools: Write, Bash(gh:*), Bash(git:*)
@@ -8,7 +8,7 @@ allowed-tools: Write, Bash(gh:*), Bash(git:*)
 
 # Quick Issue
 
-Fire-and-log. You're mid-session, something surfaced — a bug, a smell, an improvement — and the point is to **capture it and get back to work**, not to scope it. The full grill happens later, deliberately, in `/slyno:create-issue <number>` (upgrade) or `/slyno:create-epic`.
+Fire-and-log. You're mid-session, something surfaced — a bug, a smell, an improvement — and the point is to **capture it and get back to work**, not to scope it. The full grill happens later, deliberately, in `/slyno:tree <number>`.
 
 **The whole ethos: don't bloat the context.** No `CONTEXT.md` load, no Glob/Grep, no reading files, no decision tree. Everything you need is already in this session — the symptom you both just saw, the file you were in, the reasoning on the table. Serialize *that*. If it isn't in context, don't go find it — a one-line "to plan" bullet noting the gap is enough for future-you.
 
@@ -67,7 +67,7 @@ The appended line is **one line**: what's wrong, where, and where it surfaced. N
 Print the issue URL and the line you added, then stop. Skip every step below.
 
 ## Search tools
-None. This skill doesn't explore — that's the point. If you catch yourself wanting to Grep, you're in the wrong skill; the deep dive is `/slyno:create-issue`.
+None. This skill doesn't explore — that's the point. If you catch yourself wanting to Grep, you're in the wrong skill; the deep dive is `/slyno:tree`.
 
 ---
 
@@ -104,7 +104,7 @@ The **Bar** line is mandatory and names which Step 0 criterion this cleared. It'
 
 Keep `## To Plan` short — it's a head-start for the later deep dive, not the deep dive. Title: concise, action-oriented, from context.
 
-**Standalone or epic — never a hidden prerequisite.** From context alone, does this need another open issue done first? If yes, it is *not* a bare issue: add `Blocked by #N` as the body's first line and apply the `blocked` label in Step 4 (`gh label create blocked --color D93F0B --description "Waiting on another issue or an external decision" 2>/dev/null || true`). The user picks work by what looks fast, so an unmarked dependency is a trap. Don't explore to answer this — if the session didn't surface a prerequisite, treat it as standalone.
+**Standalone or blocked — never a hidden prerequisite.** From context alone, does this need another open issue done first? If yes, it is *not* a bare issue: add `Blocked by #N` as the body's first line and apply the `blocked` label in Step 4 (`gh label create blocked --color D93F0B --description "Waiting on another issue or an external decision" 2>/dev/null || true`). The user picks work by what looks fast, so an unmarked dependency is a trap. Don't explore to answer this — if the session didn't surface a prerequisite, treat it as standalone.
 
 Write it to the session **scratchpad** (path in the *Scratchpad Directory* section of your prompt) as `quick-issue-body_<repo>.md` — plain name, no `mktemp`, no cleanup.
 
@@ -127,7 +127,7 @@ The `planning` label must exist first (`gh` errors on unknown labels); create-if
 gh label create planning --color BFD4F2 --description "Flagged for a future planning session" 2>/dev/null || true
 ```
 
-**Never apply `ready` here.** `ready` is the work-ready gate and only `/slyno:create-issue` earns it — a capture is by definition unscoped.
+**Never apply `ready` here.** `ready` is the work-ready gate and only `/slyno:tree` earns it, at landing — a capture is by definition unscoped.
 
 Create:
 ```bash
@@ -142,5 +142,5 @@ gh api 'repos/{owner}/{repo}/issues/<parent>/sub_issues' -X POST -F sub_issue_id
 
 Print the URL in one line and stop. That's it — back to what you were doing.
 
-- Resume the deep dive later with `/slyno:create-issue <number>` (raises it to work-ready).
-- No `ready` label → `/slyno:start-coding <n>` won't treat it as a contract until `/slyno:create-issue <number>` certifies it. `planning` just says why.
+- Resume the deep dive later with `/slyno:tree <number>` (its landing raises it to work-ready).
+- No `ready` label → `/slyno:start-coding <n>` won't treat it as a contract until `/slyno:tree <number>` lands it. `planning` just says why.
