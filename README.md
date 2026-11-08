@@ -45,9 +45,9 @@ Audit project context and domain language — build or update the glossary, stre
 
 ### tree
 
-Keep a durable decision tree for a software planning conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
+Keep a durable decision tree for a software planning conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — or, on your ask, as one artifact page with the full tree at the bottom, and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
 
-**Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
+**Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, `/slyno:tree <artifact-url>` to resume from an artifact, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
 
 ### create-epic
 

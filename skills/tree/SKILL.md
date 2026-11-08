@@ -1,13 +1,13 @@
 ---
 name: tree
-description: Keep a durable decision tree while planning a deliverable — code, an artifact, a document. It states a small goal, holds the items that reach it, and walks each item's open decisions one question at a time with a recommended answer, folding every answer into the item's contract in a file that survives /clear. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree — and the local file is deleted. Use when a planning or design conversation runs past a couple of exchanges, when open questions are stacking up faster than they can be answered, when the user asks to resume, pause, land or park a branch, or when they mention a tree. Use as `/slyno:tree`, or `/slyno:tree <number>` to resume from an issue.
+description: Keep a durable decision tree while planning a deliverable — code, an artifact, a document. It states a small goal, holds the items that reach it, and walks each item's open decisions one question at a time with a recommended answer, folding every answer into the item's contract in a file that survives /clear. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree — or, on the user's ask, as one shared artifact page, and the local file is deleted. Use when a planning or design conversation runs past a couple of exchanges, when open questions are stacking up faster than they can be answered, when the user asks to resume, pause, land or park a branch, or when they mention a tree. Use as `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, or `/slyno:tree <artifact-url>` to resume from an artifact.
 ---
 
 # Tree
 
 The user reads on a phone and answers in a word or two, so one question goes out per turn. The tree is where the rest wait, so a capped question is never dropped or smuggled back unnumbered.
 
-**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:start-coding <n>` is. Every walk ends by landing its items on GitHub, one issue per item (*Landing*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
+**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:start-coding <n>` is. Every walk ends by landing its items on GitHub, one issue per item (*Landing*), or on the user's ask as one artifact page (*Landing on an artifact*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
 
 **A tree shrinks as it is answered.** An answer becomes one line in its item's contract and the question node is deleted. What the file holds is open questions, contracts, and little else — a tree that grows while being answered is being written wrong. When a file holds more than that (dead nodes, decisions restated twice), fix it at the next write and say so in one line.
 
@@ -162,6 +162,7 @@ From q6.
 
 1. **Look.**
    - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments`). An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise, rebuild that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. That tree's landing updates issue `<n>` in place rather than creating one (*Landing*).
+   - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing on an artifact*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
    - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title` and `docs/ideas/*.md`. Picking one starts a tree whose `Goal:` is drafted from it.
 2. **Diff the watermark** before answering anything (*The watermark*).
@@ -198,10 +199,12 @@ One question per turn, led by its id, with numbered options (*A question node*),
 
 **The whole tree lands at once, when every item is walked.** *"often times more walking changes previous answers so we should shoot for a finished walk then creates all the github items."* Reached when the walk empties, or earlier on the user's ask.
 
+**Issues are the default target; an artifact only when the user asks for one** (*Landing on an artifact*). *"Issue is the default. The user should ask for anything else."* The tree never recommends an artifact from its own shape.
+
 1. **Confirm what is open** — re-read the file from disk, index against body.
 2. **Check each build list is complete.** A public name the build would have to coin that isn't on the list is a question, and the walk isn't done.
 3. **Mark each emptied item `ready`.** An open question may ride a landing only on the user's ask: it travels marked **open** with its findings, and its issue is labelled `planning`.
-4. **Show one list and wait for "go"** — each issue's title, then each parked filing; no labels, no links. "go" posts all of it. *"Landing should be pretty automatic after the walk."*
+4. **Show one list and wait for "go"** — the target, then each issue's title, then each parked filing; no labels, no links. "go" posts all of it. *"Landing should be pretty automatic after the walk."*
 5. **Post, in `Needs` order**, so a blocker's number exists before the issue it blocks:
    - **Label** each issue exactly one of `blocked` (it has a `Needs`), `planning` (an open question rides it), or `ready`. Create a label before its first use, idempotent:
      ```bash
@@ -218,6 +221,7 @@ One question per turn, led by its id, with numbered options (*A question node*),
    - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
    - **Tree comment** on every issue (*The tree comment*), once every issue exists.
    - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`. An adopted idea file is deleted (*Idea files*).
+   - **A tree rebuilt from an artifact** has its page marked landed (*Landing on an artifact*).
 6. **Delete the local file and its snapshots once every post succeeds** — `rm -f trees/<slug>.md trees/backups/<slug>.*.md`. A failed post keeps them — say which.
 7. **Reply with one coverage line per id** — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`.
 
@@ -275,6 +279,22 @@ Render it to the scratchpad as `tree-comment_<slug>_<id>.md`. A new issue gets `
 gh api 'repos/{owner}/{repo}/issues/<n>/comments' --jq '[.[] | select(.body | startswith("<!-- tree -->"))][0].id'
 gh api -X PATCH 'repos/{owner}/{repo}/issues/comments/<id>' -F body=@<path>
 ```
+
+## Landing on an artifact
+
+For larger planning or a visual idea that needs review before issues exist. *"This is used for product owners and larger ideas. Most ideas may turn into artifacts before issues can be created."* Steps 1–3 of *Landing* run first; open questions may ride on the user's ask, as they do on an issue.
+
+1. **Pick the page type** — `Artifact` `action: "quickstart"`, `intent: "other"`, and use what it names. Without the `Artifact` tool, say so and offer issues instead.
+2. **Design the page for this walk, like an issue body — no template.** The full tree goes in its own section at the bottom. *"The artifact is like an issue body… for an artifact, the tree goes in a section at the bottom."*
+   - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
+   - Every node nested exactly as the index, each contract line with its id and quote, each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
+   - An open question is marked **open**, with its *Where it is* findings beneath it.
+   - Then the tree's `Rules` and `Traps`.
+3. **Show the target and the page's title, and wait for "go".** A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
+4. **Delete the local file and its snapshots only once the publish succeeds**, as *Landing* step 6. A failed publish keeps them — say so.
+5. **Reply with the URL**, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
+
+**When a tree rebuilt from an artifact later lands as issues**, republish the page with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
 
 ## Run by a caller
 
