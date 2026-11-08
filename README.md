@@ -49,13 +49,13 @@ Keep a durable decision tree for a software planning conversation. One question 
 
 ### quick-issue
 
-Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — gated so hygiene never becomes a tracked issue. A finding that clears the bar (correctness, security, MVP-blocking, needs a decision) becomes a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:tree <number>`.
+Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — as its own `planning` issue: a real thing to do, walked and built soon-ish. The walk happens later via `/slyno:tree <number>`.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
 
 ### quick-idea
 
-Capture an idea in one shot — any size, from a UI tweak to a hosting move — as an `idea` issue holding why it matters and your words, never a plan. No exploration, no clarifiers, no approval gate. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
+Capture an idea in one shot — any size, from a UI tweak to a hosting move — as an `idea` issue that may never be done, never a plan. No exploration, no clarifiers, no approval gate. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
 
 **Usage:** `/slyno:quick-idea` or `/slyno:quick-idea <one-liner>`
 
