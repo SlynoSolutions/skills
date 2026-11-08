@@ -29,7 +29,6 @@ The user reads on a phone and answers in a word or two, so one question goes out
 
 `<repo>/.claude/trees/<slug>.md` — in the `~/.claude` config repo, `~/.claude/trees/`. Ignored globally by `**/.claude/trees/` in `~/.config/git/ignore`, so no per-repo `.gitignore` edit. Repo-scoped: a finding for another repo goes to that repo's tree.
 
-- **The `tree-backup` hook snapshots each tree into `trees/backups/` before every write** — the last 5 versions, skipping unchanged writes and refusing a file over 5MB, so a corrupt write never evicts the good ones. A side effect, never a gate.
 - **Edit with Edit or Write, never a script that computes offsets.** Edit fails loudly on a missing or non-unique anchor; a computed slice fails silently — one blew a 75KB tree to 150MB. Several edits are several Edit calls.
 - **One writer** — the session holding the tree, never a subagent.
 - **Written after every answer; read only on invoke, resume, `pause` and landing.** Working state rides in context; the file is the flush target.
@@ -218,7 +217,7 @@ One question per turn, led by its id, with numbered options (*A question node*),
    - **Tree comment** on every issue (*The tree comment*), once every issue exists.
    - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
    - **A tree rebuilt from an artifact** has its page marked landed (*Landing on an artifact*).
-6. **Delete the local file and its snapshots once every post succeeds** — `rm -f trees/<slug>.md trees/backups/<slug>.*.md`. A failed post keeps them — say which.
+6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
 7. **Reply with one coverage line per id** — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`.
 
 ### The issue body
@@ -287,7 +286,7 @@ For larger planning or a visual idea that needs review before issues exist. *"Th
    - An open question is marked **open**, with its *Where it is* findings beneath it.
    - Then the tree's `Rules` and `Traps`.
 3. **Show the target and the page's title, and wait for "go".** A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
-4. **Delete the local file and its snapshots only once the publish succeeds**, as *Landing* step 6. A failed publish keeps them — say so.
+4. **Delete the local file only once the publish succeeds**, as *Landing* step 6. A failed publish keeps it — say so.
 5. **Reply with the URL**, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 **When a tree rebuilt from an artifact later lands as issues**, republish the page with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
