@@ -37,10 +37,6 @@ The user reads on a phone and answers in a word or two, so one question goes out
 - Written for a cold-resuming session. The user sees the chat, and the file only as the checklist on request.
 - **An older-shape tree** (a `Decided` section, `Open` headings, a `Ledger`, `building` items) **is converted on its next resume**: each decided node folds into its item's contract, dead ones are deleted.
 
-## Idea files
-
-**A new idea is an `idea` issue, captured with `/slyno:quick-idea` — never a file.** Older ideas may still sit as committed files at `<repo>/docs/ideas/<slug>.md`; they are listed on invoke like idea issues, and a tree that adopts one deletes the file at landing — the delete rides the next PR in the repo.
-
 ## Shape
 
 ```
@@ -164,7 +160,7 @@ From q6.
    - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments`). An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise, rebuild that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. That tree's landing updates issue `<n>` in place rather than creating one (*Landing*).
    - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing on an artifact*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
-   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title` and `docs/ideas/*.md`. Picking one starts a tree whose `Goal:` is drafted from it.
+   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it.
 2. **Diff the watermark** before answering anything (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.
@@ -220,7 +216,7 @@ One question per turn, led by its id, with numbered options (*A question node*),
    - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
    - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
    - **Tree comment** on every issue (*The tree comment*), once every issue exists.
-   - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`. An adopted idea file is deleted (*Idea files*).
+   - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
    - **A tree rebuilt from an artifact** has its page marked landed (*Landing on an artifact*).
 6. **Delete the local file and its snapshots once every post succeeds** — `rm -f trees/<slug>.md trees/backups/<slug>.*.md`. A failed post keeps them — say which.
 7. **Reply with one coverage line per id** — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`.
