@@ -115,5 +115,5 @@ If the design is heading toward implementation, suggest `/slyno:tree` as the nex
 
 ## Relationship to other skills
 
-- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads. (`/slyno:quick-issue` is the one-shot capture; it never explores, so it never lands here.)
+- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads.
 - **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *recorded*; the build is where one gets *flagged*.

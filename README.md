@@ -13,7 +13,7 @@ Skills are invoked as `/slyno:<skill>`.
 
 ## How they fit together
 
-The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:start-coding`, the single build loop. `/slyno:tree` runs *underneath* the lifecycle rather than at a point in it — it is the question-and-answer discipline that ends every walk in GitHub issues.
+The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:start-coding`, the single build loop. `/slyno:tree` is the plan stage — every walk ends in GitHub issues.
 
 | Type | Skill | What it's for |
 |---|---|---|

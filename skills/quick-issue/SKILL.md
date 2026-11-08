@@ -142,5 +142,4 @@ gh api 'repos/{owner}/{repo}/issues/<parent>/sub_issues' -X POST -F sub_issue_id
 
 Print the URL in one line and stop. That's it — back to what you were doing.
 
-- Resume the deep dive later with `/slyno:tree <number>` (its landing raises it to work-ready).
-- No `ready` label → `/slyno:start-coding <n>` won't treat it as a contract until `/slyno:tree <number>` lands it. `planning` just says why.
+- Resume the deep dive later with `/slyno:tree <number>` — its landing applies `ready`, which `/slyno:start-coding <n>` needs before it treats the issue as a contract. `planning` just says why.
