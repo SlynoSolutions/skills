@@ -156,10 +156,12 @@ From q6.
 ## On invoke
 
 1. **Look.**
-   - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments`). An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise, rebuild that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. That tree's landing updates issue `<n>` in place rather than creating one (*Landing*).
+   - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments,closedByPullRequestsReferences`). A `CLOSED` issue → say so and stop. An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise:
+     - **Reconcile first.** Find what already shipped — the closing PRs from that view, and the PRs that mention it (`gh api 'repos/{owner}/{repo}/issues/<n>/timeline' --jq '[.[] | select(.event=="cross-referenced" or .event=="connected")]'`) — and check each checkable line of the body against the code. Report the drift before walking. Everything landed or moot → recommend closing it, or narrowing it to what is left, instead of a walk.
+     - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines `(from #<n> body)`. Its landing updates issue `<n>` in place (*Landing*).
    - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing on an artifact*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
-   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it.
+   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-domain` first, to ground the domain language; never block on it.
 2. **Diff the watermark** before answering anything (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.
@@ -230,8 +232,6 @@ Blocked by #<m>          ← only with a Needs
 ## Goal
 <the item's aim>
 
-Why: <one line — what breaks or is missing without it>
-
 ## Approach
 <a short paragraph: the mechanism, where it lives, the alternative refused. A Tentative string is quoted here, marked **Tentative**.>
 
@@ -290,15 +290,6 @@ For larger planning or a visual idea that needs review before issues exist. *"Th
 5. **Reply with the URL**, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 **When a tree rebuilt from an artifact later lands as issues**, republish the page with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
-
-## Run by a caller
-
-**`/slyno:create-issue` and `/slyno:create-epic` run this skill as their interview.** The caller supplies the rubric and owns when the walk is done; the walk is this skill's.
-
-- **Before the caller posts, check both directions.** Every contract line landed in the draft; every draft line traces to a contract line. A decision born in drafting enters the tree first, asked unless *Precedent* settles it. A gap is reported; a clean check is silent.
-- Every issue or epic they write carries the tree comment (*The tree comment*), rewritten at each body sync.
-- The local file is the working copy — kept after a `planning` or `blocked` write, deleted once the caller certifies it (`ready`, or an epic's lock).
-- **`/slyno:create-issue <n>`, `/slyno:create-epic <n>` and `/slyno:start-coding <n>` rebuild the tree from the comment.** With none, the body's decisions are adopted as contract lines `(from #<n> body)` and tested against the code.
 
 ## Verbs
 
