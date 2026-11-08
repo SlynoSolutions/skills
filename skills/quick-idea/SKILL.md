@@ -28,7 +28,6 @@ Two parallel Bash calls, one roundtrip. Don't chain with `&&` — the compound s
 git rev-parse --show-toplevel
 git remote get-url origin
 ```
-Parse `owner/repo` from origin.
 
 `gh auth status` — unauthenticated → stop. No repo → stop. Those are the only stops.
 

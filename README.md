@@ -18,7 +18,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Type | Skill | What it's for |
 |---|---|---|
 | Grounding | [`audit-domain`](#audit-domain) | Build the glossary, stress-test terms, record ADRs |
-| Planning | [`tree`](#tree) | Durable decision tree for a planning or build conversation |
+| Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`create-epic`](#create-epic) | Plan a feature as a GitHub tracking issue |
 | Planning | [`create-issue`](#create-issue) | Write or upgrade one well-formed issue |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
@@ -45,7 +45,7 @@ Audit project context and domain language — build or update the glossary, stre
 
 ### tree
 
-Keep a durable decision tree for a software planning or build conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
+Keep a durable decision tree for a software planning conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
 
 **Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
 

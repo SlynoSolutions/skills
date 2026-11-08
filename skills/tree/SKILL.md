@@ -39,24 +39,7 @@ The user reads on a phone and answers in a word or two, so one question goes out
 
 ## Idea files
 
-**An idea is long-term work nobody will pick up soon, kept as a committed file at `<repo>/docs/ideas/<slug>.md`** — unlike a tree, which is ignored and lives only on this Mac. It holds the what, the why and the user's words, never a plan: the walk happens later, in a tree, against the code as it stands then.
-
-- **Every repo takes idea files.** Deferring something to an idea writes the file, creating `docs/ideas/` if it is missing — nothing is asked about the folder.
-- **Written during a walk or a build.** The `branch-guard` hook lets `docs/ideas/` be written on the default branch, so the file can sit uncommitted until the next PR in the repo carries it.
-- **A tree that adopts an idea deletes the file at landing**; the delete rides the next PR in the repo.
-
-```
-# <title>
-
-Captured: <date> · main `<commit>`
-Tree: <slug>        ← added when a tree adopts it
-
-## Why
-<a paragraph>
-
-## In your words
-> "<verbatim>"
-```
+**A new idea is an `idea` issue, captured with `/slyno:quick-idea` — never a file.** Older ideas may still sit as committed files at `<repo>/docs/ideas/<slug>.md`; they are listed on invoke like idea issues, and a tree that adopts one deletes the file at landing — the delete rides the next PR in the repo.
 
 ## Shape
 
@@ -178,9 +161,9 @@ From q6.
 ## On invoke
 
 1. **Look.**
-   - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments`) and rebuild that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. That tree's landing updates issue `<n>` in place rather than creating one (*Landing*).
+   - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments`). An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise, rebuild that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. That tree's landing updates issue `<n>` in place rather than creating one (*Landing*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
-   - Then list open ideas by title — `gh issue list --label idea --state open --json number,title` and `docs/ideas/*.md`. Picking one starts a tree whose `Goal:` is drafted from it; an idea file is stamped `Tree: <slug>`.
+   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title` and `docs/ideas/*.md`. Picking one starts a tree whose `Goal:` is drafted from it.
 2. **Diff the watermark** before answering anything (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.
@@ -234,8 +217,8 @@ One question per turn, led by its id, with numbered options (*A question node*),
    - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
    - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
    - **Tree comment** on every issue (*The tree comment*), once every issue exists.
-   - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
-6. **Delete the local file once every post succeeds.** A failed post keeps it — say which.
+   - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`. An adopted idea file is deleted (*Idea files*).
+6. **Delete the local file and its snapshots once every post succeeds** — `rm -f trees/<slug>.md trees/backups/<slug>.*.md`. A failed post keeps them — say which.
 7. **Reply with one coverage line per id** — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`.
 
 ### The issue body
@@ -287,13 +270,11 @@ Traps:
 - <each tree-level trap>
 ```
 
-Render it to the scratchpad as `tree-comment_<slug>_<id>.md`. Post it, or update the one already there, found by its marker:
+Render it to the scratchpad as `tree-comment_<slug>_<id>.md`. A new issue gets `gh issue comment <n> --body-file <path>`. An issue the tree was rebuilt from has its comment updated in place, found by its marker:
 ```bash
 gh api 'repos/{owner}/{repo}/issues/<n>/comments' --jq '[.[] | select(.body | startswith("<!-- tree -->"))][0].id'
 gh api -X PATCH 'repos/{owner}/{repo}/issues/comments/<id>' -F body=@<path>
-gh issue comment <n> --body-file <path>
 ```
-`null` → comment; an id → PATCH.
 
 ## Run by a caller
 

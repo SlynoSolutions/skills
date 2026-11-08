@@ -32,7 +32,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **Closed** → say so and stop. **Assigned to someone else** → flag it and ask.
   - **`blocked`** → stop. The blocker clears first, then `/slyno:create-issue <n>` folds the resolution in.
   - **No `ready`** → one line, then wait: *"#<n> isn't ready — `/slyno:create-issue <n>` first, or go to build it as a baseline."* Never build a not-ready issue without that go.
-  - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too: rebuild the local tree from it (tree *Run by a caller*), and deviate from a node in it only on the user's yes.
+  - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. **Skipping the gate never skips the precedent check** — a rework that introduces any new shape still names the closest existing implementation first, in one line, before the edit.
 - **Resume** — already on a feature branch from a prior run: `git fetch`, then `git status`. Uncommitted files → ask whether to commit, stash, or discard. Then check its PR (`gh pr list --head <branch> --state all --json number,state`): **open** → a review round, so stop and hand off to `/slyno:work-pr <pr>`; **merged** → `sync-default`, then start fresh; **none** → pick up where it left off.
 
