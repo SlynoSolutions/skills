@@ -39,7 +39,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
 ### The contract — what the issue binds, and what it doesn't
 
 - **Issue carries `ready`** → its **Acceptance Criteria are the contract.** Every one must be satisfied; nothing beyond them gets built without asking. `## Scope` DON'Ts are hard walls. `## Constraints`, if present, are invariants you do not trade away.
-- **Issue without `ready`**, built on the user's go → it's a **baseline**: it bounds capability, the loop discovers the rest. Its `## Open Questions` — or `## To Plan` on a `/slyno:quick-issue` capture — are your opening grill agenda.
+- **Issue without `ready`**, built on the user's go → it's a **baseline**: it bounds capability, the loop discovers the rest. Its `## Open Questions` are your opening grill agenda.
 - **No issue** → the target agreed in Phase 0 is the baseline.
 
 **Any implementation guidance the issue contains is a hypothesis you own and are expected to beat.** Older issues carry `## Implementation`, `### Files`, `### Context to Read` bands written under a retired bar — they were guesses about code nobody had read, and they are now also stale. Read them for intent, then decide for yourself from the actual code. **If the issue's mechanism isn't the simplest thing that satisfies the ACs, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
@@ -195,7 +195,7 @@ Out-of-scope findings **accumulate; they are never filed mid-build**. A finding 
 
 Answer them **in the code, not from memory** — the check costs minutes and most candidates die on question 1. A finding you'd have to defend if he asked "is this real?" hasn't been verified yet. **A finding surfaced by a review agent, a linter, or any tool is a lead, not a result** — it enters this gate exactly like one you spotted yourself, and carries no presumption of being right.
 
-**Only the user's yes puts a finding anywhere.** No `/slyno:quick-issue`, no `gh issue create`, no line appended to a standing tech-debt issue on your own initiative — he is solo, and every line you add costs him a triage he didn't ask for. The one exception is the trivial in-branch fix above.
+**Only the user's yes puts a finding anywhere.** No `/slyno:quick-issue`, no `gh issue create` on your own initiative — he is solo, and every line you add costs him a triage he didn't ask for. The one exception is the trivial in-branch fix above.
 
 ---
 

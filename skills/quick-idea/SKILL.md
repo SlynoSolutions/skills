@@ -1,6 +1,6 @@
 ---
 name: quick-idea
-description: Capture an idea in one shot from the current session — any size, from a UI tweak to a hosting move — as an `idea` issue holding why it matters and the user's words, never a plan. No exploration, no clarifiers, no approval gate. For when the user says "log an idea" / "save this idea for later". `/slyno:tree` walks it later and closes it when the walk lands. Use as `/slyno:quick-idea` or `/slyno:quick-idea <one-liner>`.
+description: Capture an idea in one shot from the current session — any size, from a UI tweak to a hosting move — as an `idea` issue. An idea may never be done. No exploration, no clarifiers, no approval gate. For when the user says "log an idea" / "save this idea for later". `/slyno:tree` walks it later and closes it when the walk lands. Use as `/slyno:quick-idea` or `/slyno:quick-idea <one-liner>`.
 user-invocable: true
 arguments: summary (optional)
 allowed-tools: Write, Bash(gh:*), Bash(git:*)
@@ -14,7 +14,7 @@ Fire-and-log. An idea surfaced — as small as square corners instead of rounded
 
 **No approval gate.** Invoking this skill *is* the approval. Capture it, print the URL. Don't present a draft and wait. Don't ask clarifiers. The only stop is a genuine blocker (no repo, not authed).
 
-**No bar.** Any idea at any size is captured — there is no tech-debt path and no "neither" bucket.
+**No bar.** Any idea at any size is captured.
 
 ## Search tools
 None. This skill doesn't explore — that's the point.
@@ -35,15 +35,9 @@ git remote get-url origin
 
 ## Step 2 — Draft the body from context (no questions)
 
-The what, the why and the user's words — never a plan. Use the seed one-liner if one was passed. **Write the body — don't show it for approval.**
+No headings. A sentence or a few: what the user typed, plus what this session's context — a tree walk included — says it means. Just enough to start planning an idea that may never be done, never a plan. **Write the body — don't show it for approval.**
 
-```
-## Why
-[A paragraph from context: what the idea is and why it matters.]
-
-## In your words
-> "<the user's words, verbatim>"
-```
+The last line is the origin: `Created while planning <ref>` or `Created while building <ref>`, where `<ref>` is the session's issue (`#N`), else its PR, else the tree title or branch. Omit it only when the capture is the session's first ask.
 
 Title: concise, from context.
 
