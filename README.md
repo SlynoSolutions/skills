@@ -13,7 +13,7 @@ Skills are invoked as `/slyno:<skill>`.
 
 ## How they fit together
 
-The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:start-coding`, the single build loop. `/slyno:tree` runs *underneath* the lifecycle rather than at a point in it — it is the question-and-answer discipline plus the durable ledger the other skills write to.
+The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:start-coding`, the single build loop. `/slyno:tree` runs *underneath* the lifecycle rather than at a point in it — it is the question-and-answer discipline that ends every walk in GitHub issues.
 
 | Type | Skill | What it's for |
 |---|---|---|
@@ -22,6 +22,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`create-epic`](#create-epic) | Plan a feature as a GitHub tracking issue |
 | Planning | [`create-issue`](#create-issue) | Write or upgrade one well-formed issue |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
+| Planning | [`quick-idea`](#quick-idea) | Capture an idea of any size as an `idea` issue |
 | Building | [`start-coding`](#start-coding) | The build loop, from idea or issue to PR |
 | Review | [`work-pr`](#work-pr) | Address a PR's review comments end-to-end |
 | Review | [`conventions`](#conventions) | Sweep code for drift from existing precedent |
@@ -44,9 +45,9 @@ Audit project context and domain language — build or update the glossary, stre
 
 ### tree
 
-Keep a durable decision tree for a software planning or build conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, adopts whatever the current conversation has already settled, and stays live through the build. Auto-invokes on software planning and build talk; never on anything else.
+Keep a durable decision tree for a software planning or build conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
 
-**Usage:** `/slyno:tree`, or just talk — `show` prints it, `skip` parks a branch, `new` starts a fresh one, `done` closes one.
+**Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
 
 ### create-epic
 
@@ -65,6 +66,12 @@ Create a single, well-formed GitHub issue from the current repo context — gril
 Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — gated so hygiene never becomes a tracked issue. A finding that clears the bar (correctness, security, MVP-blocking, needs a decision) becomes a `planning` issue; everything else becomes one checklist line on the repo's standing tech-debt issue. The deep dive happens later via `/slyno:create-issue <number>` or `/slyno:create-epic`.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
+
+### quick-idea
+
+Capture an idea in one shot — any size, from a UI tweak to a hosting move — as an `idea` issue holding why it matters and your words, never a plan. No exploration, no clarifiers, no approval gate. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
+
+**Usage:** `/slyno:quick-idea` or `/slyno:quick-idea <one-liner>`
 
 ---
 

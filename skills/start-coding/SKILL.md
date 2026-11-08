@@ -34,14 +34,12 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **No `ready`** → one line, then wait: *"#<n> isn't ready — `/slyno:create-issue <n>` first, or go to build it as a baseline."* Never build a not-ready issue without that go.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too: rebuild the local tree from it (tree *Run by a caller*), and deviate from a node in it only on the user's yes.
 - **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. **Skipping the gate never skips the precedent check** — a rework that introduces any new shape still names the closest existing implementation first, in one line, before the edit.
-- **Handed an item by `/slyno:tree`** — its items and their decisions are the contract; its ids tag the report. A question the contract doesn't settle is asked here, tagged with its contract id.
 - **Resume** — already on a feature branch from a prior run: `git fetch`, then `git status`. Uncommitted files → ask whether to commit, stash, or discard. Then check its PR (`gh pr list --head <branch> --state all --json number,state`): **open** → a review round, so stop and hand off to `/slyno:work-pr <pr>`; **merged** → `sync-default`, then start fresh; **none** → pick up where it left off.
 
 ### The contract — what the issue binds, and what it doesn't
 
 - **Issue carries `ready`** → its **Acceptance Criteria are the contract.** Every one must be satisfied; nothing beyond them gets built without asking. `## Scope` DON'Ts are hard walls. `## Constraints`, if present, are invariants you do not trade away.
 - **Issue without `ready`**, built on the user's go → it's a **baseline**: it bounds capability, the loop discovers the rest. Its `## Open Questions` — or `## To Plan` on a `/slyno:quick-issue` capture — are your opening grill agenda.
-- **A handed item** → its decisions are the contract, binding like Acceptance Criteria.
 - **No issue** → the target agreed in Phase 0 is the baseline.
 
 **Any implementation guidance the issue contains is a hypothesis you own and are expected to beat.** Older issues carry `## Implementation`, `### Files`, `### Context to Read` bands written under a retired bar — they were guesses about code nobody had read, and they are now also stale. Read them for intent, then decide for yourself from the actual code. **If the issue's mechanism isn't the simplest thing that satisfies the ACs, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
@@ -62,7 +60,7 @@ Load domain context if present: read root `CONTEXT.md` (or the relevant per-cont
 
 ## Phase 0.5 — The approach gate
 
-**Before the first line of code, when no contract is behind the run** — no `ready` issue, no handed item. One message from you, one word back. This is the checkpoint that catches over-building while it's still free.
+**Before the first line of code, when no contract is behind the run** — no `ready` issue. One message from you, one word back. This is the checkpoint that catches over-building while it's still free.
 
 **A contract behind the run → the gate posts only on a deviation from it**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
 
@@ -287,7 +285,7 @@ gh pr checks <pr_number>
 ```
 Green/pending → hand off. Failing → fix the named checks first; don't hand over a red PR. A draft skips CI, so a draft-loop hand-off says the draft is open and the review loop is running.
 
-**The report is the hand-off, and the caller owns what happens to it** — a tree writes it into its nodes, an issue's caller updates the issue, a conversation reads it as chat. It is also handed back when the loop stops short: a scope stop, a spike, an abandoned run.
+**The report is the hand-off, and the caller owns what happens to it** — an issue's caller updates the issue, a conversation reads it as chat. It is also handed back when the loop stops short: a scope stop, a spike, an abandoned run.
 
 - **The PR** — its URL, or the branch on a spike.
 - **Stopped at** — on a hand-back, the wait it stopped for and each screenshot's path.
@@ -296,8 +294,6 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 - **Findings** that survived the gate, numbered, each with its recommended disposition, ending in a question answerable with a number.
 
 A section with nothing in it is omitted.
-
-**Handed an item by `/slyno:tree` → the hand-off returns to the tree, not to the user:** write the report into it and pick up its *One item per session* steps, starting with the PR watch.
 
 Then stop. **Never merge** — the user squash-merges from the app when satisfied. Review comments are `/slyno:work-pr`'s job.
 

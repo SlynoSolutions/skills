@@ -132,7 +132,7 @@ As the conversation shifts from "what's here" to "what should we do," transition
   ```bash
   gh issue edit <epic-number> --body-file <scratchpad path>
   ```
-  Tree rewrites the tree comment in the same checkpoint (tree *`land`* step 3).
+  Tree rewrites the tree comment in the same checkpoint (tree *The tree comment*).
 - **Open Questions is a gate.** Anything unresolved goes under `## Open Questions`. Phase 1 does not lock while that section has entries — you resume (`/slyno:create-epic <epic-number>`) until it's empty. Off-topic ideas that don't belong to the epic get logged with `/slyno:quick-issue` (a fast planning flag that won't derail this session) — not a full `/slyno:create-issue` grill, and not a Future Considerations list.
 
 ### Epic Body Template

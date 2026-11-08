@@ -249,7 +249,7 @@ Re-present for an explicit gate **only** when the body carries something he neve
 
 Then surface **only** the unconfirmed part for approval — never a full re-dump.
 
-**Before it posts, tree checks the draft against the tree in both directions** (tree *`land`* step 2).
+**Before it posts, tree checks the draft against the tree in both directions** (tree *Run by a caller*).
 
 The body uses real markdown headings throughout — never bold labels. `**Title:**`/`**Parent:**` are preview-only lines, not part of the body written to GitHub.
 
@@ -317,7 +317,7 @@ Add `--title "<title>"` only if the title was sharpened. Then **reconcile the re
 - Open Questions now empty → `gh issue edit <number> --add-label ready --remove-label planning --remove-label scoping --remove-label blocked`
 - Questions still parked → `gh issue edit <number> --remove-label ready --add-label planning` (use `blocked` instead when it's waiting on an external dependency).
 
-Assignees, comments other than the tree comment, and parent are left untouched. Tree rewrites the tree comment (tree *`land`* step 3). Surface the URL. Done — skip steps 3–5.
+Assignees, comments other than the tree comment, and parent are left untouched. Tree rewrites the tree comment (tree *The tree comment*). Surface the URL. Done — skip steps 3–5.
 
 **If this upgrade came from `/slyno:start-coding <n>`'s not-ready line** (a not-ready issue had to be authored before it could be built) — now ready, but **don't chain into building it.** Tell the user to `/clear` then `/slyno:start-coding <number>`, so the build starts from a clean context, not this grill's accumulated one.
 
@@ -344,4 +344,4 @@ Assignees, comments other than the tree comment, and parent are left untouched. 
    gh issue edit <parent> --body-file <scratchpad path>
    ```
    Nothing else in the parent body changes.
-5. **Hand the new number to tree**, which posts the tree comment (tree *`land`* step 3).
+5. **Hand the new number to tree**, which posts the tree comment (tree *The tree comment*).
