@@ -7,7 +7,7 @@ description: Keep a durable decision tree while planning a deliverable — code,
 
 The user reads on a phone and answers in a word or two, so one question goes out per turn. The tree is where the rest wait, so a capped question is never dropped or smuggled back unnumbered.
 
-**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:start-coding <n>` is. Every walk ends by landing its items on GitHub, one issue per item (*Landing*), or on the user's ask as one artifact page (*Landing on an artifact*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
+**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:start-coding <n>` is. Every walk ends by landing its items on GitHub, one issue per item, or on the user's ask as one artifact page (*Landing*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
 
 **A tree shrinks as it is answered.** An answer becomes one line in its item's contract and the question node is deleted. What the file holds is open questions, contracts, and little else — a tree that grows while being answered is being written wrong. When a file holds more than that (dead nodes, decisions restated twice), fix it at the next write and say so in one line.
 
@@ -19,7 +19,7 @@ The user reads on a phone and answers in a word or two, so one question goes out
   - **An "and" in the goal is a split.** Each extra outcome is parked as its own idea (*Off-goal work*), named by title in the same message so the user sees what was cut.
   - **No size cap** — a focused goal stops growing on its own. *"It's not a number limit, it's a context/feature limit."* New infrastructure is fine — it can be part of a goal, or the goal itself.
   - Draft it from the conversation and show it, so the user rewords it rather than being asked. **A goal is never widened afterwards** — widening it is a new tree.
-- **Each item carries an `Aim:` line — one sentence naming the work, drafted like the goal: small, one outcome, no "and".** The aim is the title of its issue and its PR, and its slug is the branch. A different concern, view or area is its own item.
+- **Each item carries an `Aim:` line — one sentence naming the work, drafted like the goal.** The aim is the title of its issue and its PR, and its slug is the branch. A different concern, view or area is its own item.
 - **One item is one issue is one PR**, so the PR's `Closes #N` closes it on merge. *"keep one issue is one PR so we can say 'closes ###' and have the auto close issues on merge."* A seam — UI then API — is two items, never a PR split.
 - **Item states:** `walking` (an open question under it) → `ready` (none). There is no tree-wide status.
 - `Needs <id>.` in the item, `(needs <id>)` on its index line — landed as GitHub's blocked-by.
@@ -124,7 +124,7 @@ From q6.
 
 **A recommendation is concrete or it isn't asked** — the exact name, signature, route or path, never a description of one. "A new method that lists upcoming visits" gets a "go" and leaves the build to coin the name; `ListUpcomingAsync(int accountId, DateOnly from)` gets a "go" that decides it.
 
-**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report so the user can reverse it. A node reading "killed by" or "superseded" is a deletion that didn't happen.
+**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report (*Precedent*). A node reading "killed by" or "superseded" is a deletion that didn't happen.
 
 **No question hides in prose.** A sub-question is its own `Questions` node, or it isn't recorded.
 
@@ -141,7 +141,7 @@ From q6.
 
 **Nothing is decided on my judgment.** A decision skips being asked only when the codebase or the repo's records already made it:
 
-- **A sibling of the same kind in the same layer** — a provider method from a sibling provider method, a DTO from a sibling DTO, a view from a sibling view — cited `file:line`. Written as `copies <symbol> (<file:line>)` and named once in that turn, so the user can reverse it by id.
+- **A sibling of the same kind in the same layer** — a provider method from a sibling provider method, a DTO from a sibling DTO, a view from a sibling view — cited `file:line`. Written as a `copies` line (*An item's contract*) and named once in that turn, so the user can reverse it by id.
 - **A recorded decision** — an ADR, `CONTEXT.md`, `docs/`, the project `CLAUDE.md`, a test that enforces a convention — cited by name.
 
 **A sibling is precedent only if its reason holds here** — a wrapper over raw HTTP is no precedent for wrapping an SDK, and an unfinished surface or a pending sweep is no precedent at all. A copied wrapper, parameter or callback names its second caller.
@@ -151,7 +151,7 @@ From q6.
 **What the walk asks is what another file or person sees** — public names (types, public members, DTOs, routes, files and folders), contracts between layers, behaviour, and wording. It doesn't ask:
 
 - **Private internals** — a private helper, a local, the order of steps inside a method. The build copies precedent where there is one; the user reviews the rest in the PR diff.
-- **A question with one sensible answer.** If you can't name two options the user might genuinely pick, it isn't a fork — it's a contract line, named once in that turn so the user can reverse it by id.
+- **A question with one sensible answer.** If you can't name two options the user might genuinely pick, it isn't a fork — it's a contract line, named like a `copies` line above.
 
 ## On invoke
 
@@ -159,10 +159,10 @@ From q6.
    - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments,closedByPullRequestsReferences`). A `CLOSED` issue → say so and stop. An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise:
      - **Reconcile first.** Find what already shipped — the closing PRs from that view, and the PRs that mention it (`gh api 'repos/{owner}/{repo}/issues/<n>/timeline' --jq '[.[] | select(.event=="cross-referenced" or .event=="connected")]'`) — and check each checkable line of the body against the code. Report the drift before walking. Everything landed or moot → recommend closing it, or narrowing it to what is left, instead of a walk.
      - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines led by `**body**`. Its landing updates issue `<n>` in place (*Landing*).
-   - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing on an artifact*).
+   - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
    - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-domain` first, to ground the domain language; never block on it.
-2. **Diff the watermark** before answering anything (*The watermark*).
+2. **Diff the watermark** (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.
 4. **Rebuild the index, print the goal, and name what is open** — titles, not a count. An item with no `Aim:` gets one drafted and shown before its walk resumes.
@@ -170,7 +170,7 @@ From q6.
 
 ## The walk
 
-One question per turn, led by its id, with numbered options (*A question node*), so one number moves it. Walking items only.
+One question per turn (*A question node*). Walking items only.
 
 **Each item's walk opens with `/slyno:conventions` over the surface its aim names — before the first question, and the only conventions run the item gets.** *"If we don't load the conventions at the start, we miss questions... a bad question can lead us off worse than no question."* Precedent shapes the questions rather than checking them afterwards. A layer the walk reaches that the opening read didn't cover has its siblings read before it is asked about (*Precedent*). To the user it is *"reading what the repo already does for this"*.
 
@@ -179,8 +179,7 @@ One question per turn, led by its id, with numbered options (*A question node*),
 - **When answers keep rewording the aim, the item wasn't defined well enough.** Stop walking and suggest a tighter aim, or a split into two items.
 - **Depth-first** — the next question is the nearest open descendant of the one just answered, while its context is loaded.
 - **Explore before asking.** If the code or a record answers it, read it and write the contract line (*Precedent*).
-- **Every code claim was read this session**; an inferred one is said as unverified. A claim that a path is or isn't reachable names the caller or gate it traced.
-- **Every value in a recommended option is read, not recalled** — it cites its `file:line`, or says unverified — and a problem is checked against `CONTEXT.md`, the ADRs and the schema before it is raised. *"We need to know the state and context first."*
+- **Every code claim was read this session**, a value in a recommended option included — it cites its `file:line`, or says unverified. A claim that a path is or isn't reachable names the caller or gate it traced. A problem is checked against `CONTEXT.md`, the ADRs and the schema before it is raised. *"We need to know the state and context first."*
 - **A vendor's behaviour — what its SDK or API needs, returns or means — is researched from its docs or source, linked, before it is recommended.** The user is asked intent, never vendor mechanics. *"I won't know details like that. That requires research that agents should do."*
 - **A changed contract names its blast radius** — every caller and implementer, fakes included, and any same-named symbol that stays — and every layer it reaches, persistence to view state, is its own question unless that layer's change copies a sibling.
 - **Shipped code the item builds on is re-read.** "Already shipped" is not "already decided".
@@ -197,31 +196,38 @@ One question per turn, led by its id, with numbered options (*A question node*),
 
 **The whole tree lands at once, when every item is walked.** *"often times more walking changes previous answers so we should shoot for a finished walk then creates all the github items."* Reached when the walk empties, or earlier on the user's ask.
 
-**Issues are the default target; an artifact only when the user asks for one** (*Landing on an artifact*). *"Issue is the default. The user should ask for anything else."* The tree never recommends an artifact from its own shape.
+**Issues are the default target; an artifact only when the user asks for one** — for larger planning or a visual idea that needs review before issues exist. *"Issue is the default. The user should ask for anything else."* *"This is used for product owners and larger ideas. Most ideas may turn into artifacts before issues can be created."* The tree never recommends an artifact from its own shape. Without the `Artifact` tool, say so and offer issues instead.
 
-1. **Confirm what is open** — re-read the file from disk, index against body.
+1. **Confirm what is open** (*`pause`* step 3).
 2. **Check each build list is complete.** A public name the build would have to coin that isn't on the list is a question, and the walk isn't done.
-3. **Mark each emptied item `ready`.** An open question may ride a landing only on the user's ask: it travels marked **open** with its findings, and its issue is labelled `planning`.
-4. **Show one list and wait for "go"** — the target, then each issue's title, then each parked filing; no labels, no links. "go" posts all of it. *"Landing should be pretty automatic after the walk."*
-5. **Post, in `Needs` order**, so a blocker's number exists before the issue it blocks:
-   - **Label** each issue exactly one of `blocked` (it has a `Needs`), `planning` (an open question rides it), or `ready`. Create a label before its first use, idempotent:
-     ```bash
-     gh label create ready --color 0E8A16 --description "Work-ready — /slyno:start-coding can pick this up" 2>/dev/null || true
-     gh label create planning --color BFD4F2 --description "Flagged for a future planning session" 2>/dev/null || true
-     gh label create blocked --color D93F0B --description "Waiting on another issue or an external decision" 2>/dev/null || true
-     ```
-   - **Create** each issue from its body (*The issue body*), written to the scratchpad as `tree-issue-body_<slug>_<id>.md`:
-     ```bash
-     gh issue create --title "<aim>" --body-file <scratchpad path> --label "<ready|planning|blocked>"
-     ```
-     A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
-   - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
-   - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
-   - **Tree comment** on every issue (*The tree comment*), once every issue exists.
-   - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
-   - **A tree rebuilt from an artifact** has its page marked landed (*Landing on an artifact*).
+3. **Mark each emptied item `ready`.** An open question may ride a landing only on the user's ask: it travels marked **open** with its findings.
+4. **Show one list and wait for "go"** — the target, then each issue's title and each parked filing, or the page's title; no labels, no links. "go" posts all of it. *"Landing should be pretty automatic after the walk."*
+5. **Post to the target.**
+   - **Issues** — in `Needs` order, so a blocker's number exists before the issue it blocks:
+     - **Label** each issue exactly one of `blocked` (it has a `Needs`), `planning` (an open question rides it), or `ready`. Create a label before its first use, idempotent:
+       ```bash
+       gh label create ready --color 0E8A16 --description "Work-ready — /slyno:start-coding can pick this up" 2>/dev/null || true
+       gh label create planning --color BFD4F2 --description "Flagged for a future planning session" 2>/dev/null || true
+       gh label create blocked --color D93F0B --description "Waiting on another issue or an external decision" 2>/dev/null || true
+       ```
+     - **Create** each issue from its body (*The issue body*), written to the scratchpad as `tree-issue-body_<slug>_<id>.md`:
+       ```bash
+       gh issue create --title "<aim>" --body-file <scratchpad path> --label "<ready|planning|blocked>"
+       ```
+       A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
+     - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
+     - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
+     - **Tree comment** on every issue (*The tree comment*), once every issue exists.
+     - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
+     - **A tree rebuilt from an artifact** has its page republished with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
+   - **An artifact** — pick the page type with `Artifact` `action: "quickstart"`, `intent: "other"`, and use what it names. A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
+     - **Design the page for this walk, like an issue body — no template.** The full tree goes in its own section at the bottom. *"The artifact is like an issue body… for an artifact, the tree goes in a section at the bottom."*
+     - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
+     - Every node nested exactly as the index, contract lines verbatim (*An item's contract*), each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
+     - An open question is marked **open**, with its *Where it is* findings beneath it.
+     - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
-7. **Reply with one coverage line per id** — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`.
+7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`; for an artifact, the URL, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body
 
@@ -277,22 +283,6 @@ Render it to the scratchpad as `tree-comment_<slug>_<id>.md`. A new issue gets `
 gh api 'repos/{owner}/{repo}/issues/<n>/comments' --jq '[.[] | select(.body | startswith("<!-- tree -->"))][0].id'
 gh api -X PATCH 'repos/{owner}/{repo}/issues/comments/<id>' -F body=@<path>
 ```
-
-## Landing on an artifact
-
-For larger planning or a visual idea that needs review before issues exist. *"This is used for product owners and larger ideas. Most ideas may turn into artifacts before issues can be created."* Steps 1–3 of *Landing* run first; open questions may ride on the user's ask, as they do on an issue.
-
-1. **Pick the page type** — `Artifact` `action: "quickstart"`, `intent: "other"`, and use what it names. Without the `Artifact` tool, say so and offer issues instead.
-2. **Design the page for this walk, like an issue body — no template.** The full tree goes in its own section at the bottom. *"The artifact is like an issue body… for an artifact, the tree goes in a section at the bottom."*
-   - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
-   - Every node nested exactly as the index, each contract line led by its id, with its quote, each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
-   - An open question is marked **open**, with its *Where it is* findings beneath it.
-   - Then the tree's `Rules` and `Traps`.
-3. **Show the target and the page's title, and wait for "go".** A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
-4. **Delete the local file only once the publish succeeds**, as *Landing* step 6. A failed publish keeps it — say so.
-5. **Reply with the URL**, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
-
-**When a tree rebuilt from an artifact later lands as issues**, republish the page with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
 
 ## Verbs
 
