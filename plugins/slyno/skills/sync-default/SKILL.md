@@ -7,7 +7,7 @@ allowed-tools: Bash(git:*)
 
 # Sync Default
 
-The user's PR has been merged. Switch to the default branch and pull the latest changes.
+The user's PR has been merged.
 
 1. Switch to the default branch and pull, in one shot:
    ```bash
@@ -19,5 +19,5 @@ The user's PR has been merged. Switch to the default branch and pull the latest 
    git fetch --prune
    git branch -vv
    ```
-   Then `git branch -D <name> <name> ...` with every `[gone]` branch written literally — never piped through `xargs` or `$(...)`. None gone → skip.
+   Then `git branch -D <name> <name> ...` with every `[gone]` branch written literally — no `xargs`, and plain commands (step 1). None gone → skip.
 3. Report the current branch, latest commit, and any branches deleted.

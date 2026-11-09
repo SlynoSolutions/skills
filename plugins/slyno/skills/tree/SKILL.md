@@ -64,7 +64,7 @@ Goal: <one sentence>
   - q6 Question — who may reorder from the receipt page
     - q9 Question — does a guest see the button disabled, or not at all?
   - q7 Tentative — the confirmation's title and body
-- q8 Parked — reordering from the admin console → /slyno:quick-idea
+- q8 Parked — reordering from the admin console → /slyno:quick-issue (idea)
 ```
 
 **Ids are names, not positions** — never renumbered, never reused. `i` for items, `q` for everything else, one counter. Every asked question leads with its id, so the user can answer any open id in any order — *"q6 owner only"*.
@@ -190,7 +190,7 @@ One question per turn (*A question node*). Walking items only.
 
 ## Off-goal work
 
-**Off-goal work is never a new local tree.** It is parked with a disposition — `/slyno:quick-issue` for a finding, `/slyno:quick-idea` for an idea — and filed at landing, in the same pass. The disposition asked in the walk is the yes; nothing is filed mid-walk.
+**Off-goal work is never a new local tree.** It is parked with a disposition — `/slyno:quick-issue`, as a finding or an idea — and filed at landing, in the same pass. The disposition asked in the walk is the yes; nothing is filed mid-walk.
 
 ## Landing
 
@@ -215,7 +215,7 @@ One question per turn (*A question node*). Walking items only.
        ```
        A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
      - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
-     - **Parked filings** — run `/slyno:quick-issue` or `/slyno:quick-idea` for each parked node, as dispositioned.
+     - **Parked filings** — run `/slyno:quick-issue` for each parked node, as a finding or an idea as dispositioned.
      - **Tree comment** on every issue (*The tree comment*), once every issue exists.
      - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
      - **A tree rebuilt from an artifact** has its page republished with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.

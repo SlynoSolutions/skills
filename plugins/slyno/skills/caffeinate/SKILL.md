@@ -4,7 +4,7 @@ description: Toggle keeping this Mac awake on power with the lid open. Use when 
 allowed-tools: Bash
 ---
 
-Toggle a system-wide stay-awake assertion. Never force the display on.
+Toggle a system-wide stay-awake assertion.
 
 Run this single check-and-toggle:
 
