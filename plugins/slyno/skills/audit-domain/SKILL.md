@@ -31,7 +31,9 @@ The user brings one of:
 - A plan or issue body (e.g., from `/slyno:tree`)
 - An existing feature they want to extend or revisit
 
-If the input is vague, ask what the user-facing surface looks like (UI, API, CLI, background job) to ground the conversation.
+**A standalone run opens a tree before its first question** — `/slyno:tree`, its `Goal:` the terms to settle. Every question this skill raises is one of that tree's question nodes, asked the way `/slyno:tree` asks it.
+
+If the input is vague, the first question is what the user-facing surface looks like (UI, API, CLI, background job).
 
 ### Bootstrap — no `CONTEXT.md` yet
 
@@ -40,8 +42,6 @@ If the input is vague, ask what the user-facing surface looks like (UI, API, CLI
 Then run the session normally against that draft. **The terms worth grilling are the ones the code fights over:** a noun that means two things in two places, two nouns that mean the same thing, a name that stopped matching what it does. Skim `docs/adr/` if it exists; there may be decisions already recorded that the glossary should use the vocabulary of.
 
 Don't try to cover the codebase. The twenty nouns the system is actually about, and stop — a glossary nobody finishes reading is worse than none.
-
-Ask questions one at a time, waiting for feedback before continuing. For each question, provide your recommended answer. If a question can be answered by exploring the codebase, explore instead of asking. All questions are plain text in the conversation; for discrete decisions, write a short numbered list of options, recommendation first.
 
 ## File layout
 
@@ -68,21 +68,23 @@ Stay single-context unless the user asks to split. When promoting: create `CONTE
 
 ## During the session
 
+Each of the four below is a question node in the tree (*Starting the session*).
+
 ### Check against the glossary
 
-When the user uses a term that conflicts with `CONTEXT.md`, surface it: "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
+A term the user uses against its `CONTEXT.md` meaning — the glossary's meaning beside the one they seem to mean.
 
 ### Clarify ambiguous terms
 
-When terms are vague or overloaded, propose a precise canonical term: "You're saying 'account' — do you mean Customer or User?"
+A vague or overloaded term — the precise canonical term proposed, beside the terms it could mean.
 
 ### Discuss concrete scenarios
 
-Stress-test domain relationships with specific scenarios that probe edge cases and force precision about boundaries.
+A specific scenario that probes an edge case of a domain relationship and forces precision about its boundary.
 
 ### Cross-reference with code
 
-When the user states how something works, verify against the code. Surface contradictions: "Your code cancels entire Orders, but you said partial cancellation is possible — which is right?"
+How the user says something works, verified against the code — a contradiction is the code's behaviour beside what they said.
 
 ### Update CONTEXT.md inline
 
@@ -110,10 +112,11 @@ Summarize what was resolved, what changed in `CONTEXT.md`, and any ADRs created.
 1. One commit matching the repo's `git log` convention (`docs: <what was resolved>`), no AI attribution, no co-author trailer.
 2. Push immediately.
 3. Write the PR body to a scratchpad file `audit-domain-pr_<repo>.md` (the *Scratchpad Directory* path in your system prompt) — what shifted in the domain language and why — then `gh pr create --title "<concise title>" --body-file <that path>`. Surface the URL. **Never merge.**
+4. A standalone run's PR is its tree's landing — delete the tree file once the PR opens.
 
 If the design is heading toward implementation, suggest `/slyno:tree` as the next step.
 
 ## Relationship to other skills
 
-- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads.
+- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, run `/slyno:audit-domain` to resolve it before the term spreads — its questions join that walk's tree.
 - **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *recorded*; the build is where one gets *flagged*.
