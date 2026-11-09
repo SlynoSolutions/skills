@@ -28,7 +28,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
 **Entry:**
 - **`/slyno:start-coding <number>`** — read the issue (`gh issue view <n> --json number,title,body,labels,state,assignees,comments`), then gate:
   - **Closed** → say so and stop. **Assigned to someone else** → flag it and ask.
-  - **`blocked`** → stop. The blocker clears first, then `/slyno:tree <n>` folds the resolution in.
+  - **An open blocked-by** → stop. The blocker clears first. Check with `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){blockedBy(first:20){nodes{number state}}}}}'` — any `OPEN` node blocks.
   - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:tree <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
