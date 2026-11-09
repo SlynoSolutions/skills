@@ -174,7 +174,8 @@ One question per turn, led by its id, with numbered options (*A question node*),
 
 **Each item's walk opens with `/slyno:conventions` over the surface its aim names — before the first question, and the only conventions run the item gets.** *"If we don't load the conventions at the start, we miss questions... a bad question can lead us off worse than no question."* Precedent shapes the questions rather than checking them afterwards. A layer the walk reaches that the opening read didn't cover has its siblings read before it is asked about (*Precedent*). To the user it is *"reading what the repo already does for this"*.
 
-- **Every question is tested against its item's aim before it is asked — not against its depth.** Any number of on-aim questions, nested however deep, is fine; an item can need a dozen to be built properly. **Off-aim → recommend parking it (*Off-goal work*), or no change**, and ask that instead.
+- **Every question is tested against its item's aim before it is asked — not against its depth.** Any number of on-aim questions, nested however deep, is fine; an item can need a dozen to be built properly.
+- **Anything the item's change makes wrong or redundant is part of that item, folded in without asking. Related work in the same files and context is a new item in this tree. Only unrelated work is parked (*Off-goal work*).** *"If we're in the area and it's part of the same context, that's what either a new item in the current tree is for, or you roll it into the aim of the current item."*
 - **When answers keep rewording the aim, the item wasn't defined well enough.** Stop walking and suggest a tighter aim, or a split into two items.
 - **Depth-first** — the next question is the nearest open descendant of the one just answered, while its context is loaded.
 - **Explore before asking.** If the code or a record answers it, read it and write the contract line (*Precedent*).
