@@ -111,5 +111,5 @@ Toggle a system-wide stay-awake assertion on this Mac (power + lid open). The di
 To use a skill in a specific repo instead of globally:
 
 ```bash
-cp -r skills/start-coding /path/to/your/project/.claude/skills/
+cp -r plugins/slyno/skills/start-coding /path/to/your/project/.claude/skills/
 ```

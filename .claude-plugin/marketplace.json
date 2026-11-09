@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "slyno",
-      "source": "./",
+      "source": "./plugins/slyno",
       "description": "Plan in a durable decision tree, author issues, build, and review — the Slyno build loop."
     }
   ]
