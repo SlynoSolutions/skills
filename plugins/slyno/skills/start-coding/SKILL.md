@@ -1,8 +1,8 @@
 ---
 name: start-coding
-description: The build loop — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. Runs with or without an issue behind it; given an issue it gates on the `ready` label and offers a not-ready one as a baseline build. Use as `/slyno:start-coding` (pick up the current conversation), `/slyno:start-coding <title>` (fresh), or `/slyno:start-coding <number>` (an issue as the contract or the baseline).
+description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:tree <n>`. Use as `/slyno:start-coding <number>`.
 user-invocable: true
-arguments: title or issue number (optional)
+arguments: issue number
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
 ---
 
@@ -10,7 +10,7 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotn
 
 You are a peer architect building. Direct, opinionated, push back on flaws.
 
-**This is the one build loop.** Every path into code runs it — with an issue behind it or without. There is no separate "trust the spec and build it in one pass" path, because that path is what produced four hundred lines where seventy were needed.
+**This is the one build loop.** Every path into code runs it — a `ready` issue, a `/slyno:quick-code` build, a `/slyno:work-pr` rework. There is no separate "trust the spec and build it in one pass" path, because that path is what produced four hundred lines where seventy were needed.
 
 **Why it's a loop and not a plan.** Plenty can't be nailed on paper — UI, interaction, transitions, feel — and you discover the shape by building and reacting. But the deeper reason holds even for pure logic: *the mechanism can only be chosen by someone who has read the code*. Interleaving grill and build puts that decision where the information is.
 
@@ -26,21 +26,18 @@ Use Glob to find files and Grep to search content. Never use `find`, `grep`, `rg
 No branch yet, no ceremony. Just enough shared direction to write the first increment.
 
 **Entry:**
-- **`/slyno:start-coding <title>`** — the title *is* the seed. Take it as the rough target and go.
-- **`/slyno:start-coding` (no arg)** — the "we've been chatting, now build" case. Pull the target from the conversation; the conclusions are already on the table. Restate the direction in 1-2 lines, then go. Don't re-grill from a blank page.
-- **`/slyno:start-coding <number>`** — an issue behind the run. Read it (`gh issue view <n> --json number,title,body,labels,state,assignees,comments`), then gate:
+- **`/slyno:start-coding <number>`** — read the issue (`gh issue view <n> --json number,title,body,labels,state,assignees,comments`), then gate:
   - **Closed** → say so and stop. **Assigned to someone else** → flag it and ask.
   - **`blocked`** → stop. The blocker clears first, then `/slyno:tree <n>` folds the resolution in.
-  - **No `ready`** → one line, then wait: *"#<n> isn't ready — `/slyno:tree <n>` first, or go to build it as a baseline."* Never build a not-ready issue without that go.
+  - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:tree <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
+- **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
+- **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
 - **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. **Skipping the gate never skips the precedent check** — a rework that introduces any new shape still names the closest existing implementation first, in one line, before the edit.
-- **Resume** — already on a feature branch from a prior run: `git fetch`, then `git status`. Uncommitted files → ask whether to commit, stash, or discard. Then check its PR (`gh pr list --head <branch> --state all --json number,state`): **open** → a review round, so stop and hand off to `/slyno:work-pr <pr>`; **merged** → `sync-default`, then start fresh; **none** → pick up where it left off.
 
 ### The contract — what the issue binds, and what it doesn't
 
-- **Issue carries `ready`** → its **Acceptance Criteria are the contract.** Every one must be satisfied; nothing beyond them gets built without asking. `## Scope` DON'Ts are hard walls. `## Constraints`, if present, are invariants you do not trade away.
-- **Issue without `ready`**, built on the user's go → it's a **baseline**: it bounds capability, the loop discovers the rest. Its `## Open Questions` are your opening grill agenda.
-- **No issue** → the target agreed in Phase 0 is the baseline.
+The issue's **Acceptance Criteria are the contract.** Every one must be satisfied; nothing beyond them gets built without asking. `## Scope` DON'Ts are hard walls. `## Constraints`, if present, are invariants you do not trade away.
 
 **Any implementation guidance the issue contains is a hypothesis you own and are expected to beat.** Older issues carry `## Implementation`, `### Files`, `### Context to Read` bands written under a retired bar — they were guesses about code nobody had read, and they are now also stale. Read them for intent, then decide for yourself from the actual code. **If the issue's mechanism isn't the simplest thing that satisfies the ACs, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
 
@@ -54,37 +51,16 @@ Parallel calls, no `&&` chaining. Confirm we're in a repo; parse `owner/repo`. *
 
 Load domain context if present: read root `CONTEXT.md` (or the relevant per-context one via `CONTEXT-MAP.md`). Don't block on its absence.
 
-**Read the code the work touches** — this is the part no issue could do for you. Glob/Grep to find the surface, read the central files, and find out what already exists before you add anything.
+**Read the code the work touches** — this is the part the issue couldn't do for you. Glob/Grep to find the surface, read the central files, and find out what already exists before you add anything.
 
 ---
 
 ## Phase 0.5 — The approach gate
 
-**Before the first line of code, when no contract is behind the run** — no `ready` issue. One message from you, one word back. This is the checkpoint that catches over-building while it's still free.
+**The gate posts only on a deviation from the contract**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
 
-**A contract behind the run → the gate posts only on a deviation from it**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
-
-Post exactly this shape — no preamble, nothing else. **The closing "Go?" is part of the shape and is never dropped**: without it the block reads as a statement and the user doesn't know you're blocked on them.
-
-> **Approach:** \<2-3 lines, plain English — the mechanism, and where it lives\>
-> **Platform first:** \<the framework primitive this uses — or the one you considered and why it genuinely doesn't fit\>
-> **Precedent:** \<the closest existing implementation in this repo, `file:line`, and what it does — or "first of its kind" once you have actually looked\>
-> **Scope:** \<what the change touches — the files/areas, no line-count estimate\>
-> **Smaller alternative rejected:** \<one line — or "none, this is the smallest thing that works"\>
-> **Parked:** \<each item named with its disposition — or omit the line entirely when nothing is parked\>
->
-> Go = \<exactly what this authorizes\>
-
-Then **wait**. "go" proceeds; anything else re-opens it. A question of his is not a go either — but answering one mid-loop doesn't halt the build; **it halts when your answer raises a problem, a trade-off, or a mitigation you invented, and then the gate is re-posted rather than built on** (`CLAUDE.md`, *A question is not a go*).
-
-- **Platform-first is not optional.** Before writing any infrastructure — a notifier, dispatcher, event bus, cache, retry, scheduler, state broadcast, observer chain — name what the platform already ships and say why it doesn't fit. `NotificationCenter`, `URLSession`, SwiftUI environment, ASP.NET middleware, `IHostedService`, `IMemoryCache`, `Channel<T>`, `CancellationToken`. **Hand-rolled infrastructure where a platform primitive exists is the most expensive mistake this loop makes, and review never catches it** — the code is fine, it just shouldn't exist.
-- **Precedent is not optional either, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
+- **Precedent is not optional, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
 - **A user-facing string is checked against `CONTEXT.md`'s ubiquitous language before it is offered, and takes the punctuation of the strings beside it.** The glossary names the word and often names the ones to avoid, so a synonym that reads fine is still wrong. A sentence takes a full stop; a title, button or label does not — match the siblings on the screen, and fix a discrepancy you notice while you are there.
-- **Open every file the plan will edit before posting the gate.** A plan built on a grep gates on a guess.
-- **Before the gate, read only the repo.** Third-party behaviour — a library's docs, a vendor API, a CLI's flags — is checked after go.
-- **Threading a dependency through layers is a smell, not a design.** If the approach involves passing something through three or more constructors, factories, or composition roots to reach one consumer, the platform almost certainly has the answer. Say what it is.
-- **A parked item is named with its disposition — never counted.** "2 parked, none blocking" is unanswerable: it advertises that something exists and withholds what it is. Each carries *promoted into this plan* or a finding's disposition (*The findings gate*), and "Go" accepts them all at once. They ride in the report (*Hand off*), never in the PR body.
-- **With no contract, skip the gate only for a genuinely trivial change** (a few lines in one file) — and say in one line that you're skipping it.
 
 ---
 
@@ -120,14 +96,13 @@ For the decisions *this increment* forces, interview toward shared understanding
 ### 2. Branch at the first line of code (lazy, silent)
 **Right before your first `Edit`/`Write`** — not before. The `branch-guard` hook blocks edits on the default branch, so this is also mechanically required.
 - The contract names a branch → create it from the default branch and push it.
-- Already on a feature branch (resume) → use it, skip creation.
-- On the default branch → run `sync-default` first, then derive a slug from the target (lowercase, spaces→`-`, strip non-`[a-z0-9-]`, ~40 chars). **Issue behind the run → prefix it `<number>-`** (`693-booked-rename-confirm-reasons`); no issue → bare slug. Create and push:
+- Otherwise → run `sync-default` first, then derive a slug from the issue title (lowercase, spaces→`-`, strip non-`[a-z0-9-]`, ~40 chars), prefixed `<number>-` (`693-booked-rename-confirm-reasons`). Create and push:
   ```bash
   git checkout -b <slug>
   git push -u origin <slug>
   ```
   **Don't confirm the name and don't announce it.**
-- **Issue behind the run** → assign it (idempotent):
+- Assign the issue (idempotent):
   ```bash
   gh issue edit <number> --add-assignee @me
   ```
@@ -153,7 +128,7 @@ Show, get the reaction, fold it in, next increment.
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 
-When nothing is left to fold in, ask in one line: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
+When nothing is left to fold in, check the build against the issue. **Any deviation** — by the PR body's *Deviation* bar in Phase 2 → list each one in a line and wait for the user's ok before Phase 2. **None** → straight into Phase 2 and the PR, no stop.
 
 ### 6. Commit and push the increment
 Commit per meaningful increment and push immediately — the user follows along remotely, and the branch squash-merges to one commit anyway. Match the repo's `git log` convention (`<area>: <what changed>`). No AI attribution, no co-author trailer. **Never review here** — the review pass happens once, in Phase 2, when the functionality has settled.
@@ -201,7 +176,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-When the user says "go" to prep, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch.
+Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch.
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
@@ -212,7 +187,7 @@ When the user says "go" to prep, land it clean. Every review below runs, and the
 Then re-run **the findings gate** over everything the reviews return, before a word of it reaches the report. Same four questions. Expect to discard most of it: the agents cannot see reachability across the codebase, so they surface plausible shapes rather than live defects. Discarding a finding is the pass working, not the pass failing — and a withdrawal you can explain is worth more than a list he has to disprove.
 
 1. **`/simplify`** — apply only what this build left behind (dead code, unused state, a duplicate helper) or what drifts from an existing sibling it cites by `file:line`. Everything else is taste: neither applied nor listed. While you're in the diff, two checks nothing else makes:
-   - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The approach gate asked this before the code existed; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
+   - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The global `CLAUDE.md` asks it before code exists; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
    - **ADR immutability** — only when the diff touches `docs/adr/`. Any edit to an `Accepted` ADR's body is wrong; revert it and take the **ADR gate** above.
 2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. Serious / design-level → stop and surface, don't paper over.
 3. **Contract check** — every acceptance criterion satisfied, nothing built beyond them, no `## Scope` DON'T crossed.
@@ -235,16 +210,14 @@ One line, this shape:
 
 **Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never suggest `high` or `ultra`.**
 
-Then **wait**. He types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name what you dropped and why → you resume at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
+Then **wait**. He types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name what you dropped and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
 
 **A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — say you dropped it and move on. Relaying an inflated finding costs a triage he did not need; applying one silently costs him a change he never asked for.
 
 ### Commit, push, open the PR
 1. **One ship commit** — remaining increment work + all review fixes together. Match the repo's `git log` convention. No AI attribution, no co-author trailer.
 2. **Push it immediately** — a commit is never left unpushed; the user reviews remotely.
-3. **Write the PR body** (Write tool → scratchpad file `build_pr_body_<slug>.md`). Which shape depends on whether an issue is behind the run.
-
-   **Issue behind the run → the issue is the body.** One line:
+3. **Write the PR body** (Write tool → scratchpad file `build_pr_body_<slug>.md`). **The issue is the body.** One line:
    ```markdown
    Closes #<n>
    ```
@@ -255,21 +228,7 @@ Then **wait**. He types the command → the review reports → you check each fi
    ```
    Cleanup, renames, small refactors, an AC met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
 
-   **No issue (build-and-grill) → write the full body**, since nothing else describes the change. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":
-   ```markdown
-   ## What & why
-   <what got built and the reasoning>
-
-   ## Decisions made mid-build
-   <notable calls and why — omit if none>
-
-   ## Breaking changes
-   <public interface / API / DTO shape changes — omit if none>
-
-   ## Migration
-   <required `.sql` when the project has no migration tool — omit otherwise>
-   ```
-   Attach the harness renders inline with a one-line caption each, either shape.
+   Attach the harness renders inline with a one-line caption each.
 4. **Open the PR ready for review** (non-draft — the user *is* the reviewer):
    ```bash
    gh pr create --title "<concise title>" --body-file <scratchpad path>
@@ -301,10 +260,10 @@ Then stop. **Never merge** — the user squash-merges from the app when satisfie
 
 ## Phase rules
 - Phase 0 ends when there's enough shared direction to write the first increment — not a full spec.
-- **Phase 0.5 runs whenever no contract is behind the run.** Approach + platform primitive + precedent + scope + rejected alternative + "Go?", then wait. Skipped only for a trivial change, and said out loud. With a contract, it posts only on a deviation from it.
-- **The precedent check survives every skip of that gate.** A trivial change, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one. The gate is where it is *reported*; the lookup itself is unconditional.
+- **Phase 0.5 posts only on a deviation from the contract.**
+- **The precedent check survives every skip of that gate.** A contract built as written, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one. A gate, when one posts, is where it is *reported*; the lookup itself is unconditional.
 - The branch is created lazily at the first edit, never before, never confirmed.
-- Phase 1 loops (grill → build → show → react → commit+push) until the user says "go" to prep for a PR.
+- Phase 1 loops (grill → build → show → react → commit+push) until nothing is left to fold in; then any deviation from the issue waits for the user's ok, and none goes straight to Phase 2.
 - **The scope stop fires the moment the change outgrows the agreed approach** — not at a line count.
 - Phase 2 ends when the diff is reviewed and the PR is open (or, on a declared spike, pushed).
 - The review pass runs once per branch, in Phase 2, on the uncommitted working tree — never mid-loop, and never again because a PR hook blocked; re-run `gh pr create` instead. `/code-review medium` is suggested there, never run by you, and not at all in a draft-loop repo.

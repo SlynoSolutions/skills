@@ -21,7 +21,8 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
 | Planning | [`quick-idea`](#quick-idea) | Capture an idea of any size as an `idea` issue |
-| Building | [`start-coding`](#start-coding) | The build loop, from idea or issue to PR |
+| Building | [`start-coding`](#start-coding) | The build loop, from a `ready` issue to PR |
+| Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`work-pr`](#work-pr) | Address a PR's review comments end-to-end |
 | Review | [`conventions`](#conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
@@ -65,12 +66,17 @@ Capture an idea in one shot — any size, from a UI tweak to a hosting move — 
 
 ### start-coding
 
-The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. Runs with or without an issue behind it: a `ready` issue's acceptance criteria are the contract, and a not-ready one is offered as a baseline build (for UI/UX you only discover by building).
+The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's acceptance criteria are the contract; a not-ready one goes back to `/slyno:tree <n>`.
+
+**Usage:** `/slyno:start-coding <number>`
+
+### quick-code
+
+A loose build with no issue behind it — grill, build, show, react, iterate, ship a PR. For prototypes, POCs and UI ideas you only discover by building. Posts its own approach gate, then runs `/slyno:start-coding`'s build loop, reviews and PR included.
 
 **Usage:**
-- `/slyno:start-coding` — pick up the current conversation
-- `/slyno:start-coding <title>` — start fresh
-- `/slyno:start-coding <number>` — an issue as the contract or the baseline
+- `/slyno:quick-code` — pick up the current conversation
+- `/slyno:quick-code <title>` — start fresh
 
 ---
 
