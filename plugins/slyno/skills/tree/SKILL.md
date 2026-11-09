@@ -204,15 +204,14 @@ One question per turn (*A question node*). Walking items only.
 4. **Show one list and wait for "go"** — the target, then each issue's title and each parked filing, or the page's title; no labels, no links. "go" posts all of it. *"Landing should be pretty automatic after the walk."*
 5. **Post to the target.**
    - **Issues** — in `Needs` order, so a blocker's number exists before the issue it blocks:
-     - **Label** each issue exactly one of `blocked` (it has a `Needs`), `planning` (an open question rides it), or `ready`. Create a label before its first use, idempotent:
+     - **Label** each issue exactly one of `planning` (an open question rides it) or `ready`. A `Needs` is no label — the blocked-by link carries it. Create a label before its first use, idempotent:
        ```bash
        gh label create ready --color 0E8A16 --description "Work-ready — /slyno:start-coding can pick this up" 2>/dev/null || true
        gh label create planning --color BFD4F2 --description "Flagged for a future planning session" 2>/dev/null || true
-       gh label create blocked --color D93F0B --description "Waiting on another issue or an external decision" 2>/dev/null || true
        ```
      - **Create** each issue from its body (*The issue body*), written to the scratchpad as `tree-issue-body_<slug>_<id>.md`:
        ```bash
-       gh issue create --title "<aim>" --body-file <scratchpad path> --label "<ready|planning|blocked>"
+       gh issue create --title "<aim>" --body-file <scratchpad path> --label "<ready|planning>"
        ```
        A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
      - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
@@ -227,15 +226,13 @@ One question per turn (*A question node*). Walking items only.
      - An open question is marked **open**, with its *Where it is* findings beneath it.
      - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
-7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`; for an artifact, the URL, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
+7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`; for an artifact, the URL, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body
 
 No reference to other skills. Open Questions only while one rides the issue. *"The DoD works way better than AC's do."*
 
 ```
-Blocked by #<m>          ← only with a Needs
-
 ## Goal
 <the item's aim>
 
