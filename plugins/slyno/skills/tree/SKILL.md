@@ -82,9 +82,9 @@ Aim: the owner confirms a reorder before it is placed.
 
 Needs i1.
 
-- Who may reorder: the order's owner only — *"guests never reorder"* (q6)
+- **q6** Who may reorder: the order's owner only — *"guests never reorder"*
 - Endpoint: `POST Orders/{id}/Reorder` — copies `OrdersController.Cancel` (`OrdersController.cs:88`)
-- Wording: q7 (Tentative)
+- **q7** Wording — Tentative
 
 Build list:
 - Provider: `IOrderProvider.ReorderAsync(int accountId, int orderId) → Order` (`OrderProvider.cs`)
@@ -92,7 +92,7 @@ Build list:
 - App: `OrderProvider.reorder(orderId:)`; `ReorderConfirmSheet` (`Areas/Orders/`)
 ```
 
-- **Each line is one decision and the id it came from**, recording the exact thing decided — the name, signature, route or path — with the user's words quoted when they gave a reason, and the refused option when it would otherwise be re-proposed. A bare pick is just the decision.
+- **Each line is one decision, led by the id it came from** — `- **<id>** <decision> — *"<quote>"*`, the same shape in the file, the tree comment and an artifact's tree section, so lines copy verbatim between them. A line with no source question, like a `copies` line, carries no lead. Each records the exact thing decided — the name, signature, route or path — with the user's words quoted when they gave a reason, and the refused option when it would otherwise be re-proposed. A bare pick is just the decision.
 - **The build list names every file, type and public member the build adds or changes, by exact name, grouped by layer** — schema, provider, API, app model, view, whichever the item touches. It is what makes the contract buildable rather than descriptive.
 - **A precedent line names its sibling** — `copies <symbol> (<file:line>)` (*Precedent*).
 - An item's own traps and rules live in its contract; the tree-level `Traps` and `Rules` hold only what crosses items.
@@ -158,7 +158,7 @@ From q6.
 1. **Look.**
    - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments,closedByPullRequestsReferences`). A `CLOSED` issue → say so and stop. An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise:
      - **Reconcile first.** Find what already shipped — the closing PRs from that view, and the PRs that mention it (`gh api 'repos/{owner}/{repo}/issues/<n>/timeline' --jq '[.[] | select(.event=="cross-referenced" or .event=="connected")]'`) — and check each checkable line of the body against the code. Report the drift before walking. Everything landed or moot → recommend closing it, or narrowing it to what is left, instead of a walk.
-     - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines `(from #<n> body)`. Its landing updates issue `<n>` in place (*Landing*).
+     - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines led by `**body**`. Its landing updates issue `<n>` in place (*Landing*).
    - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing on an artifact*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
    - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-domain` first, to ground the domain language; never block on it.
@@ -258,7 +258,7 @@ Goal: <one sentence>. *"<the user's words>"*
 Siblings: #<n> <aim> · #<m> <aim>
 
 - **i4** <aim>
-  - <a contract line with its id and quote>
+  - **<id>** <decision> — *"<quote>"*
   - **q9** <title> — **open**
     - <its Where it is: file pointers and what the reads found>
 - **q8** Parked — <title> → <link to its filing>
@@ -269,6 +269,8 @@ Rules:
 Traps:
 - <each tree-level trap>
 ```
+
+A tree comment never names its own issue number — GitHub links `#<n>` to the issue it sits on.
 
 Render it to the scratchpad as `tree-comment_<slug>_<id>.md`. A new issue gets `gh issue comment <n> --body-file <path>`. An issue the tree was rebuilt from has its comment updated in place, found by its marker:
 ```bash
@@ -283,7 +285,7 @@ For larger planning or a visual idea that needs review before issues exist. *"Th
 1. **Pick the page type** — `Artifact` `action: "quickstart"`, `intent: "other"`, and use what it names. Without the `Artifact` tool, say so and offer issues instead.
 2. **Design the page for this walk, like an issue body — no template.** The full tree goes in its own section at the bottom. *"The artifact is like an issue body… for an artifact, the tree goes in a section at the bottom."*
    - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
-   - Every node nested exactly as the index, each contract line with its id and quote, each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
+   - Every node nested exactly as the index, each contract line led by its id, with its quote, each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
    - An open question is marked **open**, with its *Where it is* findings beneath it.
    - Then the tree's `Rules` and `Traps`.
 3. **Show the target and the page's title, and wait for "go".** A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
