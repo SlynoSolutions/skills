@@ -128,7 +128,7 @@ Show, get the reaction, fold it in, next increment.
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 
-When nothing is left to fold in, ask in one line: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
+When nothing is left to fold in, check the build against the issue. **Any deviation** — built differently from what the issue described → list each one in a line and wait for the user's ok before Phase 2. **None** → straight into Phase 2 and the PR, no stop.
 
 ### 6. Commit and push the increment
 Commit per meaningful increment and push immediately — the user follows along remotely, and the branch squash-merges to one commit anyway. Match the repo's `git log` convention (`<area>: <what changed>`). No AI attribution, no co-author trailer. **Never review here** — the review pass happens once, in Phase 2, when the functionality has settled.
@@ -176,7 +176,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-When the user says "go" to prep, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch.
+Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch.
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
@@ -263,7 +263,7 @@ Then stop. **Never merge** — the user squash-merges from the app when satisfie
 - **Phase 0.5 posts only on a deviation from the contract.**
 - **The precedent check survives every skip of that gate.** A contract built as written, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one. A gate, when one posts, is where it is *reported*; the lookup itself is unconditional.
 - The branch is created lazily at the first edit, never before, never confirmed.
-- Phase 1 loops (grill → build → show → react → commit+push) until the user says "go" to prep for a PR.
+- Phase 1 loops (grill → build → show → react → commit+push) until nothing is left to fold in; then any deviation from the issue waits for the user's ok, and none goes straight to Phase 2.
 - **The scope stop fires the moment the change outgrows the agreed approach** — not at a line count.
 - Phase 2 ends when the diff is reviewed and the PR is open (or, on a declared spike, pushed).
 - The review pass runs once per branch, in Phase 2, on the uncommitted working tree — never mid-loop, and never again because a PR hook blocked; re-run `gh pr create` instead. `/code-review medium` is suggested there, never run by you, and not at all in a draft-loop repo.
