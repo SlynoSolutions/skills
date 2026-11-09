@@ -33,7 +33,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
 - **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
-- **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. **Skipping the gate never skips the precedent check** — a rework that introduces any new shape still names the closest existing implementation first, in one line, before the edit.
+- **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. Skipping the gate never skips the precedent check (*Phase 0.5*).
 
 ### The contract — what the issue binds, and what it doesn't
 
@@ -60,6 +60,7 @@ Load domain context if present: read root `CONTEXT.md` (or the relevant per-cont
 **The gate posts only on a deviation from the contract**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
 
 - **Precedent is not optional, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
+- **The precedent lookup is unconditional.** A contract built as written, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one, in one line, before the edit. A gate, when one posts, is only where it is *reported*.
 - **A user-facing string is checked against `CONTEXT.md`'s ubiquitous language before it is offered, and takes the punctuation of the strings beside it.** The glossary names the word and often names the ones to avoid, so a synonym that reads fine is still wrong. A sentence takes a full stop; a title, button or label does not — match the siblings on the screen, and fix a discrepancy you notice while you are there.
 
 ---
@@ -134,12 +135,12 @@ When nothing is left to fold in, check the build against the issue. **Any deviat
 Commit per meaningful increment and push immediately — the user follows along remotely, and the branch squash-merges to one commit anyway. Match the repo's `git log` convention (`<area>: <what changed>`). No AI attribution, no co-author trailer. **Never review here** — the review pass happens once, in Phase 2, when the functionality has settled.
 
 ### Off-ramps (take them, don't sprawl)
-- **The scope stop tripped** — see above. Present the smaller shape and wait.
-- **A capability question surfaced** — see **The boundary**. Stop and ask; don't build it and report afterwards.
+- **The scope stop tripped** (*The scope stop*).
+- **A capability question surfaced** (*The boundary*).
 - **The build would falsify an ADR** — the **ADR gate** below. Stop and ask; never edit one mid-increment.
 - **Out-of-scope finding** — the **findings gate** below. Note it, keep building, surface it at the end.
 - **A discovery inside the approved plan** — not an off-ramp. Decided, not asked: state the assumption, apply it, flag it in one line. It stops the loop only if it changes a decision the user made.
-- **The remaining work is genuinely new capability** — stop and ask, per **The boundary**. Applying the same change to more of the codebase is not that.
+- **The remaining work is genuinely new capability** (*The boundary*). Applying the same change to more of the codebase is not that.
 
 ### The ADR gate — the body of an Accepted ADR is immutable
 
@@ -176,7 +177,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch.
+Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
@@ -215,7 +216,7 @@ Then **wait**. He types the command → the review reports → you check each fi
 **A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — say you dropped it and move on. Relaying an inflated finding costs a triage he did not need; applying one silently costs him a change he never asked for.
 
 ### Commit, push, open the PR
-1. **One ship commit** — remaining increment work + all review fixes together. Match the repo's `git log` convention. No AI attribution, no co-author trailer.
+1. **One ship commit** — remaining increment work + all review fixes together, message and attribution as in step 6 (*Phase 1*).
 2. **Push it immediately** — a commit is never left unpushed; the user reviews remotely.
 3. **Write the PR body** (Write tool → scratchpad file `build_pr_body_<slug>.md`). **The issue is the body.** One line:
    ```markdown
@@ -254,20 +255,4 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 
 A section with nothing in it is omitted.
 
-Then stop. **Never merge** — the user squash-merges from the app when satisfied. Review comments are `/slyno:work-pr`'s job.
-
----
-
-## Phase rules
-- Phase 0 ends when there's enough shared direction to write the first increment — not a full spec.
-- **Phase 0.5 posts only on a deviation from the contract.**
-- **The precedent check survives every skip of that gate.** A contract built as written, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one. A gate, when one posts, is where it is *reported*; the lookup itself is unconditional.
-- The branch is created lazily at the first edit, never before, never confirmed.
-- Phase 1 loops (grill → build → show → react → commit+push) until nothing is left to fold in; then any deviation from the issue waits for the user's ok, and none goes straight to Phase 2.
-- **The scope stop fires the moment the change outgrows the agreed approach** — not at a line count.
-- Phase 2 ends when the diff is reviewed and the PR is open (or, on a declared spike, pushed).
-- The review pass runs once per branch, in Phase 2, on the uncommitted working tree — never mid-loop, and never again because a PR hook blocked; re-run `gh pr create` instead. `/code-review medium` is suggested there, never run by you, and not at all in a draft-loop repo.
-- Grill and build interleave — never one big upfront grill, never silent building.
-- **A `ready` issue's Acceptance Criteria are the contract. Everything else it says is a hypothesis you own and are expected to beat.**
-- Presentation is built without asking. **Capability, ADRs, and filing anything on GitHub are always asked** — in every phase, and never satisfied by reporting the change after making it.
-- The agent never merges. Never nudge the user forward.
+Then stop — never merge (*Start Coding*), and never nudge the user forward. Review comments are `/slyno:work-pr`'s job.
