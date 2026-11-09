@@ -32,7 +32,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:tree <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
-- **Routed from `/slyno:quick-code`** — the contract is the approach the user said go to at its gate; there is no issue. Follow from Phase 1, with what quick-code carries in.
+- **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
 - **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. **Skipping the gate never skips the precedent check** — a rework that introduces any new shape still names the closest existing implementation first, in one line, before the edit.
 
 ### The contract — what the issue binds, and what it doesn't
@@ -128,7 +128,7 @@ Show, get the reaction, fold it in, next increment.
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 
-When nothing is left to fold in, check the build against the issue. **Any deviation** — built differently from what the issue described → list each one in a line and wait for the user's ok before Phase 2. **None** → straight into Phase 2 and the PR, no stop.
+When nothing is left to fold in, check the build against the issue. **Any deviation** — by the PR body's *Deviation* bar in Phase 2 → list each one in a line and wait for the user's ok before Phase 2. **None** → straight into Phase 2 and the PR, no stop.
 
 ### 6. Commit and push the increment
 Commit per meaningful increment and push immediately — the user follows along remotely, and the branch squash-merges to one commit anyway. Match the repo's `git log` convention (`<area>: <what changed>`). No AI attribution, no co-author trailer. **Never review here** — the review pass happens once, in Phase 2, when the functionality has settled.
@@ -187,7 +187,7 @@ Once step 5 clears, land it clean. Every review below runs, and the code-review 
 Then re-run **the findings gate** over everything the reviews return, before a word of it reaches the report. Same four questions. Expect to discard most of it: the agents cannot see reachability across the codebase, so they surface plausible shapes rather than live defects. Discarding a finding is the pass working, not the pass failing — and a withdrawal you can explain is worth more than a list he has to disprove.
 
 1. **`/simplify`** — apply only what this build left behind (dead code, unused state, a duplicate helper) or what drifts from an existing sibling it cites by `file:line`. Everything else is taste: neither applied nor listed. While you're in the diff, two checks nothing else makes:
-   - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? It was asked before the code existed; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
+   - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The global `CLAUDE.md` asks it before code exists; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
    - **ADR immutability** — only when the diff touches `docs/adr/`. Any edit to an `Accepted` ADR's body is wrong; revert it and take the **ADR gate** above.
 2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. Serious / design-level → stop and surface, don't paper over.
 3. **Contract check** — every acceptance criterion satisfied, nothing built beyond them, no `## Scope` DON'T crossed.

@@ -20,7 +20,7 @@ You are a peer architect building. Direct, opinionated, push back on flaws.
 - **`/slyno:quick-code` (no arg)** — the "we've been chatting, now build" case. Pull the target from the conversation; the conclusions are already on the table. Restate the direction in 1-2 lines, then go. Don't re-grill from a blank page.
 - **A number** → one line, then stop: *"An issue builds with `/slyno:start-coding <n>`."*
 
-Then run start-coding's Phase 0 *Preflight* and *Read the code the work touches*, and post the gate below.
+Then invoke `Skill(start-coding)` and follow it as its *Routed from `/slyno:quick-code`* entry — the gate below, then the loop, with the differences under *Build*.
 
 ---
 
@@ -53,7 +53,7 @@ Then **wait**. "go" proceeds; anything else re-opens it. A question of his is no
 
 ## Build — the one loop
 
-On go, invoke `Skill(start-coding)` and follow it from Phase 1 through Phase 2 and the hand-off, as its *Routed from `/slyno:quick-code`* entry. Four things differ, and you carry them in:
+On go, follow start-coding from Phase 1 through Phase 2 and the hand-off. Four things differ, and you carry them in:
 
 - **The contract is the approach the user said go to.** It bounds capability, the scope stop measures against it, and Phase 2's contract check reads it in place of acceptance criteria.
 - **There is no issue to deviate from**, so step 5 ends on one line instead: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
