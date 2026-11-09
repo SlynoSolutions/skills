@@ -55,7 +55,7 @@ Then **wait**. "go" proceeds; anything else re-opens it. A question of his is no
 
 On go, follow start-coding from Phase 1 through Phase 2 and the hand-off. Four things differ, and you carry them in:
 
-- **The contract is the approach the user said go to.** It bounds capability, the scope stop measures against it, and Phase 2's contract check reads it in place of acceptance criteria.
+- **The contract is the approach the user said go to.** It bounds capability, the scope stop measures against it, and Phase 2's contract check reads it in place of the Definition of Done.
 - **There is no issue to deviate from**, so step 5 ends on one line instead: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
 - **The branch is a bare slug** from the target — no `<number>-` prefix, and no issue to assign.
 - **The PR body is the full body**, since nothing else describes the change. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":

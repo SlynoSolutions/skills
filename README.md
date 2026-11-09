@@ -66,7 +66,7 @@ Capture an idea in one shot — any size, from a UI tweak to a hosting move — 
 
 ### start-coding
 
-The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's acceptance criteria are the contract; a not-ready one goes back to `/slyno:tree <n>`.
+The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's Definition of Done is the contract; a not-ready one goes back to `/slyno:tree <n>`.
 
 **Usage:** `/slyno:start-coding <number>`
 

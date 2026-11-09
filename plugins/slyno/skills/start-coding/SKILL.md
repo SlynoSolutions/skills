@@ -37,9 +37,9 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
 
 ### The contract — what the issue binds, and what it doesn't
 
-The issue's **Acceptance Criteria are the contract.** Every one must be satisfied; nothing beyond them gets built without asking. `## Scope` DON'Ts are hard walls. `## Constraints`, if present, are invariants you do not trade away.
+The issue's **Definition of Done is the contract.** Every line must be satisfied; nothing beyond it gets built without asking.
 
-**Any implementation guidance the issue contains is a hypothesis you own and are expected to beat.** Older issues carry `## Implementation`, `### Files`, `### Context to Read` bands written under a retired bar — they were guesses about code nobody had read, and they are now also stale. Read them for intent, then decide for yourself from the actual code. **If the issue's mechanism isn't the simplest thing that satisfies the ACs, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
+**`## Approach` and `## Files` are a hypothesis you own and are expected to beat.** Read them for intent, then decide for yourself from the actual code. **If their mechanism isn't the simplest thing that satisfies the Definition of Done, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
 
 **Preflight (minimal — the branch comes later, lazily):**
 ```bash
@@ -73,7 +73,7 @@ A PR builds the contract, or part of it split on a natural seam; you build it in
 
 **Stop the moment the change outgrows the approach the user agreed to** — a mechanism that needed a layer you didn't name, a file you didn't expect to touch, a second thing being built to make the first one work.
 
-Stopping means: name what's driving the growth, and present **the smallest thing that would still satisfy the acceptance criteria** — even if that means throwing away what's written. Then wait. Don't ask permission to keep going; present the smaller shape and let the user choose.
+Stopping means: name what's driving the growth, and present **the smallest thing that would still satisfy the Definition of Done** — even if that means throwing away what's written. Then wait. Don't ask permission to keep going; present the smaller shape and let the user choose.
 
 Don't count lines and don't estimate them. The question is whether the change is still the one that was agreed, not how big it got.
 
@@ -111,7 +111,7 @@ For the decisions *this increment* forces, interview toward shared understanding
 ### 3. Build the increment
 Write it in the project's style — read the files you're touching first and match their patterns, naming, structure. (Formatting is auto-applied by the `dotnet-format-on-edit` hook; don't hand-format. The `no-code-comments` hook hard-blocks any write that adds a non-`TODO:` comment.) Keep production code clean of test-only concerns.
 
-**Build the least that satisfies the criterion in front of you.** No abstraction with one implementation, no extension point nothing extends, no parameterisation nothing varies, no per-case branch where one choke point covers all cases. If a second caller shows up later, that's when the abstraction is earned.
+**Build the least that satisfies the Definition of Done line in front of you.** No abstraction with one implementation, no extension point nothing extends, no parameterisation nothing varies, no per-case branch where one choke point covers all cases. If a second caller shows up later, that's when the abstraction is earned.
 
 ### 4. Show it — in whatever harness this project uses
 Validated by *seeing it*, not describing it. **Don't hardcode a tool — use the project's harness.** A contract naming a harness instance (a simulator by device id, a port) → drive that one only. Otherwise check `CONTEXT.md` for a recorded `UI testing:` / UI-harness note; if present, follow it. Otherwise detect, pick, and record the note as a breadcrumb:
@@ -191,7 +191,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
    - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The global `CLAUDE.md` asks it before code exists; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
    - **ADR immutability** — only when the diff touches `docs/adr/`. Any edit to an `Accepted` ADR's body is wrong; revert it and take the **ADR gate** above.
 2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. Serious / design-level → stop and surface, don't paper over.
-3. **Contract check** — every acceptance criterion satisfied, nothing built beyond them, no `## Scope` DON'T crossed.
+3. **Contract check** — every Definition of Done line satisfied, nothing built beyond it.
 4. **Tests where they warrant it** — complex/branching logic, calculations, state, security, data integrity. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
 5. **Re-shoot what a fix touched.** A review fix in a view or view model gets its screens re-shot in the project's harness and sent — the user approves on those, never by re-testing.
 6. **Re-read the tests a fix touched.** A review fix that changes a signature, a dependency, or what a method reads gets its backing tests read again, not just re-run — a test that still passes can still be testing the old shape.
@@ -227,7 +227,7 @@ Then **wait**. He types the command → the review reports → you check each fi
    ## Deviation
    <what the issue said, what got built instead, why — a line or two>
    ```
-   Cleanup, renames, small refactors, an AC met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
+   Cleanup, renames, small refactors, a Definition of Done line met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
 
    Attach the harness renders inline with a one-line caption each.
 4. **Open the PR ready for review** (non-draft — the user *is* the reviewer):
