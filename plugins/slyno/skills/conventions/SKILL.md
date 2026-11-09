@@ -36,7 +36,7 @@ Read the repo's own stated rules first — root `CLAUDE.md`, any `CONTEXT.md`, t
 For each new or changed construct in scope, four steps and no others:
 
 1. **Name the construct.** Not the file — the decision. An HTTP verb. A route shape. A return type. A DTO's shape. A provider method's name and parameter order. A nullable-versus-throwing choice. The wording of a user-facing string. A test's base class. A naming prefix.
-2. **Find the closest pre-existing analogue** and cite it `file:line`. Grep widely and do not stop at the first plausible hit — the whole failure being corrected is settling for the nearest open file. Sweep *all* of the tier: every controller, every provider, every DTO, every test file.
+2. **Find the closest pre-existing analogue** and cite it `file:line`. Grep widely and do not stop at the first plausible hit (*Conventions*). Sweep *all* of the tier: every controller, every provider, every DTO, every test file.
 3. **Match or diverge.**
 4. **If it diverges, judge it:** justified by a real difference in the case, or an unexamined slip?
 

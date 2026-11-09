@@ -19,8 +19,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 |---|---|---|
 | Grounding | [`audit-domain`](#audit-domain) | Stress-test terms, land glossary changes and ADRs as issues |
 | Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
-| Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
-| Planning | [`quick-idea`](#quick-idea) | Capture an idea of any size as an `idea` issue |
+| Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
 | Building | [`start-coding`](#start-coding) | The build loop, from a `ready` issue to PR |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`work-pr`](#work-pr) | Address a PR's review comments end-to-end |
@@ -50,15 +49,9 @@ Keep a durable decision tree for a software planning conversation. One question 
 
 ### quick-issue
 
-Capture a finding in one shot from the current session — no exploration, no clarifiers, no approval gate — as its own `planning` issue: a real thing to do, walked and built soon-ish. The walk happens later via `/slyno:tree <number>`.
+Capture a finding or an idea in one shot from the current session — no exploration, no clarifiers, no approval gate. It picks the label itself: a `planning` issue by default, a real thing to do, walked and built soon-ish via `/slyno:tree <number>`; an `idea` issue when you say idea or it's vague — any size, from a UI tweak to a hosting move, and it may never be done. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
-
-### quick-idea
-
-Capture an idea in one shot — any size, from a UI tweak to a hosting move — as an `idea` issue that may never be done, never a plan. No exploration, no clarifiers, no approval gate. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
-
-**Usage:** `/slyno:quick-idea` or `/slyno:quick-idea <one-liner>`
 
 ---
 
