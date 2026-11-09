@@ -78,7 +78,7 @@ Never silently override a recorded decision, and never "good point, done" on a c
 
 **The rework runs in the one build loop.** Invoke `Skill(start-coding)` and follow it from *Build the increment* through Phase 2's reviews and the push. That loop owns the build/show/react cycle, the scope stop, the capability boundary, `/simplify` + `/security-review`, the `/code-review` suggestion, the tests gate, and the findings gate — every one of them identical here, and none worth a second copy that drifts out of sync. Three things differ, and you carry them in:
 
-- **The contract is the comments that survived Step 3**, not an issue's acceptance criteria. Rework those and nothing beyond them.
+- **The contract is the comments that survived Step 3**, not an issue's Definition of Done. Rework those and nothing beyond them.
 - **The branch and the PR already exist.** No branch creation, no `gh pr create` — pushing updates the PR in place.
 - **Stop after the push and come back here** for Steps 5-6.
 
