@@ -1,27 +1,19 @@
 ---
 name: audit-domain
-description: Audit project context and domain language — build/update the glossary, stress-test terminology against the codebase, and record decisions as ADRs. Use to ground a repo that has no CONTEXT.md yet, or when domain language is fuzzy, terms conflict, or you're introducing new concepts.
+description: Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `/slyno:tree`. Changes nothing itself, so it can run again any time. Use to ground a repo that has no CONTEXT.md yet, or when domain language is fuzzy, terms conflict, or you're introducing new concepts.
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(mkdir:*)
 ---
 
 # Domain Audit
 
-A collaborative session to audit and sharpen domain language — checking terminology against the codebase, resolving conflicts, building the glossary, and documenting decisions that stick.
+A collaborative session to audit domain language — checking terminology against the codebase and the glossary, and settling conflicts into issues that change the glossary and record decisions.
+
+**The audit changes nothing.** No `CONTEXT.md` edit, no ADR, no branch, no PR — every resolution lands as an issue, and `/slyno:start-coding` builds it. That is what lets it run again over time without touching the repo.
 
 ## Search tools
 
 Use Glob to find files and Grep to search content. Never use `find`, `grep`, `rg`, `cat`, `head`, or `tail` via Bash — those aren't in the allowed list and will error.
-
-## Preflight
-
-Verify cwd matches the repo root:
-
-```bash
-git rev-parse --show-toplevel
-```
-
-If the result doesn't match `$PWD`, tell the user to `cd` first — `CONTEXT.md` and ADRs are written relative to the current directory and the wrong cwd will scatter them.
 
 ## Starting the session
 
@@ -31,68 +23,59 @@ The user brings one of:
 - A plan or issue body (e.g., from `/slyno:tree`)
 - An existing feature they want to extend or revisit
 
-If the input is vague, ask what the user-facing surface looks like (UI, API, CLI, background job) to ground the conversation.
+**A standalone run opens a tree before its first question** — `/slyno:tree`, its `Goal:` the terms to settle. Every question this skill raises is one of that tree's question nodes, asked the way `/slyno:tree` asks it.
+
+If the input is vague, the first question is what the user-facing surface looks like (UI, API, CLI, background job).
 
 ### Bootstrap — no `CONTEXT.md` yet
 
-`/slyno:tree` sends the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there.
+`/slyno:tree` sends the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there. The draft is a contract line of the item that creates `CONTEXT.md`.
 
 Then run the session normally against that draft. **The terms worth grilling are the ones the code fights over:** a noun that means two things in two places, two nouns that mean the same thing, a name that stopped matching what it does. Skim `docs/adr/` if it exists; there may be decisions already recorded that the glossary should use the vocabulary of.
 
 Don't try to cover the codebase. The twenty nouns the system is actually about, and stop — a glossary nobody finishes reading is worse than none.
 
-Ask questions one at a time, waiting for feedback before continuing. For each question, provide your recommended answer. If a question can be answered by exploring the codebase, explore instead of asking. All questions are plain text in the conversation; for discrete decisions, write a short numbered list of options, recommendation first.
-
 ## File layout
+
+Where the landed issue puts each change.
 
 Single-context repos: `CONTEXT.md` at root, `docs/adr/` at root for ADRs.
 
 Multi-context repos: `CONTEXT-MAP.md` at root points to per-context `CONTEXT.md` files. ADRs live per-context next to their `CONTEXT.md` (e.g. `src/billing/docs/adr/`); decisions that span contexts go in a root `docs/adr/`. Numbering is per-directory, not global.
 
-Create files lazily — only when you have something to write.
-
-### Branch at the first write (lazy, silent)
-
-`CONTEXT.md` and ADRs are repo files, so the `branch-guard` hook blocks the first Write on the default branch. **Right before that first Write** — not at preflight — get onto a branch and push it:
-
-```bash
-git checkout -b domain-<slug>
-git push -u origin domain-<slug>
-```
-
-Slug from the topic being audited (lowercase, `-` separated, ~40 chars). Already on a feature branch → use it, skip creation. Don't confirm the name and don't announce it.
-
 ### Promotion to multi-context
 
-Stay single-context unless the user asks to split. When promoting: create `CONTEXT-MAP.md` at the root, move the existing root `CONTEXT.md` into the appropriate context directory, and migrate root `docs/adr/` entries to per-context locations only when they're clearly scoped to one context — leave cross-cutting ADRs at the root.
+Stay single-context unless the user asks to split. A split is its own item: create `CONTEXT-MAP.md` at the root, move the existing root `CONTEXT.md` into the appropriate context directory, and migrate root `docs/adr/` entries to per-context locations only when they're clearly scoped to one context — leave cross-cutting ADRs at the root.
 
 ## During the session
 
+Each of the four below is a question node in the tree (*Starting the session*).
+
 ### Check against the glossary
 
-When the user uses a term that conflicts with `CONTEXT.md`, surface it: "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
+A term the user uses against its `CONTEXT.md` meaning — the glossary's meaning beside the one they seem to mean.
 
 ### Clarify ambiguous terms
 
-When terms are vague or overloaded, propose a precise canonical term: "You're saying 'account' — do you mean Customer or User?"
+A vague or overloaded term — the precise canonical term proposed, beside the terms it could mean.
 
 ### Discuss concrete scenarios
 
-Stress-test domain relationships with specific scenarios that probe edge cases and force precision about boundaries.
+A specific scenario that probes an edge case of a domain relationship and forces precision about its boundary.
 
 ### Cross-reference with code
 
-When the user states how something works, verify against the code. Surface contradictions: "Your code cancels entire Orders, but you said partial cancellation is possible — which is right?"
+How the user says something works, verified against the code — a contradiction is the code's behaviour beside what they said.
 
-### Update CONTEXT.md inline
+### A resolved term is a contract line
 
-When a term is resolved, update `CONTEXT.md` immediately — don't batch. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md). Only include terms meaningful to domain experts, not implementation details. Announce updates briefly so the user can catch drift.
+The glossary entry, written in the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md), is the contract line — the build pastes it into `CONTEXT.md`. Only terms meaningful to domain experts, not implementation details.
 
 ### Offer ADRs sparingly
 
 Default is no. Criteria and format in [ADR-FORMAT.md](./ADR-FORMAT.md); the standing rules are in `~/.claude/adr-conventions.md`, already loaded. Only offer when all three criteria hold — **and run the refactor test on every sentence before writing it: could a behaviour-preserving refactor make this wrong?** If yes it's implementation and it doesn't go in an ADR.
 
-**This is the one skill that writes ADRs deliberately** — a decision the user is making, in a conversation about the domain, which is exactly the right place for it. Everywhere else an ADR turning up mid-change is an alarm, not a deliverable. Offering here still needs his yes; it just isn't the anomaly it is elsewhere.
+**This is the one skill that decides ADRs deliberately** — a decision the user is making, in a conversation about the domain, which is exactly the right place for it. Everywhere else an ADR turning up mid-change is an alarm, not a deliverable. Offering here still needs his yes; the ADR's text is then a contract line, and the build writes the file.
 
 **Write what he said, at the length he said it.** 20 lines is a hard cap, and the common ADR is six. His one-sentence rule stays a one-sentence rule — do not expand it into scenarios, worked examples, consequence lists, or a defence. If you find yourself explaining *why the rule is good* past the single `*Why:*` line, you are inventing, and the invention is what makes the next issue fight the ADR.
 
@@ -100,20 +83,14 @@ Default is no. Criteria and format in [ADR-FORMAT.md](./ADR-FORMAT.md); the stan
 
 ## Closing the session
 
-The review is done when:
-- All new or contested terms are resolved and reflected in `CONTEXT.md`
+The audit is done when:
+- All new or contested terms are resolved into contract lines
 - No open contradictions between the design and the codebase
-- Any ADR-worthy decisions have been recorded
+- Any ADR-worthy decision the user said yes to is a contract line
 
-Summarize what was resolved, what changed in `CONTEXT.md`, and any ADRs created. Then land it — the user reviews remotely, not in the terminal:
-
-1. One commit matching the repo's `git log` convention (`docs: <what was resolved>`), no AI attribution, no co-author trailer.
-2. Push immediately.
-3. Write the PR body to a scratchpad file `audit-domain-pr_<repo>.md` (the *Scratchpad Directory* path in your system prompt) — what shifted in the domain language and why — then `gh pr create --title "<concise title>" --body-file <that path>`. Surface the URL. **Never merge.**
-
-If the design is heading toward implementation, suggest `/slyno:tree` as the next step.
+A standalone run then lands through `/slyno:tree`'s *Landing*, as issues.
 
 ## Relationship to other skills
 
-- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, pause and run `/slyno:audit-domain` to resolve it before the term spreads.
-- **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *recorded*; the build is where one gets *flagged*.
+- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, run `/slyno:audit-domain` to resolve it before the term spreads — its questions join that walk's tree.
+- **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *made*; the build is where it gets *written*, and where an unplanned one gets *flagged*.

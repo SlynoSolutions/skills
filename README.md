@@ -17,7 +17,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 
 | Type | Skill | What it's for |
 |---|---|---|
-| Grounding | [`audit-domain`](#audit-domain) | Build the glossary, stress-test terms, record ADRs |
+| Grounding | [`audit-domain`](#audit-domain) | Stress-test terms, land glossary changes and ADRs as issues |
 | Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding mid-session in one shot |
 | Planning | [`quick-idea`](#quick-idea) | Capture an idea of any size as an `idea` issue |
@@ -34,7 +34,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 
 ### audit-domain
 
-Audit project context and domain language — build or update the glossary, stress-test terminology against the codebase, and record decisions as ADRs. Use to ground a repo that has no `CONTEXT.md` yet (it drafts a first glossary from the domain layer), or when terms conflict and you're introducing new concepts.
+Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `tree`. It changes nothing itself, so it can run again any time. Use to ground a repo that has no `CONTEXT.md` yet (it drafts a first glossary from the domain layer), or when terms conflict and you're introducing new concepts.
 
 **Usage:** `/slyno:audit-domain`
 
