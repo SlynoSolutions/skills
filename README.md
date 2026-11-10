@@ -24,7 +24,6 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`audit-conventions`](#audit-conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
-| Utility | [`caffeinate`](#caffeinate) | Keep this Mac awake with the lid open |
 
 ---
 
@@ -89,12 +88,6 @@ Sweep code against the precedent already in the repo — for each construct, fin
 Switch to the default branch and pull latest after a PR has been merged.
 
 **Usage:** `/slyno:sync-default`
-
-### caffeinate
-
-Toggle a system-wide stay-awake assertion on this Mac (power + lid open). The display still sleeps.
-
-**Usage:** `/slyno:caffeinate`
 
 ---
 
