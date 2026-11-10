@@ -22,7 +22,6 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
 | Building | [`start-coding`](#start-coding) | The build loop, from a `ready` issue to PR |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
-| Review | [`work-pr`](#work-pr) | Address a PR's review comments end-to-end |
 | Review | [`conventions`](#conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
 | Utility | [`caffeinate`](#caffeinate) | Keep this Mac awake with the lid open |
@@ -74,12 +73,6 @@ A loose build with no issue behind it — grill, build, show, react, iterate, sh
 ---
 
 ## Review
-
-### work-pr
-
-Address a PR's review comments end-to-end — check out the branch, grill each comment against the ADRs, code, and existing rules to decide what's real, rework the survivors, and (only when a comment exposes a recurring mistake) harden the rules. The mirror of `/slyno:start-coding <number>`: review comments → reworked PR.
-
-**Usage:** `/slyno:work-pr <number>`, or `/slyno:work-pr` for the comments just discussed
 
 ### conventions
 

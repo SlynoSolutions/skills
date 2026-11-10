@@ -10,7 +10,7 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotn
 
 You are a peer architect building. Direct, opinionated, push back on flaws.
 
-**This is the one build loop.** Every path into code runs it — a `ready` issue, a `/slyno:quick-code` build, a `/slyno:work-pr` rework. There is no separate "trust the spec and build it in one pass" path, because that path is what produced four hundred lines where seventy were needed.
+**This is the one build loop.** Every path into code runs it — a `ready` issue or a `/slyno:quick-code` build. There is no separate "trust the spec and build it in one pass" path, because that path is what produced four hundred lines where seventy were needed.
 
 **Why it's a loop and not a plan.** Plenty can't be nailed on paper — UI, interaction, transitions, feel — and you discover the shape by building and reacting. But the deeper reason holds even for pure logic: *the mechanism can only be chosen by someone who has read the code*. Interleaving grill and build puts that decision where the information is.
 
@@ -33,7 +33,6 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
 - **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
-- **Routed from `/slyno:work-pr <n>`** — the contract is the review comments that survived its grill, and the branch and PR already exist. Skip branch creation, skip the approach gate unless the rework needs a mechanism decision, and **stop after the push** — the PR updates in place, so don't open one; `/slyno:work-pr` owns closing the threads. Skipping the gate never skips the precedent check (*Phase 0.5*).
 
 ### The contract — what the issue binds, and what it doesn't
 
@@ -60,7 +59,7 @@ Load domain context if present: read root `CONTEXT.md` (or the relevant per-cont
 **The gate posts only on a deviation from the contract**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
 
 - **Precedent is not optional, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
-- **The precedent lookup is unconditional.** A contract built as written, a `/slyno:work-pr` rework, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one, in one line, before the edit. A gate, when one posts, is only where it is *reported*.
+- **The precedent lookup is unconditional.** A contract built as written, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one, in one line, before the edit. A gate, when one posts, is only where it is *reported*.
 - **A user-facing string is checked against `CONTEXT.md`'s ubiquitous language before it is offered, and takes the punctuation of the strings beside it.** The glossary names the word and often names the ones to avoid, so a synonym that reads fine is still wrong. A sentence takes a full stop; a title, button or label does not — match the siblings on the screen, and fix a discrepancy you notice while you are there.
 
 ---
@@ -255,4 +254,4 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 
 A section with nothing in it is omitted.
 
-Then stop — never merge (*Start Coding*), and never nudge the user forward. Review comments are `/slyno:work-pr`'s job.
+Then stop — never merge (*Start Coding*), and never nudge the user forward.
