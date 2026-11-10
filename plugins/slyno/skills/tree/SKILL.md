@@ -16,7 +16,7 @@ The user reads on a phone and answers in a word or two, so one question goes out
 **A tree needs a goal, and each item an aim. The item is as important as the goal** — it is the work, and what its issue, PR and branch represent.
 
 - **The goal is one sentence on a `Goal:` line under the title — the smallest goal that ships something usable: one outcome, in one place.** Suggest it tight; a suggested goal that grows into a project is the failure this rule exists for.
-  - **An "and" in the goal is a split.** Each extra outcome is parked as its own idea (*Off-goal work*), named by title in the same message so the user sees what was cut.
+  - **An "and" in the goal is a split.** Each extra outcome is parked as its own idea (*Off-goal work*), named by title in the same message so the user sees what was cut. It has no item, so it stays at the index's top level and its filing links every landed issue.
   - **No size cap** — a focused goal stops growing on its own. *"It's not a number limit, it's a context/feature limit."* New infrastructure is fine — it can be part of a goal, or the goal itself.
   - Draft it from the conversation and show it, so the user rewords it rather than being asked. **A goal is never widened afterwards** — widening it is a new tree.
 - **Each item carries an `Aim:` line — one sentence naming the work, drafted like the goal.** The aim is the title of its issue and its PR, and its slug is the branch. A different concern, view or area is its own item.
@@ -48,7 +48,7 @@ Goal: <one sentence>
 ## Items                  ← each item's state and contract
 ## Questions              ← unanswered, each under its item
 ## Tentative              ← wording answered on paper, awaiting the screen
-## Parked                 ← each with a disposition
+## Parked                 ← each with a disposition, `From <id>.` and a context sentence
 ## Traps                  ← one line each, only what crosses items
 ## Rules                  ← one line each, reasoning the code can't show
 ```
@@ -64,7 +64,7 @@ Goal: <one sentence>
   - q6 Question — who may reorder from the receipt page
     - q9 Question — does a guest see the button disabled, or not at all?
   - q7 Tentative — the confirmation's title and body
-- q8 Parked — reordering from the admin console → /slyno:quick-issue (idea)
+  - q8 Parked — reordering from the admin console → /slyno:quick-issue (idea)
 ```
 
 **Ids are names, not positions** — never renumbered, never reused. `i` for items, `q` for everything else, one counter. Every asked question leads with its id, so the user can answer any open id in any order — *"q6 owner only"*.
@@ -190,7 +190,9 @@ One question per turn (*A question node*). Walking items only.
 
 ## Off-goal work
 
-**Off-goal work is never a new local tree.** It is parked with a disposition — `/slyno:quick-issue`, as a finding or an idea — and filed at landing, in the same pass. The disposition asked in the walk is the yes; nothing is filed mid-walk.
+**Off-goal work is never a new local tree** — a local tree gets lost. It is parked with a disposition — `/slyno:quick-issue`, as a finding or an idea (labelled `idea`) — and filed at landing, in the same pass. The disposition asked in the walk is the yes; nothing is filed mid-walk.
+
+**A parked node nests under the item it was parked from**, in the index like a question, and records `From <id>.` plus one sentence of where the walk was when it was parked — the same `From` line a question node carries.
 
 ## Landing
 
@@ -215,14 +217,14 @@ One question per turn (*A question node*). Walking items only.
        ```
        A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
      - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
-     - **Parked filings** — run `/slyno:quick-issue` for each parked node, as a finding or an idea as dispositioned.
+     - **Parked filings** — run `/slyno:quick-issue` for each parked node, as a finding or an idea as dispositioned, once every issue exists. Its origin line names its item's issue — `Created while planning #<n>`; a top-level parked node names every landed issue — `Created while planning #a, #b`; with no issue to link, the origin is its context sentence.
      - **Tree comment** on every issue (*The tree comment*), once every issue exists.
      - **An adopted idea issue** is closed: `gh issue close <n> --reason completed --comment "<links to the landed issues>"`.
      - **A tree rebuilt from an artifact** has its page republished with one line under its title — *Landed in `<issue urls>`* — so it no longer reads as the live plan. Build the republish from `Artifact` `action: "read"` on the URL, editing the file the result names.
    - **An artifact** — pick the page type with `Artifact` `action: "quickstart"`, `intent: "other"`, and use what it names. A tree rebuilt from an artifact republishes that URL; otherwise publish a new one.
      - **Design the page for this walk, like an issue body — no template.** The full tree goes in its own section at the bottom. *"The artifact is like an issue body… for an artifact, the tree goes in a section at the bottom."*
      - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
-     - Every node nested exactly as the index, contract lines verbatim (*An item's contract*), each parked node with its disposition — never regrouped into a layout. *"It tried to group questions into a nice layout."*
+     - Every node nested exactly as the index, contract lines verbatim (*An item's contract*), each parked node with its disposition, unfiled until the tree lands as issues — never regrouped into a layout. *"It tried to group questions into a nice layout."*
      - An open question is marked **open**, with its *Where it is* findings beneath it.
      - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
@@ -264,7 +266,7 @@ Siblings: #<n> <aim> · #<m> <aim>
   - **<id>** <decision> — *"<quote>"*
   - **q9** <title> — **open**
     - <its Where it is: file pointers and what the reads found>
-- **q8** Parked — <title> → <link to its filing>
+  - **q8** Parked — <title> → <link to its filing>
 
 Rules:
 - <each tree-level rule>
