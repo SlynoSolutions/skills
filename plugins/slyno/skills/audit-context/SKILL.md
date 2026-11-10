@@ -1,15 +1,15 @@
 ---
-name: audit-domain
-description: Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `/slyno:tree`. Changes nothing itself, so it can run again any time. Use to ground a repo that has no CONTEXT.md yet, or when domain language is fuzzy, terms conflict, or you're introducing new concepts.
+name: audit-context
+description: Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `/slyno:plan`. Changes nothing itself, so it can run again any time. Use to ground a repo that has no CONTEXT.md yet, or when domain language is fuzzy, terms conflict, or you're introducing new concepts.
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(mkdir:*)
 ---
 
-# Domain Audit
+# Audit Context
 
 A collaborative session to audit domain language — checking terminology against the codebase and the glossary, and settling conflicts into issues that change the glossary and record decisions.
 
-**The audit changes nothing.** No `CONTEXT.md` edit, no ADR, no branch, no PR — every resolution lands as an issue, and `/slyno:start-coding` builds it. That is what lets it run again over time without touching the repo.
+**The audit changes nothing.** No `CONTEXT.md` edit, no ADR, no branch, no PR — every resolution lands as an issue, and `/slyno:work-issue` builds it. That is what lets it run again over time without touching the repo.
 
 ## Search tools
 
@@ -20,16 +20,16 @@ Use Glob to find files and Grep to search content. Never use `find`, `grep`, `rg
 The user brings one of:
 - **Nothing — the repo has no `CONTEXT.md` yet.** The bootstrap case; see below.
 - A verbal idea or concept for a new feature or change
-- A plan or issue body (e.g., from `/slyno:tree`)
+- A plan or issue body (e.g., from `/slyno:plan`)
 - An existing feature they want to extend or revisit
 
-**A standalone run opens a tree before its first question** — `/slyno:tree`, its `Goal:` the terms to settle. Every question this skill raises is one of that tree's question nodes, asked the way `/slyno:tree` asks it.
+**A standalone run opens a tree before its first question** — `/slyno:plan`, its `Goal:` the terms to settle. Every question this skill raises is one of that tree's question nodes, asked the way `/slyno:plan` asks it.
 
 If the input is vague, the first question is what the user-facing surface looks like (UI, API, CLI, background job).
 
 ### Bootstrap — no `CONTEXT.md` yet
 
-`/slyno:tree` sends the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there. The draft is a contract line of the item that creates `CONTEXT.md`.
+`/slyno:plan` sends the user here when the repo has no glossary, so this is the common entry and there's no idea to ground. Work from the code instead: Glob/Grep the domain layer for the nouns the system is already built out of — entity and aggregate names, table names, the types the rest of the code passes around — and draft a first glossary from what's there. The draft is a contract line of the item that creates `CONTEXT.md`.
 
 Then run the session normally against that draft. **The terms worth grilling are the ones the code fights over:** a noun that means two things in two places, two nouns that mean the same thing, a name that stopped matching what it does. Skim `docs/adr/` if it exists; there may be decisions already recorded that the glossary should use the vocabulary of.
 
@@ -88,9 +88,9 @@ The audit is done when:
 - No open contradictions between the design and the codebase
 - Any ADR-worthy decision the user said yes to is a contract line
 
-A standalone run then lands through `/slyno:tree`'s *Landing*, as issues.
+A standalone run then lands through `/slyno:plan`'s *Landing*, as issues.
 
 ## Relationship to other skills
 
-- **`/slyno:tree`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-domain` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, run `/slyno:audit-domain` to resolve it before the term spreads — its questions join that walk's tree.
-- **`/slyno:start-coding`** is the build. This skill is pre-implementation, and it's where a decision gets *made*; the build is where it gets *written*, and where an unplanned one gets *flagged*.
+- **`/slyno:plan`** walks a goal's decisions and lands them as GitHub issues. Use `/slyno:audit-context` first when the domain language is fuzzy or the idea touches boundaries that aren't well-defined yet; if a walk surfaces an ambiguous term or boundary question, run `/slyno:audit-context` to resolve it before the term spreads — its questions join that walk's tree.
+- **`/slyno:work-issue`** is the build. This skill is pre-implementation, and it's where a decision gets *made*; the build is where it gets *written*, and where an unplanned one gets *flagged*.
