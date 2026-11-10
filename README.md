@@ -13,42 +13,41 @@ Skills are invoked as `/slyno:<skill>`.
 
 ## How they fit together
 
-The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:start-coding`, the single build loop. `/slyno:tree` is the plan stage — every walk ends in GitHub issues.
+The skills form a lifecycle: **ground → plan → build → review → sync**. Planning and building never chain in one context — every path from an issue to code runs through `/slyno:work-issue`, the single build loop. `/slyno:plan` is that stage — every walk ends in GitHub issues.
 
 | Type | Skill | What it's for |
 |---|---|---|
-| Grounding | [`audit-domain`](#audit-domain) | Stress-test terms, land glossary changes and ADRs as issues |
-| Planning | [`tree`](#tree) | Durable decision tree that lands a plan as GitHub issues |
+| Grounding | [`audit-context`](#audit-context) | Stress-test terms, land glossary changes and ADRs as issues |
+| Planning | [`plan`](#plan) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
-| Building | [`start-coding`](#start-coding) | The build loop, from a `ready` issue to PR |
+| Building | [`work-issue`](#work-issue) | The build loop, from a `ready` issue to PR |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
-| Review | [`conventions`](#conventions) | Sweep code for drift from existing precedent |
+| Review | [`audit-conventions`](#audit-conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
-| Utility | [`caffeinate`](#caffeinate) | Keep this Mac awake with the lid open |
 
 ---
 
 ## Grounding
 
-### audit-domain
+### audit-context
 
-Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `tree`. It changes nothing itself, so it can run again any time. Use to ground a repo that has no `CONTEXT.md` yet (it drafts a first glossary from the domain layer), or when terms conflict and you're introducing new concepts.
+Audit project context and domain language — stress-test terminology against the codebase and the glossary, and land the glossary changes and ADR-worthy decisions as issues through `plan`. It changes nothing itself, so it can run again any time. Use to ground a repo that has no `CONTEXT.md` yet (it drafts a first glossary from the domain layer), or when terms conflict and you're introducing new concepts.
 
-**Usage:** `/slyno:audit-domain`
+**Usage:** `/slyno:audit-context`
 
 ---
 
 ## Planning
 
-### tree
+### plan
 
-Keep a durable decision tree for a software planning conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — or, on your ask, as one artifact page with the full tree at the bottom, and the local file is deleted; each issue builds with `/slyno:start-coding <n>`.
+Keep a durable decision tree for a software planning conversation. One question per turn with a recommended answer, and every decision, open branch and parked item flushed to `<repo>/.claude/trees/<slug>.md` — a file that survives `/clear`, so a capped question list never costs a branch. Always asks before resuming an existing tree, and adopts whatever the current conversation has already settled. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree in a comment — or, on your ask, as one artifact page with the full tree at the bottom, and the local file is deleted; each issue builds with `/slyno:work-issue <n>`.
 
-**Usage:** `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, `/slyno:tree <artifact-url>` to resume from an artifact, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
+**Usage:** `/slyno:plan`, `/slyno:plan <number>` to resume from an issue, `/slyno:plan <artifact-url>` to resume from an artifact, or just talk — `pause` preps for a cold resume, `skip` parks a branch, `new` starts a fresh one.
 
 ### quick-issue
 
-Capture a finding or an idea in one shot from the current session — no exploration, no clarifiers, no approval gate. It picks the label itself: a `planning` issue by default, a real thing to do, walked and built soon-ish via `/slyno:tree <number>`; an `idea` issue when you say idea or it's vague — any size, from a UI tweak to a hosting move, and it may never be done. `/slyno:tree` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
+Capture a finding or an idea in one shot from the current session — no exploration, no clarifiers, no approval gate. It picks the label itself: a `planning` issue by default, a real thing to do, walked and built soon-ish via `/slyno:plan <number>`; an `idea` issue when you say idea or it's vague — any size, from a UI tweak to a hosting move, and it may never be done. `/slyno:plan` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
 
@@ -56,15 +55,15 @@ Capture a finding or an idea in one shot from the current session — no explora
 
 ## Building
 
-### start-coding
+### work-issue
 
-The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's Definition of Done is the contract; a not-ready one goes back to `/slyno:tree <n>`.
+The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's Definition of Done is the contract; a not-ready one goes back to `/slyno:plan <n>`.
 
-**Usage:** `/slyno:start-coding <number>`
+**Usage:** `/slyno:work-issue <number>`
 
 ### quick-code
 
-A loose build with no issue behind it — grill, build, show, react, iterate, ship a PR. For prototypes, POCs and UI ideas you only discover by building. Posts its own approach gate, then runs `/slyno:start-coding`'s build loop, reviews and PR included.
+A loose build with no issue behind it — grill, build, show, react, iterate, ship a PR. For prototypes, POCs and UI ideas you only discover by building. Posts its own approach gate, then runs `/slyno:work-issue`'s build loop, reviews and PR included.
 
 **Usage:**
 - `/slyno:quick-code` — pick up the current conversation
@@ -74,11 +73,11 @@ A loose build with no issue behind it — grill, build, show, react, iterate, sh
 
 ## Review
 
-### conventions
+### audit-conventions
 
 Sweep code against the precedent already in the repo — for each construct, find the closest existing implementation and report where the new code drifts from it. Use before writing a new surface, after a build lands, or when you suspect drift in DTO shapes, naming, route shapes, error wording, or domain language. Reports; never codifies.
 
-**Usage:** `/slyno:conventions`
+**Usage:** `/slyno:audit-conventions`
 
 ---
 
@@ -90,12 +89,6 @@ Switch to the default branch and pull latest after a PR has been merged.
 
 **Usage:** `/slyno:sync-default`
 
-### caffeinate
-
-Toggle a system-wide stay-awake assertion on this Mac (power + lid open). The display still sleeps.
-
-**Usage:** `/slyno:caffeinate`
-
 ---
 
 ## Per-project skills
@@ -103,5 +96,5 @@ Toggle a system-wide stay-awake assertion on this Mac (power + lid open). The di
 To use a skill in a specific repo instead of globally:
 
 ```bash
-cp -r plugins/slyno/skills/start-coding /path/to/your/project/.claude/skills/
+cp -r plugins/slyno/skills/work-issue /path/to/your/project/.claude/skills/
 ```

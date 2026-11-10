@@ -1,13 +1,13 @@
 ---
-name: tree
-description: Keep a durable decision tree while planning a deliverable — code, an artifact, a document. It states a small goal, holds the items that reach it, and walks each item's open decisions one question at a time with a recommended answer, folding every answer into the item's contract in a file that survives /clear. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree — or, on the user's ask, as one shared artifact page, and the local file is deleted. Use when a planning or design conversation runs past a couple of exchanges, when open questions are stacking up faster than they can be answered, when the user asks to resume, pause, land or park a branch, or when they mention a tree. Use as `/slyno:tree`, `/slyno:tree <number>` to resume from an issue, or `/slyno:tree <artifact-url>` to resume from an artifact.
+name: plan
+description: Keep a durable decision tree while planning a deliverable — code, an artifact, a document. It states a small goal, holds the items that reach it, and walks each item's open decisions one question at a time with a recommended answer, folding every answer into the item's contract in a file that survives /clear. A finished walk lands on GitHub — one issue per item, each carrying its part of the tree — or, on the user's ask, as one shared artifact page, and the local file is deleted. Use when a planning or design conversation runs past a couple of exchanges, when open questions are stacking up faster than they can be answered, when the user asks to resume, pause, land or park a branch, or when they mention a tree. Use as `/slyno:plan`, `/slyno:plan <number>` to resume from an issue, or `/slyno:plan <artifact-url>` to resume from an artifact.
 ---
 
-# Tree
+# Plan
 
 The user reads on a phone and answers in a word or two, so one question goes out per turn. The tree is where the rest wait, so a capped question is never dropped or smuggled back unnumbered.
 
-**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:start-coding <n>` is. Every walk ends by landing its items on GitHub, one issue per item, or on the user's ask as one artifact page (*Landing*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
+**The tree is a planning document: a small goal, the items that reach it, and the decisions each item still needs.** It is not the build loop — `/slyno:work-issue <n>` is. Every walk ends by landing its items on GitHub, one issue per item, or on the user's ask as one artifact page (*Landing*), and the local file is deleted. *"It needs to end in an Epic/Issue/Artifact and that's pretty much it."*
 
 **A tree shrinks as it is answered.** An answer becomes one line in its item's contract and the question node is deleted. What the file holds is open questions, contracts, and little else — a tree that grows while being answered is being written wrong. When a file holds more than that (dead nodes, decisions restated twice), fix it at the next write and say so in one line.
 
@@ -73,7 +73,7 @@ Goal: <one sentence>
 
 ### An item's contract
 
-The item body is the build's contract — everything its issue, and `/slyno:start-coding <n>` after it, needs, in one place.
+The item body is the build's contract — everything its issue, and `/slyno:work-issue <n>` after it, needs, in one place.
 
 ```
 ### i4 · The reorder confirmation step (walking)
@@ -156,12 +156,12 @@ From q6.
 ## On invoke
 
 1. **Look.**
-   - **`/slyno:tree <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments,closedByPullRequestsReferences`). A `CLOSED` issue → say so and stop. An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise:
+   - **`/slyno:plan <n>`** → read the issue and its comments (`gh issue view <n> --json number,title,body,labels,state,comments,closedByPullRequestsReferences`). A `CLOSED` issue → say so and stop. An `idea` issue starts a new tree whose `Goal:` is drafted from it, closed at landing like a picked idea. Otherwise:
      - **Reconcile first.** Find what already shipped — the closing PRs from that view, and the PRs that mention it (`gh api 'repos/{owner}/{repo}/issues/<n>/timeline' --jq '[.[] | select(.event=="cross-referenced" or .event=="connected")]'`) — and check each checkable line of the body against the code. Report the drift before walking. Everything landed or moot → recommend closing it, or narrowing it to what is left, instead of a walk.
      - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines led by `**body**`. Its landing updates issue `<n>` in place (*Landing*).
-   - **`/slyno:tree <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing*).
+   - **`/slyno:plan <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
-   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-domain` first, to ground the domain language — its questions join this tree; never block on it.
+   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-context` first, to ground the domain language — its questions join this tree; never block on it.
 2. **Diff the watermark** (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.
@@ -172,7 +172,7 @@ From q6.
 
 One question per turn (*A question node*). Walking items only.
 
-**Each item's walk opens with `/slyno:conventions` over the surface its aim names — before the first question, and the only conventions run the item gets.** *"If we don't load the conventions at the start, we miss questions... a bad question can lead us off worse than no question."* Precedent shapes the questions rather than checking them afterwards. A layer the walk reaches that the opening read didn't cover has its siblings read before it is asked about (*Precedent*). To the user it is *"reading what the repo already does for this"*.
+**Each item's walk opens with `/slyno:audit-conventions` over the surface its aim names — before the first question, and the only conventions run the item gets.** *"If we don't load the conventions at the start, we miss questions... a bad question can lead us off worse than no question."* Precedent shapes the questions rather than checking them afterwards. A layer the walk reaches that the opening read didn't cover has its siblings read before it is asked about (*Precedent*). To the user it is *"reading what the repo already does for this"*.
 
 - **Every question is tested against its item's aim before it is asked — not against its depth.** Any number of on-aim questions, nested however deep, is fine; an item can need a dozen to be built properly.
 - **Anything the item's change makes wrong or redundant is part of that item, folded in without asking. Related work in the same files and context is a new item in this tree. Only unrelated work is parked (*Off-goal work*).** *"If we're in the area and it's part of the same context, that's what either a new item in the current tree is for, or you roll it into the aim of the current item."*
@@ -208,7 +208,7 @@ One question per turn (*A question node*). Walking items only.
    - **Issues** — in `Needs` order, so a blocker's number exists before the issue it blocks:
      - **Label** each issue exactly one of `planning` (an open question rides it) or `ready`. A `Needs` is no label — the blocked-by link carries it. Create a label before its first use, idempotent:
        ```bash
-       gh label create ready --color 0E8A16 --description "Work-ready — /slyno:start-coding can pick this up" 2>/dev/null || true
+       gh label create ready --color 0E8A16 --description "Work-ready — /slyno:work-issue can pick this up" 2>/dev/null || true
        gh label create planning --color BFD4F2 --description "Flagged for a future planning session" 2>/dev/null || true
        ```
      - **Create** each issue from its body (*The issue body*), written to the scratchpad as `tree-issue-body_<slug>_<id>.md`:
@@ -228,7 +228,7 @@ One question per turn (*A question node*). Walking items only.
      - An open question is marked **open**, with its *Where it is* findings beneath it.
      - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
-7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:start-coding <n>`; for an artifact, the URL, and that `/slyno:tree <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
+7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, the URL, and that `/slyno:plan <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body
 
@@ -295,7 +295,7 @@ At any moment mid-walk. Item states are left as they are.
 2. **Rewrite the resume header from scratch, rebuild the index, stamp the watermark**, and re-check that every symbol the tree cites still exists under that name.
 3. **Re-read the file from disk, cold, and fix what it finds** — index and body agree, no line contradicts another, the header names every next step. "Ready for a cold resume" is said only after this read.
 4. **Summarize in one or two sentences** — what this session settled, high level; anything open or parked is named, not counted.
-5. **Suggest `/clear`, then `/slyno:tree`.**
+5. **Suggest `/clear`, then `/slyno:plan`.**
 
 ### The resume header
 

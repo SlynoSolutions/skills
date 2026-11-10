@@ -1,12 +1,12 @@
 ---
-name: start-coding
-description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:tree <n>`. Use as `/slyno:start-coding <number>`.
+name: work-issue
+description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:plan <n>`. Use as `/slyno:work-issue <number>`.
 user-invocable: true
 arguments: issue number
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
 ---
 
-# Start Coding
+# Work Issue
 
 You are a peer architect building. Direct, opinionated, push back on flaws.
 
@@ -26,12 +26,12 @@ Use Glob to find files and Grep to search content. Never use `find`, `grep`, `rg
 No branch yet, no ceremony. Just enough shared direction to write the first increment.
 
 **Entry:**
-- **`/slyno:start-coding <number>`** — read the issue (`gh issue view <n> --json number,title,body,labels,state,assignees,comments`), then gate:
+- **`/slyno:work-issue <number>`** — read the issue (`gh issue view <n> --json number,title,body,labels,state,assignees,comments`), then gate:
   - **Closed** → say so and stop. **Assigned to someone else** → flag it and ask.
   - **An open blocked-by** → stop. The blocker clears first. Check with `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){blockedBy(first:20){nodes{number state}}}}}'` — any `OPEN` node blocks.
-  - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:tree <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
+  - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:plan <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
-- **`/slyno:start-coding` (no number)** → one line, then stop: *"start-coding builds from a `ready` issue — `/slyno:tree` to plan one, or `/slyno:quick-code` for a loose build."*
+- **`/slyno:work-issue` (no number)** → one line, then stop: *"work-issue builds from a `ready` issue — `/slyno:plan` to plan one, or `/slyno:quick-code` for a loose build."*
 - **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
 
 ### The contract — what the issue binds, and what it doesn't
@@ -58,7 +58,7 @@ Load domain context if present: read root `CONTEXT.md` (or the relevant per-cont
 
 **The gate posts only on a deviation from the contract**, whatever the reason — simpler, or the contract is wrong. One line, the contract's approach beside yours, then wait for approval. No deviation → build straight from the contract, no gate.
 
-- **Precedent is not optional, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
+- **Precedent is not optional, and it is a citation, not an impression.** Grep the corpus for the closest existing implementation of the thing you are about to write — the same *kind* of route and verb, return type, DTO shape and required-ness, provider method name and parameter order, user-facing string, audit event, test base — and give its `file:line`. Match it, or say in one line why this case genuinely differs. **"First of its kind" is legitimate only after you have looked; it is never the default.** What this stops is reading the three neighbouring files you happened to open and generalizing from them, which produces code that works, passes review, and does the same thing a third different way. `/slyno:audit-conventions` sweeps for this afterwards; the gate is where it costs nothing. When checking the wording of a user-facing string, compare against the most **recently** written sibling — `git log` says which — because that is the current house voice, not the oldest example.
 - **The precedent lookup is unconditional.** A contract built as written, a mid-loop increment that needs no gate — none of them licence writing a new shape without naming the existing one, in one line, before the edit. A gate, when one posts, is only where it is *reported*.
 - **A user-facing string is checked against `CONTEXT.md`'s ubiquitous language before it is offered, and takes the punctuation of the strings beside it.** The glossary names the word and often names the ones to avoid, so a synonym that reads fine is still wrong. A sentence takes a full stop; a title, button or label does not — match the siblings on the screen, and fix a discrepancy you notice while you are there.
 
@@ -254,4 +254,4 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 
 A section with nothing in it is omitted.
 
-Then stop — never merge (*Start Coding*), and never nudge the user forward.
+Then stop — never merge (*Work Issue*), and never nudge the user forward.

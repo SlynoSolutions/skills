@@ -1,9 +1,9 @@
 ---
-name: conventions
+name: audit-conventions
 description: Sweep code against the precedent already in the repo — for each construct, find the closest existing implementation and report where the new code drifts from it. Use before writing a new surface (what does the codebase already do for this?), after a build lands, or when the user asks for a conventions sweep, wonders whether a diff matches house style, or suspects drift in DTO shapes, provider naming, route shapes, error wording, or domain language. Reports; never codifies.
 ---
 
-# Conventions
+# Audit Conventions
 
 Bugs are not the failure mode this catches. The failure mode is code that works, passes review, and quietly does the same thing a third different way — because whoever wrote it read the three neighbouring files they happened to open instead of the corpus.
 
@@ -25,9 +25,9 @@ Applied ahead of the code it is a lookup. Applied afterwards it is this sweep. S
 ## Scope
 
 Take it from the argument:
-- `/slyno:conventions` — the working tree, else the current branch against its base.
-- `/slyno:conventions <sha|branch|PR#>` — that diff.
-- `/slyno:conventions <path>` — that file or directory, swept against the rest of the repo. This is the "audit what we already built" mode; prefer one tier at a time (all controllers, all providers, one app area) over the whole repo at once.
+- `/slyno:audit-conventions` — the working tree, else the current branch against its base.
+- `/slyno:audit-conventions <sha|branch|PR#>` — that diff.
+- `/slyno:audit-conventions <path>` — that file or directory, swept against the rest of the repo. This is the "audit what we already built" mode; prefer one tier at a time (all controllers, all providers, one app area) over the whole repo at once.
 
 Read the repo's own stated rules first — root `CLAUDE.md`, any `CONTEXT.md`, the subject conventions file for the language, `docs/adr/`. A divergence from a **written** rule is worth reporting, but the point of this sweep is the **unwritten** precedent that exists only in the code.
 
@@ -36,7 +36,7 @@ Read the repo's own stated rules first — root `CLAUDE.md`, any `CONTEXT.md`, t
 For each new or changed construct in scope, four steps and no others:
 
 1. **Name the construct.** Not the file — the decision. An HTTP verb. A route shape. A return type. A DTO's shape. A provider method's name and parameter order. A nullable-versus-throwing choice. The wording of a user-facing string. A test's base class. A naming prefix.
-2. **Find the closest pre-existing analogue** and cite it `file:line`. Grep widely and do not stop at the first plausible hit (*Conventions*). Sweep *all* of the tier: every controller, every provider, every DTO, every test file.
+2. **Find the closest pre-existing analogue** and cite it `file:line`. Grep widely and do not stop at the first plausible hit (*Audit Conventions*). Sweep *all* of the tier: every controller, every provider, every DTO, every test file.
 3. **Match or diverge.**
 4. **If it diverges, judge it:** justified by a real difference in the case, or an unexamined slip?
 
