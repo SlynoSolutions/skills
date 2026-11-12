@@ -116,6 +116,8 @@ From q6.
 
 **Above the options, orient the user in a few short lines: what the question is about and what exists there today** — the table and what it holds, the screen, the flow. Write for someone who hasn't opened this code in months; a bare column or field name gets answered against a schema that doesn't exist. *"I had no idea what table this was for."*
 
+**Above the question, a `Queued:` list previews the open questions related to it** — same item or same surface — in walk order, as plain bullets with id and title, never numbered. The question and its options always come last, so the bottom list on screen is the one being asked. The user may answer a queued one in the same reply by id, in any case (`Q22 park`); each answer folds in as its own decision.
+
 **An id is never named alone — it carries its title**, `i135 (the SDK move)`, in questions, options and reports alike. *"I need the title or context around that node."*
 
 **One decision per question.** A recommendation that settles several things — a type, its file, a mapping, the knock-on changes — is several questions, asked one after another. *"You gave me 2 paragraphs of what you want to do and then offer me a 'go' only. That's way too much to agree to."*
@@ -178,6 +180,7 @@ One question per turn (*A question node*). Walking items only.
 - **Anything the item's change makes wrong or redundant is part of that item, folded in without asking. Related work in the same files and context is a new item in this tree. Only unrelated work is parked (*Off-goal work*).** *"If we're in the area and it's part of the same context, that's what either a new item in the current tree is for, or you roll it into the aim of the current item."*
 - **When answers keep rewording the aim, the item wasn't defined well enough.** Stop walking and suggest a tighter aim, or a split into two items.
 - **Depth-first** — the next question is the nearest open descendant of the one just answered, while its context is loaded.
+- **Any UI planning needs a visual** — a playground UI, an HTML mockup, a PNG. A question about how something looks is asked against its options drawn, not described. Offer multiple renders and iterate over rounds; the user takes pieces from different renders into the next one.
 - **Explore before asking.** If the code or a record answers it, read it and write the contract line (*Precedent*).
 - **Every code claim was read this session**, a value in a recommended option included — it cites its `file:line`, or says unverified. A claim that a path is or isn't reachable names the caller or gate it traced. A problem is checked against `CONTEXT.md`, the ADRs and the schema before it is raised. *"We need to know the state and context first."*
 - **A vendor's behaviour — what its SDK or API needs, returns or means — is researched from its docs or source, linked, before it is recommended.** The user is asked intent, never vendor mechanics. *"I won't know details like that. That requires research that agents should do."*
@@ -228,7 +231,7 @@ One question per turn (*A question node*). Walking items only.
      - An open question is marked **open**, with its *Where it is* findings beneath it.
      - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
-7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, the URL, and that `/slyno:plan <artifact-url>` resumes it. *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
+7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, the URL, and that `/slyno:plan <artifact-url>` resumes it. It ends with: safe to `/clear`, then start with `/slyno:work-issue <first issue>` (or the resume command). *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body
 
