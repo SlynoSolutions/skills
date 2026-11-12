@@ -116,6 +116,8 @@ From q6.
 
 **Above the options, orient the user in a few short lines: what the question is about and what exists there today** — the table and what it holds, the screen, the flow. Write for someone who hasn't opened this code in months; a bare column or field name gets answered against a schema that doesn't exist. *"I had no idea what table this was for."*
 
+**Above the question, a `Queued:` list previews the open questions related to it** — same item or same surface — in walk order, as plain bullets with id and title, never numbered. The question and its options always come last, so the bottom list on screen is the one being asked. The user may answer a queued one in the same reply by id, in any case (`Q22 park`); each answer folds in as its own decision.
+
 **An id is never named alone — it carries its title**, `i135 (the SDK move)`, in questions, options and reports alike. *"I need the title or context around that node."*
 
 **One decision per question.** A recommendation that settles several things — a type, its file, a mapping, the knock-on changes — is several questions, asked one after another. *"You gave me 2 paragraphs of what you want to do and then offer me a 'go' only. That's way too much to agree to."*
