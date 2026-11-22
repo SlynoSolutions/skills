@@ -68,4 +68,4 @@ Report as a numbered list, most load-bearing first — contract and naming drift
 
 End on the blunt verdict: **would this rule have caught anything?** A sweep that reports "largely consistent, the rule would have added nothing" is a successful sweep, and it is said unpadded. Overstating a finding costs the user a triage they did not need, and it is the fastest way to make them stop trusting the sweep.
 
-Then stop and wait. Fixes happen on the user's word, one ruling per finding, and any user-facing string that changes goes to them for approval before it lands.
+Then stop and wait. Fixes happen on the user's word, one ruling per finding, and any user-facing string that changes goes to them for approval before it lands — shown with its current text, the proposed text, and the screen or surface where a user reads it.

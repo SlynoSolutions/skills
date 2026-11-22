@@ -125,6 +125,7 @@ Attach the renders inline for the eventual PR as async-review evidence. A horizo
 Show, get the reaction, fold it in, next increment.
 
 - **A question about the screen says where it is** — the area, the screen, and which one when two share a name. *"I thought we were on a completely different part of the UI since we had 'check out' listed in two areas."*
+- **A wording question shows each string's current text, the proposed text, and the screen or surface where a user reads it.**
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 
