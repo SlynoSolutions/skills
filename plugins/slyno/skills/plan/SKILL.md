@@ -109,10 +109,10 @@ From q6.
 **The fork.** <the real choice, which is often not the one asked>
 
 1. <the recommended answer> (recommended) — <the evidence>
-2. <the other answer>
+2. <another real answer, only if one exists>
 ```
 
-**Every question is asked as numbered options, recommendation as 1, one line each.** *"The point of the tree was supposed to give me a simple branch for the choice."* Two real answers → 1 and 2; three or more → list every one, never squeeze them into two. More than a phone screen of options means the question is too broad — split it.
+**Every question is asked as numbered options, recommendation as 1, one line each.** *"The point of the tree was supposed to give me a simple branch for the choice."* Before writing them, list every answer you'd build without pushback if the user picked it, including the variant of 1 the user would likely add ("1, plus X") — a real variant is its own option, or becomes 1 if it's better. An option whose only case is its own flaw, that contradicts a decision already made, or that breaks a written rule is dropped. What's left is the list; a lone option is asked alone and "go" takes it. More than 3 means the question is too broad — split it.
 
 **Above the options, orient the user in a few short lines: what the question is about and what exists there today** — the table and what it holds, the screen, the flow. Write for someone who hasn't opened this code in months; a bare column or field name gets answered against a schema that doesn't exist. *"I had no idea what table this was for."*
 
@@ -184,7 +184,7 @@ One question per turn (*A question node*). Walking items only.
 - **Every question passes one pre-ask check before it goes out — always run, shown only when it fails.** *"We need to know the state and context first."*
   - **Says what exists today** — oriented per *A question node*.
   - **Researched** — if the code or a record answers it, read it and write the contract line instead (*Precedent*). Every code claim was read this session, a value in a recommended option included, or says unverified; a claim that a path is or isn't reachable names the caller or gate it traced.
-  - **Clears the written rules** — every rule file the session loaded: global and project `CLAUDE.md`, subject conventions, `CONTEXT.md`, the ADRs. A rule covers any case its reason covers; an unclear match is tagged "near <rule>" and left to the user. An option that breaks a rule is never recommended — listed only when it's a real choice, tagged with the rule in a few words.
+  - **Clears the written rules** — every rule file the session loaded: global and project `CLAUDE.md`, subject conventions, `CONTEXT.md`, the ADRs. A rule covers any case its reason covers; an unclear match is tagged "near <rule>" and left to the user. An option that breaks a rule is never listed. Evidence that a rule or a decision should change is its own question, asked first.
   - **Citations go in the node's *Where it is* in the tree file, not the chat.** The chat carries plain-words orientation and the options. *"I don't need everything cited or it's way too much for me to read."*
 - **A vendor's behaviour — what its SDK or API needs, returns or means — is researched from its docs or source, linked, before it is recommended.** The user is asked intent, never vendor mechanics. *"I won't know details like that. That requires research that agents should do."*
 - **A changed contract names its blast radius** — every caller and implementer, fakes included, and any same-named symbol that stays — and every layer it reaches, persistence to view state, is its own question unless that layer's change copies a sibling.
