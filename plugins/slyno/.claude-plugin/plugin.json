@@ -1,5 +1,6 @@
 {
   "name": "slyno",
+  "version": "1.0.0",
   "description": "Plan in a durable decision tree, author issues, build, and review — the Slyno build loop.",
   "author": {
     "name": "Slyno Solutions",
