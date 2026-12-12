@@ -195,7 +195,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
+Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stops are the code-review wait and a serious security finding. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
