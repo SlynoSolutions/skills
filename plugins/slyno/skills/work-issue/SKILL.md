@@ -97,7 +97,7 @@ Don't count lines and don't estimate them. The question is whether the change is
 
 Build-and-grill is **unbounded on presentation** and **bounded on capability**. Hold that line and a build stays what was agreed; lose it and it quietly becomes an unplanned feature.
 
-- **Presentation — just build it.** Layout, spacing, transitions, animation, screen states and their empty/loading/error variants, wording, where an affordance sits, what a control is called, how a sheet dismisses. Grill only where *you* genuinely can't pick, and lead with your recommendation.
+- **Presentation — just build it.** Layout, spacing, transitions, animation, screen states and their empty/loading/error variants, wording (except an issue's Tentative strings — step 5), where an affordance sits, what a control is called, how a sheet dismisses. Grill only where *you* genuinely can't pick, and lead with your recommendation.
 - **Capability — stop and ask, every time.** A user-facing action that wasn't in the contract, a new column or table, a change to an API contract or DTO shape, a new domain rule or invariant, anything touching auth, money, or tenancy, anything a recorded decision (an ADR) already covers, or a framework component that can't do what's asked — presentation included: report the limit, never a workaround or a framework item used in an undesired way. Surface it in a line or two and **wait**.
 
 **The tell: if the answer could change by *looking* at the running app, grill it and build it. If it could only change by *deciding*, it's the user's call.** A capability doesn't stop being one because it's small, obvious, or two columns away from something already in scope — "it's the natural next step" is precisely the reasoning that produces scope the user has to unpick later.
@@ -143,6 +143,7 @@ Show, get the reaction, fold it in, next increment.
 
 - **A question about the screen says where it is** — the area, the screen, and which one when two share a name. *"I thought we were on a completely different part of the UI since we had 'check out' listed in two areas."*
 - **A wording question shows each string's current text, the proposed text, and the screen or surface where a user reads it.**
+- **Each Tentative string from the issue is asked against its screenshot before the PR opens** — as a wording question; the answer is the text that ships.
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 

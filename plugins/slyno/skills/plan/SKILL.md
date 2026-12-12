@@ -47,7 +47,7 @@ Goal: <one sentence>
 ## Index                  ← every live node, one line each
 ## Items                  ← each item's state and contract
 ## Questions              ← unanswered, each under its item
-## Tentative              ← wording answered on paper, awaiting the screen
+## Tentative              ← wording deferred to the screen
 ## Parked                 ← each with a disposition, `From <id>.` and a context sentence
 ## Traps                  ← one line each, only what crosses items
 ## Rules                  ← one line each, reasoning the code can't show
@@ -63,7 +63,7 @@ Goal: <one sentence>
 - i4 Item (walking) — the reorder confirmation step (needs i1)
   - q6 Question — who may reorder from the receipt page
     - q9 Question — does a guest see the button disabled, or not at all?
-  - q7 Tentative — the confirmation's title and body
+  - q7 Tentative — the confirmation's title and body, decided at the screen
   - q8 Parked — reordering from the admin console → /slyno:quick-issue (idea)
 ```
 
@@ -84,7 +84,8 @@ Needs i1.
 
 - **q6** Who may reorder: the order's owner only — *"guests never reorder"*
 - Endpoint: `POST Orders/{id}/Reorder` — copies `OrdersController.Cancel` (`OrdersController.cs:88`)
-- **q7** Wording — Tentative
+- **q7** Confirmation title and body: **Tentative — "Reorder 3 items?" / "A new order is placed with the same items and address."**
+- **q10** Error when the order is gone: "This order no longer exists."
 
 Build list:
 - Provider: `IOrderProvider.ReorderAsync(int accountId, int orderId) → Order` (`OrderProvider.cs`)
@@ -130,11 +131,12 @@ From q6.
 
 **No question hides in prose.** A sub-question is its own `Questions` node, or it isn't recorded.
 
-### Wording is decided twice
+### Wording is asked in the walk
 
-**A string a user reads — a screen line, an empty state, a button, a message we write — is answered into `Tentative`, not the contract:** `**Tentative — "<the string>".**` It is approved against the built screen, with a screenshot; wording decided without the UI churns.
+**A string a user reads — a screen line, an empty state, a button, a message we write — is asked as a normal question, its sibling strings shown.** Each option shows the current text, the proposed text, and where a user reads it. One option is always "decide at the screen", recommended when the string's fit depends on layout or on a screen's overall voice. *"Some things we need the ui to see but most could be done during the planning."*
 
-- It doesn't hold the walk open. It rides into its item's issue, marked Tentative, and is approved at build.
+- **Approved → a contract line holding the exact text.**
+- **Decide at the screen → `**Tentative — "<the string>".**`** It doesn't hold the walk open: it rides into its item's issue and is approved at build, against a screenshot. A string is never sent to Tentative unasked.
 - Strings shown together are one node — a dialog's title and body approved apart get asked twice.
 
 ## Precedent — the only call made without asking
