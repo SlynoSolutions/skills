@@ -163,7 +163,27 @@ From q6.
      - **Rebuild** that item's tree from its `<!-- tree -->` comment — goal, contract lines with their quotes, open questions with their findings, parked nodes. With none, the body's decisions are adopted as contract lines led by `**body**`. Its landing updates issue `<n>` in place (*Landing*).
    - **`/slyno:plan <artifact-url>`** → read the page with `Artifact` `action: "read"` and rebuild the tree from its tree section. A further round republishes the same URL (*Landing*).
    - **Otherwise, trees in this repo.** One → "Resume `<title>`, or new?" Several → list them and ask which, recommending landing for any with nothing open and a merge for any whose goal overlaps another. None → start one, no ceremony.
-   - **Starting a new tree** → list open ideas by title — `gh issue list --label idea --state open --json number,title`. Picking one starts a tree whose `Goal:` is drafted from it. No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-context` first, to ground the domain language — its questions join this tree; never block on it.
+   - **Starting a new tree** → recommend the next open issue to walk.
+     - **Candidates** — open `planning` and `idea` issues in one list, unassigned or assigned to `@me`. Blocked ones stay and rank normally. One query fetches them all, with what ranking needs:
+       ```bash
+       gh api graphql -f query='{viewer{login} repository(owner:"<owner>",name:"<repo>"){issues(states:OPEN,labels:["planning","idea"],first:100){nodes{number title body createdAt labels(first:10){nodes{name}} assignees(first:5){nodes{login}} milestone{dueOn} blocking(first:20){nodes{state}}}}}}'
+       ```
+     - **Recent work** — the last 5 merged PRs and the last 5 issues closed as completed:
+       ```bash
+       gh pr list --state merged --limit 5 --json number,title,files,closingIssuesReferences
+       gh issue list --state closed --search "reason:completed" --limit 5 --json number,title,body
+       ```
+     - **Rank**, first difference wins:
+       1. Blocks an open issue — more open `blocking` nodes ranks higher.
+       2. Its origin line, `Created while planning|building #N`, names one of the recent merged PRs or completed issues.
+       3. The next open sibling under the parent of the issue the last merged PR closed (`gh api graphql` on that issue's `parent{subIssues{nodes{number state}}}`).
+       4. Overlap with recent work: the candidate's `## Files` paths against the files the last 5 merged PRs touched and the `## Files` paths of the last 5 completed issues. More overlap ranks higher; with no path overlap, title-word overlap with those PRs and issues counts.
+       5. Milestone with the earliest due date.
+       6. Order in a root `ROADMAP.md`, if one exists.
+       7. Oldest issue.
+     - **Offer** — the top pick with a one-line reason, then up to 2 numbered alternatives, and wait. "go" takes the pick, a number takes that alternative. A picked `planning` issue runs as `/slyno:plan <n>`; a picked `idea` starts a tree whose `Goal:` is drafted from it.
+     - **No candidate** → start a tree from the conversation.
+     - No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-context` first, to ground the domain language — its questions join this tree; never block on it.
 2. **Diff the watermark** (*The watermark*).
    - **A cold resume re-tests the goal** for an "and", and checks whether the items have grown past it. Either → recommend a split before walking. *"Cold resumes is the perfect spot to see if the tree has grown beyond the goal or the goal is malformed."*
 3. **Adopt the conversation** — what this session settled becomes contract lines, what is hanging becomes `Questions`.

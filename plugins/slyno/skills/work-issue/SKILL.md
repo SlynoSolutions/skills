@@ -47,7 +47,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
     3. Milestone with the earliest due date.
     4. Order in a root `ROADMAP.md`, if one exists.
     5. Oldest `ready` issue.
-  - **Offer** — like plan's no-argument idea list: the top pick with a one-line reason, then up to 2 numbered alternatives, and wait. "go" takes the pick, a number takes that alternative, and Phase 0 continues as for `/slyno:work-issue <n>`. Never start the build on the pick unasked.
+  - **Offer** — like plan's no-tree offer: the top pick with a one-line reason, then up to 2 numbered alternatives, and wait. "go" takes the pick, a number takes that alternative, and Phase 0 continues as for `/slyno:work-issue <n>`. Never start the build on the pick unasked.
   - **No `ready` candidate** → *"work-issue builds from a `ready` issue — `/slyno:plan` to plan one, or `/slyno:quick-code` for a loose build."*, then each open `planning` issue by number and title, in the same rank order, as one `/slyno:plan <n>` could walk. Then stop.
 - **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
 
