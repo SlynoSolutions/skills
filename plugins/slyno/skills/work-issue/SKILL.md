@@ -1,8 +1,8 @@
 ---
 name: work-issue
-description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:plan <n>`. Use as `/slyno:work-issue <number>`.
+description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:plan <n>`. Use as `/slyno:work-issue` (pick the next issue) or `/slyno:work-issue <number>`.
 user-invocable: true
-arguments: issue number
+arguments: issue number (optional)
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
 ---
 
@@ -31,7 +31,24 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **An open blocked-by** → stop. The blocker clears first. Check with `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){blockedBy(first:20){nodes{number state}}}}}'` — any `OPEN` node blocks.
   - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:plan <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
   - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
-- **`/slyno:work-issue` (no number)** → one line, then stop: *"work-issue builds from a `ready` issue — `/slyno:plan` to plan one, or `/slyno:quick-code` for a loose build."*
+- **`/slyno:work-issue` (no number)** → recommend the next `ready` issue to build.
+  - **Candidates** — open, `ready`, no open blocked-by, unassigned or assigned to `@me`. One query fetches them all, with what ranking needs:
+    ```bash
+    gh api graphql -f query='{viewer{login} repository(owner:"<owner>",name:"<repo>"){issues(states:OPEN,labels:["ready"],first:100){nodes{number title body createdAt assignees(first:5){nodes{login}} milestone{dueOn} blockedBy(first:20){nodes{state}}}}}}'
+    ```
+  - **Recent work** — the last 5 merged PRs and the last 5 issues closed as completed:
+    ```bash
+    gh pr list --state merged --limit 5 --json number,title,files,closingIssuesReferences
+    gh issue list --state closed --search "reason:completed" --limit 5 --json number,title,body
+    ```
+  - **Rank**, first difference wins:
+    1. The next open sibling under the parent of the issue the last merged PR closed (`gh api graphql` on that issue's `parent{subIssues{nodes{number state}}}`).
+    2. Overlap with recent work: the candidate's `## Files` paths against the files the last 5 merged PRs touched and the `## Files` paths of the last 5 completed issues. More overlap ranks higher; with no path overlap, title-word overlap with those PRs and issues counts.
+    3. Milestone with the earliest due date.
+    4. Order in a root `ROADMAP.md`, if one exists.
+    5. Oldest `ready` issue.
+  - **Offer** — like plan's no-argument idea list: the top pick with a one-line reason, then up to 2 numbered alternatives, and wait. "go" takes the pick, a number takes that alternative, and Phase 0 continues as for `/slyno:work-issue <n>`. Never start the build on the pick unasked.
+  - **No `ready` candidate** → *"work-issue builds from a `ready` issue — `/slyno:plan` to plan one, or `/slyno:quick-code` for a loose build."*, then each open `planning` issue by number and title, in the same rank order, as one `/slyno:plan <n>` could walk. Then stop.
 - **Routed from `/slyno:quick-code`** — run this phase from *Preflight* on, post quick-code's approach gate, and on go follow from Phase 1 with what quick-code carries in.
 
 ### The contract — what the issue binds, and what it doesn't

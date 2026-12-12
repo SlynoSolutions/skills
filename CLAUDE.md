@@ -1,4 +1,4 @@
 # SlynoSolutions/skills
 
-- Bump the semver `version` in `plugin.json` on every PR that changes the plugin — users only get updates when it moves.
+- Version bumps only come with a tag: one final PR sets the `plugin.json` version, then the tag goes on that merge commit.
 - Cross-skill references use `/slyno:<name>`, never bare `/<name>`.
