@@ -30,7 +30,7 @@ No branch yet, no ceremony. Just enough shared direction to write the first incr
   - **Closed** → say so and stop. **Assigned to someone else** → flag it and ask.
   - **An open blocked-by** → stop. The blocker clears first. Check with `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<n>){blockedBy(first:20){nodes{number state}}}}}'` — any `OPEN` node blocks.
   - **No `ready`** → one line, then stop: *"#<n> isn't ready — `/slyno:plan <n>` first."* If the issue isn't good enough, the fix is the tree, never the build.
-  - **`ready`** → **The contract** below. Its `<!-- tree -->` comment is contract too — read it, write no local tree file — and deviate from a node in it only on the user's yes.
+  - **`ready`** → **The contract** below. Its `<!-- tree -->` comment binds where the body is silent — read it, write no local tree file — and deviate from a node in it only on the user's yes.
 - **`/slyno:work-issue` (no number)** → recommend the next `ready` issue to build.
   - **Candidates** — open, `ready`, no open blocked-by, unassigned or assigned to `@me`. One query fetches them all, with what ranking needs:
     ```bash
