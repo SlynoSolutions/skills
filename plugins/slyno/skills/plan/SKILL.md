@@ -286,7 +286,7 @@ One per issue, holding that item's part of the tree only.
 
 ```
 <!-- tree -->
-**Tree** — the walk behind this issue. The body is the contract; this is the reasoning.
+**Tree** — the walk behind this issue. The body is the contract; where it is silent, this binds too.
 
 Goal: <one sentence>. *"<the user's words>"*
 Siblings: #<n> <aim> · #<m> <aim>
