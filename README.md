@@ -59,7 +59,9 @@ Capture a finding or an idea in one shot from the current session — no explora
 
 The build loop, and the only one — grill the decisions code can't answer per increment, build it, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A `ready` issue's Definition of Done is the contract; a not-ready one goes back to `/slyno:plan <n>`.
 
-**Usage:** `/slyno:work-issue <number>`
+**Usage:**
+- `/slyno:work-issue` — pick the next `ready` issue
+- `/slyno:work-issue <number>` — build that issue
 
 ### quick-code
 
