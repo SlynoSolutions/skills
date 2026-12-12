@@ -47,7 +47,7 @@ Keep a durable decision tree for a software planning conversation. One question 
 
 ### quick-issue
 
-Capture a finding or an idea in one shot from the current session — no exploration, no clarifiers, no approval gate. It picks the label itself: a `planning` issue by default, a real thing to do, walked and built soon-ish via `/slyno:plan <number>`; an `idea` issue when you say idea or it's vague — any size, from a UI tweak to a hosting move, and it may never be done. `/slyno:plan` lists open ideas on invoke, walks one when picked, and closes it when the walk lands.
+Capture a finding or an idea in one shot from the current session — no exploration, no clarifiers, no approval gate. It picks the label itself: a `planning` issue by default, a real thing to do, walked and built soon-ish via `/slyno:plan <number>`; an `idea` issue when you say idea or it's vague — any size, from a UI tweak to a hosting move, and it may never be done. `/slyno:plan` offers a ranked pick of open `planning` and `idea` issues on invoke, walks one when picked, and closes it when the walk lands.
 
 **Usage:** `/slyno:quick-issue` or `/slyno:quick-issue <one-liner>`
 

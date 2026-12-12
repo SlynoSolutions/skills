@@ -71,4 +71,4 @@ gh issue create --title "<title>" --body-file <scratchpad path> --label <plannin
 
 Print the URL in one line and stop — back to what you were doing. The walk picks it up later:
 - **`planning`** — `/slyno:plan <number>`; its landing sets any blockers and applies `ready`, which `/slyno:work-issue <n>` needs before it treats the issue as a contract. `planning` just says why.
-- **`idea`** — `/slyno:plan` lists open ideas on invoke and walks one when picked, closing it when the walk lands.
+- **`idea`** — `/slyno:plan` offers a ranked pick of open `planning` and `idea` issues on invoke and walks one when picked, closing it when the walk lands.
