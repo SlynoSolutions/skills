@@ -177,12 +177,13 @@ From q6.
        ```
      - **Rank**, first difference wins:
        1. Blocks an open issue — more open `blocking` nodes ranks higher.
-       2. Its origin line, `Created while planning|building #N`, names one of the recent merged PRs or completed issues.
-       3. The next open sibling under the parent of the issue the last merged PR closed (`gh api graphql` on that issue's `parent{subIssues{nodes{number state}}}`).
-       4. Overlap with recent work: the candidate's `## Files` paths against the files the last 5 merged PRs touched and the `## Files` paths of the last 5 completed issues. More overlap ranks higher; with no path overlap, title-word overlap with those PRs and issues counts.
-       5. Milestone with the earliest due date.
-       6. Order in a root `ROADMAP.md`, if one exists.
-       7. Oldest issue.
+       2. `planning` before `idea`.
+       3. Its origin line, `Created while planning|building #N`, names one of the recent merged PRs or completed issues.
+       4. The next open sibling under the parent of the issue the last merged PR closed (`gh api graphql` on that issue's `parent{subIssues{nodes{number state}}}`).
+       5. Overlap with recent work: the candidate's `## Files` paths against the files the last 5 merged PRs touched and the `## Files` paths of the last 5 completed issues. More overlap ranks higher; with no path overlap, title-word overlap with those PRs and issues counts.
+       6. Milestone with the earliest due date.
+       7. Order in a root `ROADMAP.md`, if one exists.
+       8. Oldest issue.
      - **Offer** — the top pick with a one-line reason, then up to 2 numbered alternatives, and wait. "go" takes the pick, a number takes that alternative. A picked `planning` issue runs as `/slyno:plan <n>`; a picked `idea` starts a tree whose `Goal:` is drafted from it.
      - **No candidate** → start a tree from the conversation.
      - No `CONTEXT.md` or `CONTEXT-MAP.md` at the repo root → recommend `/slyno:audit-context` first, to ground the domain language — its questions join this tree; never block on it.
