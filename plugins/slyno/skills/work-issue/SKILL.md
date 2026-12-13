@@ -199,7 +199,7 @@ Once step 5 clears, land it clean. Every review below runs before `gh pr create`
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review run are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
-**Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes.
+**Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes. The one exception is the code-review run, which reviews committed work.
 
 **Write your own findings list before any review runs, and don't show it to anyone.** Reviews here fan out to agents; going in with no position of your own means whatever comes back becomes the answer by default. With a prior, the fan-out is a *check* against what you already believe — agreement is confirmation, and a finding you didn't predict is the one to dig into hardest, not to forward fastest.
 
@@ -217,7 +217,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 
 ### The code-review run
 
-It runs here, immediately before the commit, so whatever survives folds into the one commit instead of forcing a second.
+Commit and push the work first, so the branch diff it reviews is complete; its fixes go in the ship commit below.
 
 **Run it when the diff changes logic in code** — branching, calculations, state, async/concurrency, data access — at any size; a one-line change can carry a real bug. Docs, infra and non-code files never trigger it.
 
@@ -225,7 +225,7 @@ It runs here, immediately before the commit, so whatever survives folds into the
 
 **Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never `high` or `ultra`, and never `--fix`** — it applies every finding before anyone has looked at one. The reviewer reads the diff and nothing else: it cannot see the contract, so it re-litigates decisions already made.
 
-The turn doesn't stop for it. Its findings go through **the findings gate**: fix each survivor that is trivial and in the diff, re-shoot any screen and re-read any test a fix touched, and give each applied fix one line in the report; every other survivor rides the report with its disposition. A dropped finding is never reported. The review runs once per branch.
+The turn doesn't stop for it. Its findings go through **the findings gate**: fix each survivor that is trivial and in the diff, re-shoot any screen and re-read any test a fix touched; every other survivor rides the report with its disposition. A dropped finding is never reported. The review runs once per branch.
 
 **A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change.
 
