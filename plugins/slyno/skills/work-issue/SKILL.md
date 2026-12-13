@@ -265,7 +265,7 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 - **Stopped at** — on a hand-back, the wait it stopped for and each screenshot's path.
 - **Blockers asked**, each with its answer.
 - **Logged questions**, each tagged with the contract id it came from — plain when the contract has none.
-- **Findings** that survived the gate, from every review — numbered, most severe first, one line each naming what's wrong and its `file:line`, never raw JSON, each with its recommended disposition (fix now, tree item, new tree, finding issue), so the user can answer "fix 1, 3".
+- **Findings** that survived the gate, from every review — numbered, most severe first, one line each naming what's wrong and its `file:line`, never raw JSON, each with its recommended disposition (fix now, tree item, new tree, finding issue), so the user can answer "fix 1, 3". A finding issue is logged with `/slyno:quick-issue`, which picks its label.
 
 A section with nothing in it is omitted.
 
