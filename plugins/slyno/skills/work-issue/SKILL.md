@@ -176,16 +176,16 @@ Then wait. **Don't pick for him, and never invent a fourth outcome.** Writing a 
 
 ### The findings gate — surface, don't file
 
-Out-of-scope findings **accumulate; they are never filed mid-build**. A finding that blocks the current plan is built; each other one that survives the gate rides in the report (*Hand off*) with the disposition you recommend — a new item under a named id when the contract has ids, a new tree, or an issue. **A finding you'd recommend dropping is dropped, and never reported.** The caller writes the rest wherever the user says.
+Out-of-scope findings **accumulate; they are never filed mid-build**. A finding that blocks the current plan is built; each other one that survives the gate rides in the report (*Hand off*) with the disposition you recommend — a tree item under a named id when the contract has ids, a new tree, a finding issue, or an idea issue. **A finding whose disposition is no change is discarded and never reported.** The caller writes the rest wherever the user says.
 
 **The report never goes in the PR body.** A PR body describes the change; a finding is a question awaiting the user's ruling, and parking it there logs it somewhere he never rules on.
 
-**Nothing reaches the report until it has survived all four questions, and the default answer is drop:**
+**Nothing reaches the report until it has survived all four questions, and the default disposition is no change:**
 
-1. **Is it reachable?** Trace the callers. A defect no code path can trigger is not a finding — it's dropped, not downgraded.
-2. **Does a user see it?** Wrong output, lost data, a blocked flow. If nobody outside the team would ever notice, it's a drop unless the contract's goal owns it.
+1. **Is it reachable?** Trace the callers. A defect no code path can trigger is not a finding — its disposition is no change, not a downgrade.
+2. **Does a user see it?** Wrong output, lost data, a blocked flow. If nobody outside the team would ever notice, its disposition is no change unless the contract's goal owns it.
 3. **Can I fix it here?** Trivial *and* in a file this diff already touches → just fix it; it's in the diff and needs no log.
-4. **Which disposition?** item / new tree / issue / drop, per the global `CLAUDE.md` bar.
+4. **Which disposition?** tree item / new tree / finding issue / idea issue / no change.
 
 Answer them **in the code, not from memory** — the check costs minutes and most candidates die on question 1. A finding you'd have to defend if he asked "is this real?" hasn't been verified yet. **A finding surfaced by a review agent, a linter, or any tool is a lead, not a result** — it enters this gate exactly like one you spotted yourself, and carries no presumption of being right.
 
@@ -229,9 +229,9 @@ One line, this shape:
 
 **Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never suggest `high` or `ultra`.**
 
-Then **wait**. He types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name what you dropped and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
+Then **wait**. He types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name each finding whose disposition is no change, and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
 
-**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — say you dropped it and move on. Relaying an inflated finding costs a triage he did not need; applying one silently costs him a change he never asked for.
+**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change; say so and move on. Relaying an inflated finding costs a triage he did not need; applying one silently costs him a change he never asked for.
 
 ### Commit, push, open the PR
 1. **One ship commit** — remaining increment work + all review fixes together, message and attribution as in step 6 (*Phase 1*).
