@@ -217,7 +217,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 
 ### The code-review run
 
-Commit and push the work first, so the branch diff it reviews is complete; its fixes go in the ship commit below.
+Commit the work first, so the branch diff it reviews is complete, but don't push — the review reads the local branch, and a push can start the repo's CI. Its fixes go in the ship commit below.
 
 **Run it when the diff changes logic in code** — branching, calculations, state, async/concurrency, data access — at any size; a one-line change can carry a real bug. Docs, infra and non-code files never trigger it.
 
