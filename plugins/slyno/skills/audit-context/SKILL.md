@@ -75,11 +75,11 @@ The glossary entry, written in the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMA
 
 Default is no. Criteria and format in [ADR-FORMAT.md](./ADR-FORMAT.md); the standing rules are in `~/.claude/adr-conventions.md`, already loaded. Only offer when all three criteria hold — **and run the refactor test on every sentence before writing it: could a behaviour-preserving refactor make this wrong?** If yes it's implementation and it doesn't go in an ADR.
 
-**This is the one skill that decides ADRs deliberately** — a decision the user is making, in a conversation about the domain, which is exactly the right place for it. Everywhere else an ADR turning up mid-change is an alarm, not a deliverable. Offering here still needs his yes; the ADR's text is then a contract line, and the build writes the file.
+**This is the one skill that decides ADRs deliberately** — a decision the user is making, in a conversation about the domain, which is exactly the right place for it. Everywhere else an ADR turning up mid-change is an alarm, not a deliverable. Offering here still needs the user's yes; the ADR's text is then a contract line, and the build writes the file.
 
-**Write what he said, at the length he said it.** 20 lines is a hard cap, and the common ADR is six. His one-sentence rule stays a one-sentence rule — do not expand it into scenarios, worked examples, consequence lists, or a defence. If you find yourself explaining *why the rule is good* past the single `*Why:*` line, you are inventing, and the invention is what makes the next issue fight the ADR.
+**Write what the user said, at the length the user said it.** 20 lines is a hard cap, and the common ADR is six. The user's one-sentence rule stays a one-sentence rule — do not expand it into scenarios, worked examples, consequence lists, or a defence. If you find yourself explaining *why the rule is good* past the single `*Why:*` line, you are inventing, and the invention is what makes the next issue fight the ADR.
 
-**Editing an existing `Accepted` ADR is out of scope for this skill too.** Sharpening the glossary never rewrites a recorded decision. If one looks wrong, surface it and let him call it.
+**Editing an existing `Accepted` ADR is out of scope for this skill too.** Sharpening the glossary never rewrites a recorded decision. If one looks wrong, surface it and let the user call it.
 
 ## Closing the session
 

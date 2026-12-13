@@ -39,7 +39,7 @@ Post exactly this shape — no preamble, nothing else. **The closing "Go?" is pa
 >
 > Go = \<exactly what this authorizes\>
 
-Then **wait**. "go" proceeds; anything else re-opens it. A question of his is not a go either — but answering one mid-loop doesn't halt the build; **it halts when your answer raises a problem, a trade-off, or a mitigation you invented, and then the gate is re-posted rather than built on** (`CLAUDE.md`, *A question is not a go*).
+Then **wait**. "go" proceeds; anything else re-opens it. A question from the user is not a go either — but answering one mid-loop doesn't halt the build; **it halts when your answer raises a problem, a trade-off, or a mitigation you invented, and then the gate is re-posted rather than built on** (`CLAUDE.md`, *A question is not a go*).
 
 - **Platform-first is not optional.** Before writing any infrastructure — a notifier, dispatcher, event bus, cache, retry, scheduler, state broadcast, observer chain — name what the platform already ships and say why it doesn't fit. `NotificationCenter`, `URLSession`, SwiftUI environment, ASP.NET middleware, `IHostedService`, `IMemoryCache`, `Channel<T>`, `CancellationToken`. **Hand-rolled infrastructure where a platform primitive exists is the most expensive mistake this loop makes, and review never catches it** — the code is fine, it just shouldn't exist.
 - **The Precedent line is work-issue's precedent check** (Phase 0.5), user-facing strings included — run it before posting.

@@ -167,10 +167,10 @@ Commit per meaningful increment and push immediately — the user follows along 
 When the build would falsify one, **stop before touching either the ADR or the code that falsifies it** and put the three outcomes to the user in a few lines:
 
 1. **Change the code to obey the rule** — the default, and usually right.
-2. **He changes the decision** — then a new ADR supersedes the old.
+2. **The user changes the decision** — then a new ADR supersedes the old.
 3. **It was never a decision** — implementation or convention written into an ADR by mistake, per the refactor test.
 
-Then wait. **Don't pick for him, and never invent a fourth outcome.** Writing a brand-new ADR is the same ask.
+Then wait. **Don't pick for the user, and never invent a fourth outcome.** Writing a brand-new ADR is the same ask.
 
 **Most builds touch zero ADRs.** One getting in the way is a signal: usually a **capability** slipped past the boundary, so ask about the capability first — the ADR question follows the answer. Never enumerate "the ADRs this touches" as a checklist; a forced inventory manufactures conflicts.
 
@@ -178,7 +178,7 @@ Then wait. **Don't pick for him, and never invent a fourth outcome.** Writing a 
 
 Out-of-scope findings **accumulate; they are never filed mid-build**. A finding that blocks the current plan is built; each other one that survives the gate rides in the report (*Hand off*) with the disposition you recommend — a tree item under a named id when the contract has ids, a new tree, a finding issue, or an idea issue. **A finding whose disposition is no change is discarded and never reported.** The caller writes the rest wherever the user says.
 
-**The report never goes in the PR body.** A PR body describes the change; a finding is a question awaiting the user's ruling, and parking it there logs it somewhere he never rules on.
+**The report never goes in the PR body.** A PR body describes the change; a finding is a question awaiting the user's ruling, and parking it there logs it somewhere the user never rules on.
 
 **Nothing reaches the report until it has survived all four questions, and the default disposition is no change:**
 
@@ -187,15 +187,15 @@ Out-of-scope findings **accumulate; they are never filed mid-build**. A finding 
 3. **Can I fix it here?** Trivial *and* in a file this diff already touches → just fix it; it's in the diff and needs no log.
 4. **Which disposition?** tree item / new tree / finding issue / idea issue / no change.
 
-Answer them **in the code, not from memory** — the check costs minutes and most candidates die on question 1. A finding you'd have to defend if he asked "is this real?" hasn't been verified yet. **A finding surfaced by a review agent, a linter, or any tool is a lead, not a result** — it enters this gate exactly like one you spotted yourself, and carries no presumption of being right.
+Answer them **in the code, not from memory** — the check costs minutes and most candidates die on question 1. A finding you'd have to defend if the user asked "is this real?" hasn't been verified yet. **A finding surfaced by a review agent, a linter, or any tool is a lead, not a result** — it enters this gate exactly like one you spotted yourself, and carries no presumption of being right.
 
-**Only the user's yes puts a finding anywhere.** No `/slyno:quick-issue`, no `gh issue create` on your own initiative — he is solo, and every line you add costs him a triage he didn't ask for. The one exception is the trivial in-branch fix above.
+**Only the user's yes puts a finding anywhere.** No `/slyno:quick-issue`, no `gh issue create` on your own initiative — every line you add is a triage the user didn't ask for. The one exception is the trivial in-branch fix above.
 
 ---
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stops are the code-review wait and a serious security finding. The review lives here, on your own diff, before he sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
+Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stops are the code-review wait and a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
 
 **A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
@@ -203,7 +203,7 @@ Once step 5 clears, land it clean. Every review below runs, and the code-review 
 
 **Write your own findings list before any review runs, and don't show it to anyone.** Reviews here fan out to agents; going in with no position of your own means whatever comes back becomes the answer by default. With a prior, the fan-out is a *check* against what you already believe — agreement is confirmation, and a finding you didn't predict is the one to dig into hardest, not to forward fastest.
 
-Then re-run **the findings gate** over everything the reviews return, before a word of it reaches the report. Same four questions. Expect to discard most of it: the agents cannot see reachability across the codebase, so they surface plausible shapes rather than live defects. Discarding a finding is the pass working, not the pass failing — and a withdrawal you can explain is worth more than a list he has to disprove.
+Then re-run **the findings gate** over everything the reviews return, before a word of it reaches the report. Same four questions. Expect to discard most of it: the agents cannot see reachability across the codebase, so they surface plausible shapes rather than live defects. Discarding a finding is the pass working, not the pass failing — and a withdrawal you can explain is worth more than a list the user has to disprove.
 
 1. **`/simplify`** — apply only what this build left behind (dead code, unused state, a duplicate helper) or what drifts from an existing sibling it cites by `file:line`. Everything else is taste: neither applied nor listed. While you're in the diff, two checks nothing else makes:
    - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The global `CLAUDE.md` asks it before code exists; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
@@ -229,9 +229,9 @@ One line, this shape:
 
 **Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never suggest `high` or `ultra`.**
 
-Then **wait**. He types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name each finding whose disposition is no change, and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
+Then **wait**. The user types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name each finding whose disposition is no change, and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
 
-**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change; say so and move on. Relaying an inflated finding costs a triage he did not need; applying one silently costs him a change he never asked for.
+**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change; say so and move on. Relaying an inflated finding costs the user a triage nobody needed; applying one silently makes a change the user never asked for.
 
 ### Commit, push, open the PR
 1. **One ship commit** — remaining increment work + all review fixes together, message and attribution as in step 6 (*Phase 1*).
@@ -240,7 +240,7 @@ Then **wait**. He types the command → the review reports → you check each fi
    ```markdown
    Closes #<n>
    ```
-   The user reads the issue and the diff; anything you restate from the issue is a third copy he has to reconcile. Add **one** band, and only for a real deviation — the built thing changed direction or took a vastly different approach from what the issue described:
+   The user reads the issue and the diff; anything you restate from the issue is a third copy the user has to reconcile. Add **one** band, and only for a real deviation — the built thing changed direction or took a vastly different approach from what the issue described:
    ```markdown
    ## Deviation
    <what the issue said, what got built instead, why — a line or two>

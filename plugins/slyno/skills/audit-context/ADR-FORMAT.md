@@ -62,4 +62,4 @@ Each fails the refactor test, and each is the shape a stale ADR actually takes:
 - Parameter naming, folder layout, which tests a class gets.
 - How a dependency reaches its consumer.
 
-**None of that moves to `CLAUDE.md` either unless the user stated it.** An invented convention has no home — it gets deleted. `CLAUDE.md` is for rules he gave, not rules you noticed.
+**None of that moves to `CLAUDE.md` either unless the user stated it.** An invented convention has no home — it gets deleted. `CLAUDE.md` is for rules the user gave, not rules you noticed.
