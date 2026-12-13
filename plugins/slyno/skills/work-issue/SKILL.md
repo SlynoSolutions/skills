@@ -195,9 +195,9 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs, and the code-review suggestion is answered, before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stops are the code-review wait and a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
+Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
 
-**A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review suggestion are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
+**A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review run are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
 
 **Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes.
 
@@ -213,25 +213,21 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 4. **Tests where they warrant it** — complex/branching logic, calculations, state, security, data integrity. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
 5. **Re-shoot what a fix touched.** A review fix in a view or view model gets its screens re-shot in the project's harness and sent — the user approves on those, never by re-testing.
 6. **Re-read the tests a fix touched.** A review fix that changes a signature, a dependency, or what a method reads gets its backing tests read again, not just re-run — a test that still passes can still be testing the old shape.
-7. **Suggest `/code-review`** when the diff warrants it, except in a draft-loop repo. See below. What survived the findings gate waits for the report.
+7. **Run `/code-review medium` in a subagent** when the diff changes logic in code, except in a draft-loop repo. See below. What survived the findings gate waits for the report.
 
-### The code-review suggestion
+### The code-review run
 
-`/code-review` is user-invocable only — you can't run it, you **suggest** it. It goes here, immediately before the commit, so whatever survives folds into the one commit instead of forcing a second.
+It runs here, immediately before the commit, so whatever survives folds into the one commit instead of forcing a second.
 
-**Never suggest `--fix`.** It applies every finding before anyone has looked at one, which is why a review used to change the tree every single time. Without it the findings come back as a report and get triaged — and the reviewer is worth triaging, because it reads the diff and nothing else: it cannot see the contract, so it re-litigates decisions already made, and past `high` it is explicitly trading precision for coverage.
+**Run it when the diff changes logic in code** — branching, calculations, state, async/concurrency, data access — at any size; a one-line change can carry a real bug. Docs, infra and non-code files never trigger it.
 
-**Suggest when any one holds:** more than ~100 production lines, more than 4 files, or the diff carries real logic — branching, calculations, state, async/concurrency, data access. **Otherwise say nothing and commit.** Wiring, config, wording, layout, a mechanical change: a suggestion on every build is a suggestion the user stops reading.
+**One fresh `general-purpose` agent** (Agent tool), prompted to run `/code-review medium` on the branch diff, change nothing, and return its findings verbatim. Never a fork — a fork inherits the build's reasoning, and the review is worth having because it doesn't. `/code-review` fans out to its own reviewers, so the wrapper is that one agent, never a hand-rolled fan-out.
 
-One line, this shape:
+**Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never `high` or `ultra`, and never `--fix`** — it applies every finding before anyone has looked at one. The reviewer reads the diff and nothing else: it cannot see the contract, so it re-litigates decisions already made.
 
-> \<size + what kind of code, one clause\>. Suggest `/code-review medium` before I commit — or say "go" and I'll open the PR.
+The turn doesn't stop for it. Its findings go through **the findings gate**: fix each survivor that is trivial and in the diff, re-shoot any screen and re-read any test a fix touched, and give each applied fix one line in the report; every other survivor rides the report with its disposition. A dropped finding is never reported. The review runs once per branch.
 
-**Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never suggest `high` or `ultra`.**
-
-Then **wait**. The user types the command → the review reports → you check each finding against the code and the contract, fix what survives, re-shoot any screen and re-read any test a fix touched, and name each finding whose disposition is no change, and why → you pick up at the commit below. "go" → commit now. Nothing else stalls here, and you never run the review pass twice.
-
-**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change; say so and move on. Relaying an inflated finding costs the user a triage nobody needed; applying one silently makes a change the user never asked for.
+**A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change.
 
 ### Commit, push, open the PR
 1. **One ship commit** — remaining increment work + all review fixes together, message and attribution as in step 6 (*Phase 1*).
@@ -269,7 +265,7 @@ Green/pending → hand off. Failing → fix the named checks first; don't hand o
 - **Stopped at** — on a hand-back, the wait it stopped for and each screenshot's path.
 - **Blockers asked**, each with its answer.
 - **Logged questions**, each tagged with the contract id it came from — plain when the contract has none.
-- **Findings** that survived the gate, numbered, each with its recommended disposition, ending in a question answerable with a number.
+- **Findings** that survived the gate, from every review — numbered, most severe first, one line each naming what's wrong and its `file:line`, never raw JSON, each with its recommended disposition (fix now, tree item, new tree, finding issue), so the user can answer "fix 1, 3".
 
 A section with nothing in it is omitted.
 
