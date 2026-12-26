@@ -197,8 +197,6 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
 
-**A repo with its own `.claude/skills/pr-review/` skill runs a draft-PR review loop in CI.** There: steps 1–6 below still run, step 7 and the code-review run are skipped, the PR opens as a draft, and the `pr-review-gate` hook lets it through. Every other repo keeps the flow as written.
-
 **Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes. The one exception is the code-review run, which reviews committed work.
 
 **Write your own findings list before any review runs, and don't show it to anyone.** Reviews here fan out to agents; going in with no position of your own means whatever comes back becomes the answer by default. With a prior, the fan-out is a *check* against what you already believe — agreement is confirmation, and a finding you didn't predict is the one to dig into hardest, not to forward fastest.
@@ -213,7 +211,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 4. **Tests where they warrant it** — complex/branching logic, calculations, state, security, data integrity. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
 5. **Re-shoot what a fix touched.** A review fix in a view or view model gets its screens re-shot in the project's harness and sent — the user approves on those, never by re-testing.
 6. **Re-read the tests a fix touched.** A review fix that changes a signature, a dependency, or what a method reads gets its backing tests read again, not just re-run — a test that still passes can still be testing the old shape.
-7. **Run `/code-review medium` in a subagent** when the diff changes logic in code, except in a draft-loop repo. See below. What survived the findings gate waits for the report.
+7. **Run `/code-review medium` in a subagent** when the diff changes logic in code. See below. What survived the findings gate waits for the report.
 
 ### The code-review run
 
@@ -248,7 +246,6 @@ The turn doesn't stop for it. Its findings go through **the findings gate**: fix
    ```bash
    gh pr create --title "<concise title>" --body-file <scratchpad path>
    ```
-   In a draft-loop repo add `--draft` — the CI review reworks it until clear and marks it ready.
 
 **Spike opt-out:** if the user calls it a throwaway spike, stop at push (branch on the remote, no PR) and hand them the branch name. Default is a PR.
 
@@ -257,7 +254,7 @@ Surface CI state once:
 ```bash
 gh pr checks <pr_number>
 ```
-Green/pending → hand off. Failing → fix the named checks first; don't hand over a red PR. A draft skips CI, so a draft-loop hand-off says the draft is open and the review loop is running.
+Green/pending → hand off. Failing → fix the named checks first; don't hand over a red PR.
 
 **The report is the hand-off, and the caller owns what happens to it** — an issue's caller updates the issue, a conversation reads it as chat. It is also handed back when the loop stops short: a scope stop, a spike, an abandoned run.
 
