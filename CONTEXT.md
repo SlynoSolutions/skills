@@ -11,7 +11,7 @@ The durable decision-tree file for one goal, `<repo>/.claude/trees/<slug>.md`, d
 _Avoid_: "Open" as a state (say Item, Question, Tentative or Parked)
 
 **Goal**:
-The one-sentence smallest outcome a tree ships, never widened.
+The one-sentence smallest outcome a tree ships or a fleet run builds toward, never widened.
 
 **Item**:
 One unit of work toward the goal: one issue, one PR, one branch.
@@ -70,7 +70,7 @@ The build's hand-off: the PR, blockers asked, logged questions and surviving fin
 The closest existing implementation of the same kind in the same layer, cited `file:line`.
 
 **Fleet run**:
-Two or more build loops launched by one go, each in its own subagent, ending in one report.
+Two or more build loops launched by one go toward one goal, each in its own subagent.
 
 **Lane**:
 Builds in a fleet run that run one after another; lanes run side by side.
@@ -78,8 +78,11 @@ Builds in a fleet run that run one after another; lanes run side by side.
 **Stack**:
 A lane where each build branches from the one before it and its PR targets that branch.
 
+**Outlined build**:
+A build in a fleet run with no `ready` issue behind it; its aim, files, check and open items are written in the scope message.
+
 **Scope message**:
-The one message before a fleet run launches, naming its builds, lanes, deviations and wording to approve.
+The one message before a fleet run launches, naming its goal, builds, lanes, merge order, deviations, wording to approve and what is left out.
 
 ### Capture
 
@@ -112,7 +115,7 @@ An idea not yet planned.
 - A landed issue carries `ready`; the issue body and its **Tree comment** together are the **Contract**
 - The **Build loop** builds one **Contract** in one or more **Increments**, each shown in the **Harness**
 - A **Deviation** from the **Contract** stops the build at the **Approach gate**
-- A **Fleet run** runs one **Build loop** per issue, or per build split from a described scope, in one or more **Lanes**; its **Scope message** settles each **Deviation** and each **Tentative** string before launch
+- A **Fleet run** has one **Goal** and runs one **Build loop** per build, in one or more **Lanes**; nothing launches before the user's go to its **Scope message**, which settles each **Deviation** and each **Outlined build**'s open items
 - Each **Finding** gets one **Disposition**; a **Parked** node carries its **Disposition** until **Landing**
 
 ## Example dialogue
