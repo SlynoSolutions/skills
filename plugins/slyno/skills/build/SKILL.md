@@ -121,7 +121,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
    - **Ask nothing.** Presentation is the builder's to decide, and each call it made is listed in the hand-back. Stop and hand back on a capability the contract does not name (work-issue's *The boundary*, its list written into the brief), a contract line that cannot be built as written, a change that outgrows the contract, or a conflict with an ADR. Never invent a fix.
    - Run the build's check, and say what was exercised and what was not.
    - Commit locally. Nothing is pushed: no branch push, no PR, no review.
-5. **The hand-back** — the worktree's path, the branch and the commit; the files changed; each precedent matched; the check's output; each presentation call made; each user-read string written; and, when it stopped, what it stopped at.
+5. **The hand-back** — the worktree's path, the branch and the commit; the files changed; each precedent matched; the check's result and totals, with any failure in full; each presentation call made; each user-read string written; and, when it stopped, what it stopped at.
 
 **You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent (Agent tool, never the builder), told the worktree, the branch, the contract and the check. It runs the check, drives the project's harness, saves each render, and hands back pass or fail for each line of the contract, what was exercised and what was not, and each render's path. Verifiers take turns at a single-instance harness. Open only the renders you send the user.
 
