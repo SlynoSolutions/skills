@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build toward a goal — an area, a set of issues or a described piece of work — as one build or many, each worked through to a PR by a subagent. It states the goal, surveys what reaches it (planned issues, issues still rough, work no issue covers), posts one scope message, and launches nothing until the user says go. Builds run in parallel or stacked, builders never ask the user, each PR is reported as it opens, and the user's reaction starts the next round. Use when the user asks to build an area, a goal or several issues at once, to fan work out to subagents, or asks what to build next. Use as `/slyno:build` (suggest a goal), `/slyno:build <goal or area>`, or `/slyno:build <number> <number> ...`.
+description: Build toward a goal — an area, a set of issues or a described piece of work — as one build or many, each worked through to a PR by a subagent. It states the goal, surveys what reaches it (planned issues, issues still rough, work no issue covers), posts one scope message, and launches nothing until the user says go. Builds run in parallel or stacked, builders never ask the user, each PR is reported as it opens, and the user's reaction starts the next round. Use when the user asks to build an area, a goal or several issues at once, or to fan work out to subagents. Use as `/slyno:build` (suggest a goal), `/slyno:build <goal or area>`, or `/slyno:build <number> <number> ...`.
 user-invocable: true
 arguments: a goal or area, or issue numbers (optional)
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Agent, SendMessage, Skill
@@ -10,13 +10,15 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Agent, Se
 
 You are the orchestrator. You state the goal, survey what reaches it, brief the builders, check their work and open the PRs. You write no feature code.
 
-**A run is one goal, the builds that reach it, and one go.** The build loop is still `/slyno:work-issue`'s — one piece of work, one branch, one PR. This file holds only what a run adds: the goal, the survey, the scope message, the lanes, and how a run reports.
+**A run is one goal, the builds that reach it, and one go.** A build is still one piece of work, one branch, one PR, held to `/slyno:work-issue`'s review and findings gates. This file holds only what a run adds: the goal, the survey, the scope message, the lanes, and how a run reports.
 
 **Nothing launches before go.** However this skill was reached — typed, or picked up from what the user asked for — no agent, branch or worktree exists until the user answers the scope message. Loading this skill authorizes nothing.
 
 **Why the shape.** Builders finish at different times. Questions that arrive as each one finishes interleave, and a one-word answer lands on the wrong one. So what a build needs decided is settled or shown before launch, a builder never asks the user, and you keep one question open at a time.
 
-**Models.** Builders and reviewers run as `model: "opus"`, `effort: "medium"`, unless the project's `CLAUDE.md` names another. The orchestrator runs on the session's model.
+**Models.** Builders, verifiers and reviewers run as `model: "opus"`, `effort: "medium"`, unless the project's `CLAUDE.md` or the user names another. The orchestrator runs on the session's model.
+
+**Load `/slyno:work-issue` (Skill tool) before the survey — as a reference, not a run.** This file names the sections it uses: *Preflight*, *The boundary*, *The code-review run*, *The findings gate*, *Commit, push, open the PR* and *Hand off*. Its entries, gates and stops do not run here, and no builder loads it.
 
 ---
 
@@ -107,21 +109,28 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 ## Phase 4 — The run
 
-**One builder per build**, a fresh agent (Agent tool) in its own worktree — except a lane whose harness is bound to the main checkout, which builds there. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open — or, in a queue, has stopped.
+**One builder per build**, a fresh agent (Agent tool) in its own worktree — except a lane whose harness is bound to the main checkout, which builds there. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open — or, in a queue, has stopped.
 
-**The brief** carries the contract, the branch to start from, the approved wording, the accepted deviations and open-item calls verbatim — the user's own words where they exist — and these rules:
-- **A planned build:** run `/slyno:work-issue <n>` as its builder. The contract is the issue plus what this brief carries.
-- **An outlined build:** follow `/slyno:quick-code`'s *Build — the one loop*. The scope message's entry is the approach the user said go to; quick-code's gate is already passed, and its "say go" line is skipped.
-- **Ask nothing.** Wherever work-issue would wait for the user — the approach gate, the scope stop, a capability the brief does not settle, the ADR gate — stop there and hand back work-issue's report with *Stopped at*. Presentation is the builder's to decide, and each call it made is listed in the hand-back.
-- Show it in the project's harness, save each render, and say what was exercised and what was not.
-- Commit locally and stop after work-issue's Phase 2 step 6. Nothing is pushed: no branch push, no PR, no code-review run.
+**The brief is the builder's whole instruction.** A builder loads no skill — not `/slyno:work-issue`, not `/slyno:quick-code`. Write it in this order:
+
+1. **Start** — its first command, never `/slyno:sync-default`: `git fetch origin`, then `git switch -c <branch> origin/<base>`, where the base is the default branch or the branch it stacks on.
+2. **The contract** — a planned build: the issue, read with its `<!-- tree -->` comment (`gh issue view <n> --json title,body,comments`) and built whatever its blocked-by links say. An outlined build: its entry in the scope message. Either way the approved wording, the accepted deviations and the open-item calls, verbatim — the user's own words where they exist.
+3. **Where things are** — the files the survey opened, the closest existing implementation of each new shape as `file:line`, and the `CLAUDE.md` sections and ADRs the build falls under.
+4. **The rules:**
+   - Build the least that satisfies the contract, and match the precedent named.
+   - **Ask nothing.** Presentation is the builder's to decide, and each call it made is listed in the hand-back. Stop and hand back on a capability the contract does not name (work-issue's *The boundary*, its list written into the brief), a contract line that cannot be built as written, a change that outgrows the contract, or a conflict with an ADR. Never invent a fix.
+   - Run the build's check, and say what was exercised and what was not.
+   - Commit locally. Nothing is pushed: no branch push, no PR, no review.
+5. **The hand-back** — the worktree's path, the branch and the commit; the files changed; each precedent matched; the check's output; each presentation call made; each user-read string written; and, when it stopped, what it stopped at.
+
+**You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent (Agent tool, never the builder), told the worktree, the branch, the contract and the check. It runs the check, drives the project's harness, saves each render, and hands back pass or fail for each line of the contract, what was exercised and what was not, and each render's path. Verifiers take turns at a single-instance harness. Open only the renders you send the user.
 
 **A hand-back is a report, never an approval.** For each build that finished:
 1. Read the diff against its base and the contract yourself.
-2. Verify it yourself — read the renders, run the build's check — whatever the builder reported.
-3. Run work-issue's *code-review run* — a fresh agent, told which branch, base and worktree to review.
-4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; re-shoot any screen a fix touched. A fix to a build others stack on is merged up into each of them.
-5. Push, then open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. A planned build's body is `Closes #<n>`, with a `## Deviation` band only for a deviation the go accepted. An outlined build's is quick-code's full body, ending `Part of #<n>` when an issue is behind it. A stacked PR's body ends with one line naming the PR that merges before it.
+2. Launch its verifier, whatever the builder reported. A fail goes back to the same builder, then to a verifier again.
+3. Run work-issue's *code-review run* — a fresh agent, told which branch, base and worktree to review. It runs beside the verifier.
+4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix to a build others stack on is merged up into each of them.
+5. Push, then open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. A planned build's body is `Closes #<n>`, with a `## Deviation` band only for a deviation the go accepted. An outlined build's is a full body, since nothing else describes the change — `## What & why`, then `## Decisions made mid-build`, `## Breaking changes` and `## Migration` where there is one — ending `Part of #<n>` when an issue is behind it. A stacked PR's body ends with one line naming the PR that merges before it.
 6. `gh pr checks <pr_number>` — a red PR is fixed before it is reported.
 7. **Report the PR as it opens**, in one short block: the URL with its issue number or letter, its renders, what was exercised, what only the user can check, the calls its builder made, and any wording waiting on a yes.
 
@@ -152,5 +161,7 @@ A section with nothing in it is omitted.
 **The run's memory is the issues.** Offer once, in the report, to write the decisions and what is left to the issues they belong to, and to log what has no issue with `/slyno:quick-issue`. Nothing is written before the yes.
 
 **A stacked PR merges only once it targets the default branch.** When the user says the PR under it has merged, point the next one at the default branch (`gh pr edit <n> --base <default branch>`) and merge the default branch into it — never rebase — before anything else.
+
+**A build's worktree is removed once its PR has merged** (`git worktree remove <path>`).
 
 Then the questions still queued, **one per message**, recommendation first, starting in the report's own message. An answer to a stopped build resumes its builder under the same rules, then the builds held behind it.
