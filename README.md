@@ -21,7 +21,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`plan`](#plan) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
 | Building | [`work-issue`](#work-issue) | The build loop, from a `ready` issue to PR |
-| Building | [`build`](#build) | A goal at a time: two or more builds in one run, to PRs |
+| Building | [`build`](#build) | A goal at a time: one build or many in one run, to PRs |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`audit-conventions`](#audit-conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
@@ -66,7 +66,7 @@ The build loop, and the only one — grill the decisions code can't answer per i
 
 ### build
 
-Build toward a goal — an area, a set of issues or a described piece of work — as two or more builds worked through to PRs by subagents. It drafts the goal in one sentence, or asks when there is nothing to draft it from. It surveys what reaches the goal: `ready` issues are checked cold, issues still rough and work no issue covers are outlined with their open items and the call each will take, and what cannot be built is left out with its fix. One scope message shows the goal, the builds, the lanes they run in, the merge order, the deviations, the wording to approve and what is left out, and nothing launches until you say go. Each build then runs in its own subagent on work-issue's loop, in parallel from the default branch or stacked on the build it needs, with no question reaching you mid-run. Each PR is reported as it opens, and your reaction is the next round. A final report gives the merge order, the builds that stopped and what is left of the goal. One build goes to `work-issue` or `quick-code`.
+Build toward a goal — an area, a set of issues or a described piece of work — as one build or many, each worked through to a PR by a subagent. It drafts the goal in one sentence, or asks when there is nothing to draft it from. It surveys what reaches the goal: `ready` issues are checked cold, issues still rough and work no issue covers are outlined with their open items and the call each will take, and what cannot be built is left out with its fix. One scope message shows the goal, the builds, the lanes they run in, the merge order, the deviations, the wording to approve and what is left out, and nothing launches until you say go. Each build then runs in its own subagent on work-issue's loop, in parallel from the default branch or stacked on the build it needs, with no question reaching you mid-run. Each PR is reported as it opens, and your reaction is the next round. A final report gives the merge order, the builds that stopped and what is left of the goal. The run is the same for one build or a hundred.
 
 **Usage:**
 - `/slyno:build` — suggest a goal from the conversation or the open issues

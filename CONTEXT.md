@@ -70,7 +70,7 @@ The build's hand-off: the PR, blockers asked, logged questions and surviving fin
 The closest existing implementation of the same kind in the same layer, cited `file:line`.
 
 **Fleet run**:
-Two or more build loops launched by one go toward one goal, each in its own subagent.
+One or more build loops launched by one go toward one goal, each in its own subagent.
 
 **Lane**:
 Builds in a fleet run that run one after another; lanes run side by side.

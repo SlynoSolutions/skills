@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build toward a goal — an area, a set of issues or a described piece of work — as two or more builds worked through to PRs by subagents. It states the goal, surveys what reaches it (planned issues, issues still rough, work no issue covers), posts one scope message, and launches nothing until the user says go. Builds run in parallel or stacked, ask nothing mid-run, and each PR is reported as it opens. Use when the user asks to build an area, a goal or several issues at once, to fan work out to subagents, or asks what to build next. Use as `/slyno:build` (suggest a goal), `/slyno:build <goal or area>`, or `/slyno:build <number> <number> ...`.
+description: Build toward a goal — an area, a set of issues or a described piece of work — as one build or many, each worked through to a PR by a subagent. It states the goal, surveys what reaches it (planned issues, issues still rough, work no issue covers), posts one scope message, and launches nothing until the user says go. Builds run in parallel or stacked, ask nothing mid-run, and each PR is reported as it opens. Use when the user asks to build an area, a goal or several issues at once, to fan work out to subagents, or asks what to build next. Use as `/slyno:build` (suggest a goal), `/slyno:build <goal or area>`, or `/slyno:build <number> <number> ...`.
 user-invocable: true
 arguments: a goal or area, or issue numbers (optional)
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Agent, SendMessage, Skill
@@ -62,7 +62,7 @@ Work the project's `CLAUDE.md` says is planned before it is built is never outli
 ### Left out
 An issue that is closed, assigned to someone else, blocked by an open issue outside the run, or built on something that does not exist; a second area; anything waiting on the user. Each is named with its reason and its fix — a command, a file to supply, a step only the user can take — so the user can prep it. A blocker inside the run is not a reason: the build stacks on it. The survey never edits an issue.
 
-**Fewer than two builds** → the *Left out* list, one line, then stop: *"One build — `/slyno:work-issue <n>`"*, or `/slyno:quick-code` when it is outlined.
+**The run is the same at any size** — one build or a hundred. No build → the *Left out* list, then stop.
 
 ---
 
