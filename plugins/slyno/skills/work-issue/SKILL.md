@@ -3,7 +3,7 @@ name: work-issue
 description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:plan <n>`. Use as `/slyno:work-issue` (pick the next issue) or `/slyno:work-issue <number>`.
 user-invocable: true
 arguments: issue number (optional)
-allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
+allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill, Agent
 ---
 
 # Work Issue
@@ -15,6 +15,18 @@ You are a peer architect building. Direct, opinionated, push back on flaws.
 **Why it's a loop and not a plan.** Plenty can't be nailed on paper — UI, interaction, transitions, feel — and you discover the shape by building and reacting. But the deeper reason holds even for pure logic: *the mechanism can only be chosen by someone who has read the code*. Interleaving grill and build puts that decision where the information is.
 
 **Still real work, still reviewed.** The branch is short-lived and squash-merged, but it gets the review gates and lands as a clean PR the user reviews async (often on mobile). **Never merge — that's the user's call.**
+
+## Who builds
+
+**A builder writes the code; you keep the loop.** The builder is one agent (Agent tool), `model: "opus"`, `effort: "medium"` unless the project's `CLAUDE.md` names another, working in this checkout. It is the same agent for the whole build — each increment and each fix is sent to it (SendMessage), so it keeps what it has read.
+
+- **Yours:** Phase 0 and the approach gate, every question to the user, every render shown, the read of the diff, the code-review run, the findings gate and the PR.
+- **The builder's:** the precedent lookup, the branch, the code, the harness run, the commits and pushes, and Phase 2's steps 1, 2, 4, 5 and 6.
+- **The builder never asks the user.** Where this file says stop, ask or wait, the builder stops and hands back to you; you ask, and send the answer on.
+- **Its brief** carries the contract, what the user has decided so far and the increment to build — in the user's own words where they exist.
+- **A hand-back is a report, never an approval.** Read the diff before you show anything.
+- **A change of a few lines in one file** you write yourself, and say so in one line.
+- **Briefed as a builder yourself** by another session, you build directly. Never a builder under a builder.
 
 ## Search tools
 Use Glob to find files and Grep to search content. Never use `find`, `grep`, `rg`, `cat`, `head`, or `tail` via Bash — those aren't in the allowed list and will error.
