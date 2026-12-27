@@ -70,10 +70,13 @@ The build's hand-off: the PR, blockers asked, logged questions and surviving fin
 The closest existing implementation of the same kind in the same layer, cited `file:line`.
 
 **Fleet run**:
-Several build loops launched by one go, each in its own subagent, ending in one report.
+Two or more build loops launched by one go, each in its own subagent, ending in one report.
 
 **Lane**:
-A queue of builds in a fleet run that share a file or a single-instance resource, run one after another.
+Builds in a fleet run that run one after another; lanes run side by side.
+
+**Stack**:
+A lane where each build branches from the one before it and its PR targets that branch.
 
 **Scope message**:
 The one message before a fleet run launches, naming its builds, lanes, deviations and wording to approve.

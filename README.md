@@ -21,7 +21,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`plan`](#plan) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
 | Building | [`work-issue`](#work-issue) | The build loop, from a `ready` issue to PR |
-| Building | [`work-fleet`](#work-fleet) | Several builds in one run, from issues or a described scope |
+| Building | [`work-fleet`](#work-fleet) | An area at a time: two or more builds in one run, to PRs |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`audit-conventions`](#audit-conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
@@ -66,12 +66,12 @@ The build loop, and the only one — grill the decisions code can't answer per i
 
 ### work-fleet
 
-Several builds in one run — `ready` issues by default, or a scope you describe, which it splits into builds itself. It checks each one cold, posts one scope message — the builds, the lanes they run in, the deviations, the wording still to approve, what is left out — and waits for go. Each build then runs in its own subagent on work-issue's loop, with no question reaching you mid-run. Every PR targets the default branch, never another PR. One report at the end lists the PRs and the builds that stopped, and the stopped ones are asked one at a time.
+An area at a time — two or more builds queued in one run and worked through to PRs. Name issues, or name an area or goal ("finish payments", "build world 2") and it gathers the issues that cover it and splits the rest into builds itself. It checks each one cold, posts one scope message — the builds, the lanes they run in, the merge order, the deviations, the wording still to approve, what is left out — and waits for go. Each build then runs in its own subagent on work-issue's loop, in parallel from the default branch or stacked on the build it needs, with no question reaching you mid-run. One report at the end lists the PRs, the order to merge them and the builds that stopped, and the stopped ones are asked one at a time. One build isn't a fleet — that's `work-issue` or `quick-code`.
 
 **Usage:**
 - `/slyno:work-fleet` — every buildable `ready` issue
 - `/slyno:work-fleet <number> <number> ...` — those issues
-- `/slyno:work-fleet <what to build>` — a described run
+- `/slyno:work-fleet <area or goal>` — gather the area's issues and split out the rest
 
 ### quick-code
 
