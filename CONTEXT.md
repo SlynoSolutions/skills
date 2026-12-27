@@ -69,6 +69,15 @@ The build's hand-off: the PR, blockers asked, logged questions and surviving fin
 **Precedent**:
 The closest existing implementation of the same kind in the same layer, cited `file:line`.
 
+**Fleet run**:
+Several build loops launched by one go, each in its own subagent, ending in one report.
+
+**Lane**:
+A queue of builds in a fleet run that share a file or a single-instance resource, run one after another.
+
+**Scope message**:
+The one message before a fleet run launches, naming its issues, lanes, deviations and wording to approve.
+
 ### Capture
 
 **Finding**:
@@ -100,6 +109,7 @@ An idea not yet planned.
 - A landed issue carries `ready`; the issue body and its **Tree comment** together are the **Contract**
 - The **Build loop** builds one **Contract** in one or more **Increments**, each shown in the **Harness**
 - A **Deviation** from the **Contract** stops the build at the **Approach gate**
+- A **Fleet run** runs one **Build loop** per issue in one or more **Lanes**; its **Scope message** settles each **Deviation** and each **Tentative** string before launch
 - Each **Finding** gets one **Disposition**; a **Parked** node carries its **Disposition** until **Landing**
 
 ## Example dialogue

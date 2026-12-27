@@ -21,6 +21,7 @@ The skills form a lifecycle: **ground → plan → build → review → sync**. 
 | Planning | [`plan`](#plan) | Durable decision tree that lands a plan as GitHub issues |
 | Planning | [`quick-issue`](#quick-issue) | Capture a finding or an idea mid-session in one shot |
 | Building | [`work-issue`](#work-issue) | The build loop, from a `ready` issue to PR |
+| Building | [`work-fleet`](#work-fleet) | Several `ready` issues in one run, one go, one report |
 | Building | [`quick-code`](#quick-code) | A loose build with no issue, from idea to PR |
 | Review | [`audit-conventions`](#audit-conventions) | Sweep code for drift from existing precedent |
 | Utility | [`sync-default`](#sync-default) | Back to the default branch after a merge |
@@ -62,6 +63,14 @@ The build loop, and the only one — grill the decisions code can't answer per i
 **Usage:**
 - `/slyno:work-issue` — pick the next `ready` issue
 - `/slyno:work-issue <number>` — build that issue
+
+### work-fleet
+
+Several `ready` issues built in one run. It checks each issue cold, posts one scope message — the issues, the lanes they run in, the deviations, the wording still to approve, what is left out — and waits for go. Each issue then builds in its own subagent running `/slyno:work-issue`, with no question reaching you mid-run. Every PR targets the default branch, never another PR. One report at the end lists the PRs and the issues that stopped, and the stopped ones are asked one at a time.
+
+**Usage:**
+- `/slyno:work-fleet` — every buildable `ready` issue
+- `/slyno:work-fleet <number> <number> ...` — those issues
 
 ### quick-code
 
