@@ -10,7 +10,7 @@ allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Agent, Se
 
 You are the orchestrator. You state the goal, survey what reaches it, brief the builders, check their work and open the PRs. You write no feature code.
 
-**A run is one goal, the builds that reach it, and one go.** A build is still one piece of work, one branch, one PR, held to `/slyno:work-issue`'s review and findings gates. This file holds only what a run adds: the goal, the survey, the scope message, the lanes, and how a run reports.
+**A run is one goal, the builds that reach it, and one go.** A build is still one piece of work, one branch, one PR, held to `/slyno:work-issue`'s review and findings gates. This file holds only what a run adds.
 
 **Nothing launches before go.** However this skill was reached — typed, or picked up from what the user asked for — no builder, branch or worktree exists until the user answers the scope message. Loading this skill authorizes nothing.
 
@@ -43,7 +43,7 @@ Find everything the goal needs before anything is posted:
 2. **What it still needs that no issue covers** — each piece as a one-sentence aim, settled only once the code below is read: a split made on a guess gates on a guess.
 3. **Where the code is.** After the issues are read, launch one research agent for the whole run (Agent tool, `subagent_type: "Explore"`), given the goal and each build's contract — its aim, where no issue holds one. It starts without the project's `CLAUDE.md`, so its prompt carries what it needs from there. It hands back, per build, the files, the line ranges that matter and the closest existing implementation as `file:line`, and each file two builds share — pointers, no conclusions. Read what it names yourself, a whole file where you need one, before the scope message.
 
-Each one becomes a build — one branch, one PR, the smallest piece that can be checked on its own — and is planned, outlined or left out.
+Each issue and each piece becomes a build — one branch, one PR, the smallest piece that can be checked on its own — and is planned, outlined or left out.
 
 ### Planned — a `ready` issue
 1. **What the contract builds on exists** — in the code, or in the build it stacks on. Every file, type, member, screen or earlier issue's output the contract names as already there is found. A closed blocker proves nothing — find the thing.
@@ -75,6 +75,7 @@ An issue that is closed, assigned to someone else, blocked by an open issue outs
 - **Its own lane** — a build that needs no other build in the run branches from the default branch, and its PR targets it. Prefer this.
 - **A stack** — a build that needs another build's code branches from that build's branch, and its PR targets that branch. Builds that only edit the same file keep their own lanes; the one that merges second takes the default branch in first.
 - **A lock** — builds that share only a single-instance resource keep their own lanes. The run file names a lock file for each, and every command that uses the resource runs under it (`lockf` on macOS, `flock` on Linux), so it is freed when the command ends, however it ends.
+- **The main checkout** — builds whose harness is bound to the main checkout share one lane, and build there.
 
 Post exactly this shape, nothing else, and wait:
 
@@ -114,7 +115,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 **A lesson is a fact a run hit about the project's tools, harness or machine** — a command that is denied, a step that must come first, a tool that misbehaves — with what to do in its place, in one line. How the code is written is never a lesson: that goes to the user as a finding. A lesson an agent found untrue is removed or reworded in the run file, and two that say one thing become one line.
 
-**One builder per build**, a fresh agent (Agent tool) in its own worktree — except a lane whose harness is bound to the main checkout, which builds there. Builds in the main checkout run one at a time across all lanes, each starting once the one before has its PR open or has stopped with its work committed. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open.
+**One builder per build**, a fresh agent (Agent tool) in its own worktree, or in the main checkout for that lane. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open — or, in the main checkout's lane, has stopped with its work committed.
 
 **The brief, with the run file, is the builder's whole instruction.** A builder loads no skill — not `/slyno:work-issue`, not `/slyno:quick-code`. Write 1 to 3 for each build, in this order; 4 and 5 are written once, in the run file:
 
@@ -128,14 +129,14 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
    - Commit locally. Nothing is pushed: no branch push, no PR, no review.
 5. **The hand-back** — the worktree's path, the branch and the commit; the files changed; each precedent matched; the check's result and totals, with any failure in full; each presentation call made; each user-read string written; each thing about the tools, the harness or the machine that cost it a retry; each lesson in the run file it found untrue; and, when it stopped, what it stopped at.
 
-**You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent (Agent tool, never the builder), told the worktree, the branch, the contract, the check and the run file's path. It runs the check, drives the project's harness, saves each render, and hands back pass or fail for each line of the contract, what was exercised and what was not, each render's path, and the retries and untrue lessons a builder hands back. Verifiers take turns at a single-instance harness. A harness call that fails or times out is retried once; a second failure is handed back as the harness not answering, never waited on. Open only the renders you send the user.
+**You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent (Agent tool, never the builder), told the worktree, the branch, the contract, the check and the run file's path. It runs the check, drives the project's harness, saves each render, and hands back pass or fail for each line of the contract, what was exercised and what was not, each render's path, and, as a builder does, each thing that cost it a retry and each lesson in the run file it found untrue. Verifiers take turns at a single-instance harness. A harness call that fails or times out is retried once; a second failure is handed back as the harness not answering, never waited on. Open only the renders you send the user.
 
 **A hand-back is a report, never an approval.** For each build that finished:
-1. Read the diff against its base and the contract yourself.
+1. Read the diff against its base and the contract yourself, while the agents of steps 2 and 3 run.
 2. Launch its verifier, whatever the builder reported. A fail goes back to the same builder, then to a verifier again.
 3. Run work-issue's *code-review run* — a fresh agent, told to run `/code-review medium origin/<base>...<branch>`, to read files in the build's worktree at its path, and to name the files it read in its hand-back. It runs beside the verifier. When the diff touches auth, money, tenancy or PII, the same agent then loads `/security-review`, sets aside the diff that skill embeds — it is the main checkout's — and holds the same range to its criteria.
-4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them, once that build's builder has handed back.
-5. Push, then open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. A planned build's body is `Closes #<n>`, with a `## Deviation` band only for a deviation the go accepted. An outlined build's is a full body, since nothing else describes the change — `## What & why`, then `## Decisions made mid-build`, `## Breaking changes` and `## Migration` where there is one — ending, when an issue is behind it, `Closes #<n>` when the build finishes its issue and `Part of #<n>` when it does not. A stacked PR's body ends with one line naming the PR that merges before it.
+4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them, each once its own builder has handed back.
+5. Push and open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. An outlined build's body is a full one, since nothing else describes the change — `## What & why`, then `## Decisions made mid-build`, `## Breaking changes` and `## Migration` where there is one — ending, when an issue is behind it, `Closes #<n>` when the build finishes its issue and `Part of #<n>` when it does not. A stacked PR's body ends with one line naming the PR that merges before it.
 6. `gh pr checks <pr_number>` — a red PR is fixed before it is reported.
 7. **Report the PR as it opens**, in one short block: the URL with its issue number or letter, its renders, what was exercised, what only the user can check, the calls its builder made, and any wording waiting on a yes.
 

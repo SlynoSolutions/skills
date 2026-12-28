@@ -70,7 +70,7 @@ The build's hand-off: the PR, blockers asked, logged questions and surviving fin
 The closest existing implementation of the same kind in the same layer, cited `file:line`.
 
 **Fleet run**:
-One or more build loops launched by one go toward one goal, each in its own subagent.
+One or more builds launched by one go toward one goal, each built by its own subagent from a brief.
 
 **Lane**:
 Builds in a fleet run that run one after another; lanes run side by side.
@@ -79,7 +79,7 @@ Builds in a fleet run that run one after another; lanes run side by side.
 A lane where each build branches from the one before it and its PR targets that branch.
 
 **Outlined build**:
-A build in a fleet run with no `ready` issue behind it; its aim, files, check and open items are written in the scope message.
+A build in a fleet run with no `ready` issue behind it, or one whose contract still has a decision open; its aim, files, check and open items are written in the scope message.
 
 **Scope message**:
 The one message before a fleet run launches, naming its goal, builds, lanes, merge order, deviations, wording to approve and what is left out.
@@ -115,7 +115,7 @@ An idea not yet planned.
 - A landed issue carries `ready`; the issue body and its **Tree comment** together are the **Contract**
 - The **Build loop** builds one **Contract** in one or more **Increments**, each shown in the **Harness**
 - A **Deviation** from the **Contract** stops the build at the **Approach gate**
-- A **Fleet run** has one **Goal** and runs one **Build loop** per build, in one or more **Lanes**; nothing launches before the user's go to its **Scope message**, which settles each **Deviation** and each **Outlined build**'s open items
+- A **Fleet run** has one **Goal** and one or more builds, in one or more **Lanes**; no builder launches before the user's go to its **Scope message**, which settles each **Deviation** and each **Outlined build**'s open items
 - Each **Finding** gets one **Disposition**; a **Parked** node carries its **Disposition** until **Landing**
 
 ## Example dialogue
