@@ -79,7 +79,7 @@ Builds in a run that run one after another; lanes run side by side.
 A lane where each build branches from the one before it and its PR targets that branch.
 
 **Outlined build**:
-A build in a run with no `ready` issue behind it, or one whose contract still has a decision open; its aim, files, check and open items are written in the scope message.
+A build in a run with no `ready` issue behind it, or one whose contract still has a decision open; its aim, files, check, open items and wording are written in the scope message.
 
 **Scope message**:
 The one message before a run launches, naming its goal, builds, lanes, merge order, deviations, wording to approve and what is left out.
@@ -115,7 +115,7 @@ An idea not yet planned.
 - A landed issue carries `ready`; the issue body and its **Tree comment** together are the **Contract**
 - The **Build loop** builds one **Contract** in one or more **Increments**, each shown in the **Harness**
 - A **Deviation** from the **Contract** stops the build at the **Approach gate**
-- A **Run** has one **Goal** and one or more builds, in one or more **Lanes**; no builder launches before the user's go to its **Scope message**, which settles each **Deviation** and each **Outlined build**'s open items
+- A **Run** has one **Goal** and one or more builds, in one or more **Lanes**; no builder launches before the user's go to its **Scope message**, which settles each **Deviation**, each **Outlined build**'s open items and all wording known by then
 - Each **Finding** gets one **Disposition**; a **Parked** node carries its **Disposition** until **Landing**
 
 ## Example dialogue

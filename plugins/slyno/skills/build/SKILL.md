@@ -58,7 +58,8 @@ The contract is written here and shown in the scope message:
 
 1. **Its aim** in one sentence, **the files** it adds or changes, and **its check** — the command, or the verifier's harness run, that shows it works.
 2. **Its open items** — each decision the issue or the goal leaves open, beside the call the run will make. Go accepts every call; the user's reply changes any of them.
-3. **Surface**, as above.
+3. **Its wording** — the proposed text of each string a user will read that the aim already calls for, with the strings that sit beside it on its screen.
+4. **Surface**, as above.
 
 Work the project's `CLAUDE.md` says is planned before it is built is never outlined. It is left out with `/slyno:plan <n>`.
 
@@ -77,6 +78,8 @@ An issue that is closed, assigned to someone else, blocked by an open issue outs
 - **A lock** — builds that share only a single-instance resource keep their own lanes. The run file names a lock file for each, and every command that uses the resource runs under it (`lockf` on macOS, `flock` on Linux), so it is freed when the command ends, however it ends.
 - **The main checkout** — builds whose harness is bound to the main checkout share one lane, and build there.
 
+**Every question the survey can see is in this message**, with the call the run will make, so the builds run uninterrupted after go. A question that comes up later is one the survey could not have known.
+
 Post exactly this shape, nothing else, and wait:
 
 > **Goal:** \<one sentence\>
@@ -86,16 +89,16 @@ Post exactly this shape, nothing else, and wait:
 > **Outlined:** B — \<files\>, checked by \<check\>; open: \<item → the call\>
 > **Merge order:** #\<n\>, then #\<n\>; B any time
 > **Deviations:** #\<n\> — \<the contract's line, what gets built instead\>
-> **Wording to approve first:** #\<n\> (\<count\> strings)
+> **Wording:** #\<n\>, \<screen\> — "\<proposed text\>" (beside "\<the strings next to it\>")
 > **Left out:** #\<n\> — \<reason, and its fix\>
 >
 > Go = \<exactly what this launches\>
 
-A build with no issue takes a letter. Each outlined build has its own *Outlined* line. A line with nothing in it is omitted.
+A build with no issue takes a letter. Each outlined build has its own *Outlined* line, and each string its own *Wording* line. A line with nothing in it is omitted.
 
-- **"go"** takes the run as posted, with its deviations and its open-item calls.
+- **"go"** takes the run as posted, with its deviations, its open-item calls and its wording.
 - **Numbers and letters** trim it to those builds ("go 12, B"). A trim that drops a build another one needs re-posts the message.
-- **An answer to an open item** changes that call, and the run launches.
+- **An answer to an open item, or new text for a string,** changes that call or string, and the run launches.
 - **A reworded goal** is surveyed again and the message re-posted.
 - Anything else re-opens it.
 
@@ -103,9 +106,9 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 ## Phase 3 — Wording
 
-**A planned build's Tentative strings are approved before its builder starts.** One build per message, as work-issue's wording question: each string's proposed text, the strings beside it, and the screen where a user reads it. The answer is the text that ships.
+**Wording known before launch is approved by go** — a planned build's Tentative strings and an outlined build's proposed ones. The approved text goes into the brief word for word, and is the text that ships.
 
-**An outlined build's strings are approved on the built screen.** Its builder lists every user-read string it wrote. The PR opens as a draft (`gh pr create --draft`), its report shows each string on its render, and the user's yes marks it ready (`gh pr ready`). A planned build whose wording the user wants to see on the screen takes this path too.
+**A string the builder had to add is approved on the built screen.** Its builder lists every user-read string it wrote. Where one was not approved, the PR opens as a draft (`gh pr create --draft`), its report shows that string on its render, and the user's yes marks it ready (`gh pr ready`). A string the user wants to see on the screen first takes this path too.
 
 ---
 
