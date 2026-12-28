@@ -93,7 +93,7 @@ Post exactly this shape, nothing else, and wait:
 A build with no issue takes a letter. Each outlined build has its own *Outlined* line. A line with nothing in it is omitted.
 
 - **"go"** takes the run as posted, with its deviations and its open-item calls.
-- **Numbers and letters** trim it ("go 12, B").
+- **Numbers and letters** trim it to those builds ("go 12, B"). A trim that drops a build another one needs re-posts the message.
 - **An answer to an open item** changes that call, and the run launches.
 - **A reworded goal** is surveyed again and the message re-posted.
 - Anything else re-opens it.
@@ -114,7 +114,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 **A lesson is a fact a run hit about the project's tools, harness or machine** — a command that is denied, a step that must come first, a tool that misbehaves — with what to do in its place, in one line. How the code is written is never a lesson: that goes to the user as a finding. A lesson an agent found untrue is removed or reworded in the run file, and two that say one thing become one line.
 
-**One builder per build**, a fresh agent (Agent tool) in its own worktree — except a lane whose harness is bound to the main checkout, which builds there. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open.
+**One builder per build**, a fresh agent (Agent tool) in its own worktree — except a lane whose harness is bound to the main checkout, which builds there. Builds in the main checkout run one at a time across all lanes, each starting once the one before has its PR open or has stopped with its work committed. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open.
 
 **The brief, with the run file, is the builder's whole instruction.** A builder loads no skill — not `/slyno:work-issue`, not `/slyno:quick-code`. Write 1 to 3 for each build, in this order; 4 and 5 are written once, in the run file:
 
@@ -134,7 +134,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 1. Read the diff against its base and the contract yourself.
 2. Launch its verifier, whatever the builder reported. A fail goes back to the same builder, then to a verifier again.
 3. Run work-issue's *code-review run* — a fresh agent, told to run `/code-review medium origin/<base>...<branch>`, to read files in the build's worktree at its path, and to name the files it read in its hand-back. It runs beside the verifier. When the diff touches auth, money, tenancy or PII, the same agent then loads `/security-review`, sets aside the diff that skill embeds — it is the main checkout's — and holds the same range to its criteria.
-4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them.
+4. Take everything through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them, once that build's builder has handed back.
 5. Push, then open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. A planned build's body is `Closes #<n>`, with a `## Deviation` band only for a deviation the go accepted. An outlined build's is a full body, since nothing else describes the change — `## What & why`, then `## Decisions made mid-build`, `## Breaking changes` and `## Migration` where there is one — ending, when an issue is behind it, `Closes #<n>` when the build finishes its issue and `Part of #<n>` when it does not. A stacked PR's body ends with one line naming the PR that merges before it.
 6. `gh pr checks <pr_number>` — a red PR is fixed before it is reported.
 7. **Report the PR as it opens**, in one short block: the URL with its issue number or letter, its renders, what was exercised, what only the user can check, the calls its builder made, and any wording waiting on a yes.
