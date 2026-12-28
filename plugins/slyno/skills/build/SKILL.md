@@ -145,6 +145,8 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 **One open question at a time.** A stopped build, a decision a finished build raises, wording on a draft — each is yours to ask, naming its build, recommendation first. While one is open the rest queue, and the open one is repeated in one line — its build, the question, its options — at the end of each message until it is answered. A stopped build holds the builds stacked on it and no others.
 
+**A question about how something looks comes with a picture of each option**, in the scope message too — a render where it is built, a mock-up made by an agent where it is not.
+
 **A wake-up that brings no hand-back gets one line** naming what is still running, and nothing else, not even the open question.
 
 **The user's reaction is the next round.**
@@ -159,6 +161,8 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 - **A note outside the goal** is said to be outside it in one line. It is built, or logged with `/slyno:quick-issue`, on the user's word.
 
 Merge only where the project's `CLAUDE.md` has the orchestrator merge — a stack from the bottom up. Otherwise never. **A merge can wait on the user's approval, and the whole run waits with it.** So each `gh pr merge` is a command of its own, never chained to another and never inside a script, and it is issued only once every agent that can start has been launched.
+
+**A conflict resolved by hand makes a version nobody has checked.** Resolve it line by line, never by taking one side for the whole merge (`-X ours`, `-X theirs`). When it touched code, a verifier then checks what both sides changed there, on the merged commit, before the PR merges.
 
 ---
 
@@ -189,7 +193,7 @@ A section with nothing in it is omitted.
    - `git merge -s ours <squash>` — records the squash; its changes are already here.
    - `git merge origin/<default branch>` — whatever merged after it.
 
-   `-s ours` is for the squash commit alone: on any other commit it discards work. A conflict in the other three is a real one, and is resolved.
+   `-s ours` is for the squash commit alone: on any other commit it discards work. A conflict in the other three is a real one, resolved and checked as in Phase 4.
 3. Push, then read its checks (`gh pr checks <n>`); a red one is fixed before it is said to be ready to merge.
 
 **A build's worktree is removed once its PR has merged** (`git worktree remove <path>`).
