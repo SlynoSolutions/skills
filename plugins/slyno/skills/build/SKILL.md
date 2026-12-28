@@ -168,6 +168,8 @@ Merge only where the project's `CLAUDE.md` has the orchestrator merge — a stac
 
 ## Phase 5 — The report
 
+**PRs that pass alone can break together.** When the run has more than one PR, before the report a verifier merges every one still open onto the latest default branch, in merge order, in a throwaway worktree that is never pushed, and runs the project's build and tests there. When all have merged, it checks the default branch itself. A failure goes back to the builder whose change caused it. The report gives the result and the order it holds for.
+
 **The run's lessons go to the project.** When the run file's lessons differ from `docs/build-lessons.md`, open one PR off the default branch that changes only that file, and name it in the report. Make it in a worktree of its own.
 
 One message, when every lane is empty:
