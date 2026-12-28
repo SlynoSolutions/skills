@@ -148,8 +148,14 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 **A wake-up that brings no hand-back gets one line** naming what is still running, and nothing else, not even the open question.
 
 **The user's reaction is the next round.**
-- **A reaction to something in the run** — how it looks, reads or behaves — is the next build. Reply with how the note was read, what is building and its lane, and launch. On an open PR it lands on that PR; on a merged one it is a follow-up build.
-- **A new capability** (work-issue's *The boundary*), **or a question**, is discussed. A build that comes out of it waits for go.
+- **A reaction, or an instruction to add something, is its own go**, at any point in the run and a new capability included. Launch it, and reply with how the note was read, which build each part went to, and its lane. A note with several parts is split, and each part goes where its work is:
+  - **A build not started yet** — into its brief.
+  - **A build still being built** — to its builder (SendMessage), naming the contract line it replaces.
+  - **A build being checked, or with an open PR** — to the builder that built it, on the same branch; a text change you make yourself. Its verifier then checks what changed, on the new commit, before the PR opens or merges.
+  - **A merged build, or no build in the run** — a new builder in its own lane, from the default branch.
+  - **Work that needs code a running build is still writing** — a new build stacked on that one, started when its PR opens.
+- **What an addition leaves open is asked in the same reply**, its new wording included. The builder works meanwhile, and the answer is sent to it.
+- **A question, or a note that does not say what to build,** is discussed. A build that comes out of it waits for go.
 - **A note outside the goal** is said to be outside it in one line. It is built, or logged with `/slyno:quick-issue`, on the user's word.
 
 Merge only where the project's `CLAUDE.md` has the orchestrator merge — a stack from the bottom up. Otherwise never. **A merge can wait on the user's approval, and the whole run waits with it.** So each `gh pr merge` is a command of its own, never chained to another and never inside a script, and it is issued only once every agent that can start has been launched.
