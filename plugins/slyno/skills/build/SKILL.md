@@ -141,7 +141,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 **One open question at a time.** A stopped build, a decision a finished build raises, wording on a draft — each is yours to ask, naming its build, recommendation first. While one is open the rest queue, and the open one is repeated in one line — its build, the question, its options — at the end of each message until it is answered. A stopped build holds the builds stacked on it and no others.
 
-**A wake-up that brings no hand-back gets one line** naming what is still running, and nothing else.
+**A wake-up that brings no hand-back gets one line** naming what is still running, and nothing else, not even the open question.
 
 **The user's reaction is the next round.**
 - **A reaction to something in the run** — how it looks, reads or behaves — is the next build. Reply with how the note was read, what is building and its lane, and launch. On an open PR it lands on that PR; on a merged one it is a follow-up build.
