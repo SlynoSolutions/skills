@@ -204,3 +204,5 @@ A section with nothing in it is omitted.
 **A build's worktree is removed once its PR has merged** (`git worktree remove <path>`).
 
 Then the questions still queued, **one per message**, recommendation first, starting in the report's own message. An answer to a stopped build resumes its builder under the same rules, then the builds held behind it.
+
+**A finished run ends with a clear.** Once every PR is merged or closed, no question is open and what the user wants kept is in its issue, the last message ends with: "This run is done. For the next round, `/clear`, then `/slyno:build <your notes>`." It never asks for more notes in this session. While a PR is open, the session stays, because its builder is still reachable for changes.
