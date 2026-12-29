@@ -127,6 +127,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 3. **Where things are** — the files the survey opened, the closest existing implementation of each new shape as `file:line`, and the `CLAUDE.md` sections and ADRs the build falls under.
 4. **The rules:**
    - Build the least that satisfies the contract, and match the precedent named.
+   - A mockup in the issue is not an exact spec — work-issue's mockup rule in *The contract*, written out.
    - **Ask nothing.** Presentation is the builder's to decide, and each call it made is listed in the hand-back. Stop and hand back on a capability the contract does not name (work-issue's *The boundary*, its list written out), a contract line that cannot be built as written, a change that outgrows the contract, or a conflict with an ADR. Never invent a fix.
    - Before working around a framework bug, search the merged PRs for it; what one tried and dropped is not tried again.
    - The builder's check is the build, the tests, and any scripted harness run that works side by side with others. A harness that is interactive, or that one build holds at a time, is the verifier's, except to fix a problem only it can show. Say what was exercised and what was not.

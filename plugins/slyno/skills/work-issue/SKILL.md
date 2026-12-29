@@ -57,6 +57,8 @@ The issue's **Definition of Done is the contract.** Every line must be satisfied
 
 **`## Approach` and `## Files` are a hypothesis you own and are expected to beat.** Read them for intent, then decide for yourself from the actual code. **If their mechanism isn't the simplest thing that satisfies the Definition of Done, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
 
+**A mockup in the issue is not an exact spec.** It shows the layout that was agreed; build it from the project's established UI patterns and components, and where the two differ, the established pattern wins. The issue's text wins over the picture. Look at it before building — `gh api <image url> > <scratchpad path>.png`, because a private repo's image needs auth.
+
 **Preflight (minimal — the branch comes later, lazily):**
 ```bash
 git rev-parse --show-toplevel
@@ -136,7 +138,7 @@ Validated by *seeing it*, not describing it. **Don't hardcode a tool — use the
 - **CLI / library / pure logic** → run it, or a quick test, and show the output.
 - **None available** → say so and describe the manual check; don't invent a harness.
 
-Attach the renders inline for the eventual PR as async-review evidence. A horizontal slice has no screen — show the tests or the call output instead.
+A horizontal slice has no screen — show the tests or the call output instead.
 
 ### 5. React and iterate
 Show, get the reaction, fold it in, next increment.
@@ -245,8 +247,6 @@ The turn doesn't stop for it. A survivor that wasn't fixed rides the report with
    <what the issue said, what got built instead, why — a line or two>
    ```
    Cleanup, renames, small refactors, a Definition of Done line met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
-
-   Attach the harness renders inline with a one-line caption each.
 4. **Open the PR ready for review** (non-draft — the user *is* the reviewer):
    ```bash
    gh pr create --title "<concise title>" --body-file <scratchpad path>
