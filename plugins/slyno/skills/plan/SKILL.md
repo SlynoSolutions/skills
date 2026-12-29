@@ -204,6 +204,7 @@ One question per turn (*A question node*). Walking items only.
 - **When answers keep rewording the aim, the item wasn't defined well enough.** Stop walking and suggest a tighter aim, or a split into two items.
 - **Depth-first** — the next question is the nearest open descendant of the one just answered, while its context is loaded.
 - **Any UI planning needs a visual** — a playground UI, an HTML mockup, a PNG. A question about how something looks is asked against its options drawn, not described. Offer multiple renders and iterate over rounds; the user takes pieces from different renders into the next one.
+- **Only the decided design is saved.** Once the user picks a layout, render it with its final wording to `trees/<slug>_<id>.png` beside the tree file, and name that file on its contract line. A later answer that changes the screen re-renders it. Rejected rounds are never saved or posted.
 - **Every question passes one pre-ask check before it goes out — always run, shown only when it fails.** *"We need to know the state and context first."*
   - **Says what exists today** — oriented per *A question node*.
   - **Researched** — if the code or a record answers it, read it and write the contract line instead (*Precedent*). Every code claim was read this session, a value in a recommended option included, or says unverified; a claim that a path is or isn't reachable names the caller or gate it traced.
@@ -245,6 +246,7 @@ One question per turn (*A question node*). Walking items only.
        gh issue create --title "<aim>" --body-file <scratchpad path> --label "<ready|planning>"
        ```
        A tree rebuilt from issue `<n>` updates it instead — `gh issue edit <n> --title "<aim>" --body-file <path>`, swapping its label. Before retrying a failed create, check for an orphan — `gh issue list --search "<exact title> in:title" --json number,title` — and skip the create if it exists.
+     - **Decided design** — an item with a saved PNG adds `--attach "<png path>#Approved design: <what it shows>"` to that command, which puts the picture at the end of the body. The issue is still created when an upload fails: check the body holds the picture, and retry with `gh issue edit <n> --attach`. An updated issue's new body keeps the picture line it already had while that design still stands.
      - **Blocked-by** — each `Needs` becomes `gh issue edit <n> --add-blocked-by <m>`.
      - **Parked filings** — run `/slyno:quick-issue` for each parked node, as a finding or an idea as dispositioned, once every issue exists. Its origin line names its item's issue — `Created while planning #<n>`; a top-level parked node names every landed issue — `Created while planning #a, #b`; with no issue to link, the origin is its context sentence.
      - **Tree comment** on every issue (*The tree comment*), once every issue exists.
@@ -255,8 +257,9 @@ One question per turn (*A question node*). Walking items only.
      - Its first line is the `<!-- tree -->` marker, then the goal with the user's words.
      - Every node nested exactly as the index, contract lines verbatim (*An item's contract*), each parked node with its disposition, unfiled until the tree lands as issues — never regrouped into a layout. *"It tried to group questions into a nice layout."*
      - An open question is marked **open**, with its *Where it is* findings beneath it.
+     - Each decided design is shown on the page.
      - Then the tree's `Rules` and `Traps`.
-6. **Delete the local file once every post succeeds** — `rm -f trees/<slug>.md`. A failed post keeps it — say which.
+6. **Delete the local file and its PNGs once every post succeeds** — `rm -f trees/<slug>.md`, with each PNG named. A failed post or upload keeps them — say which.
 7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, the URL, and that `/slyno:plan <artifact-url>` resumes it. It ends with: safe to `/clear`, then start with `/slyno:work-issue <first issue>` (or the resume command). *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body

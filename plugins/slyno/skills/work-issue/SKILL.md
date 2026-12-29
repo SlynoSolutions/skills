@@ -57,6 +57,8 @@ The issue's **Definition of Done is the contract.** Every line must be satisfied
 
 **`## Approach` and `## Files` are a hypothesis you own and are expected to beat.** Read them for intent, then decide for yourself from the actual code. **If their mechanism isn't the simplest thing that satisfies the Definition of Done, that's a deviation — post it at the approach gate below, before writing code, never in the PR body afterwards.**
 
+**A mockup in the issue is not an exact spec.** It shows the layout that was agreed; build it from the project's established UI patterns and components, and where the two differ, the established pattern wins. The issue's text wins over the picture. Look at it before building — `gh api <image url> > <scratchpad path>.png`, because a private repo's image needs auth.
+
 **Preflight (minimal — the branch comes later, lazily):**
 ```bash
 git rev-parse --show-toplevel
