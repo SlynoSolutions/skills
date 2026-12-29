@@ -147,7 +147,7 @@ Show, get the reaction, fold it in, next increment.
 - **A driver's note on wording or layout is never dropped by you** — it goes to the findings list.
 - **A fix from a review pass that changes the screen re-sends the screenshot** before the PR opens.
 
-When nothing is left to fold in, check the build against the issue. **Any deviation** — by the PR body's *Deviation* bar in Phase 2 → list each one in a line and wait for the user's ok before Phase 2. **None** → straight into Phase 2 and the PR, no stop.
+When nothing is left to fold in, check the build against the issue. **Any deviation** — by the PR body's *Deviation* bar in Phase 2 → list each one in a line and wait for the user's ok before Phase 2. **None, but a screen changed** → send its final screenshots and wait for the user's ok before Phase 2, unless they already ok'd those screens as they are. **None, and no screen changed** → straight into Phase 2 and the PR, no stop.
 
 ### 6. Commit and push the increment
 Commit per meaningful increment and push immediately — the user follows along remotely, and the branch squash-merges to one commit anyway. Match the repo's `git log` convention (`<area>: <what changed>`). No AI attribution, no co-author trailer. **Never review here** — the review pass happens once, in Phase 2, when the functionality has settled.
