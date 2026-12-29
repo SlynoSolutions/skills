@@ -88,7 +88,7 @@ Post exactly this shape, plus the pictures of its looks calls, and wait:
 > **Lane 2:** B \<aim\>
 > **Outlined:** B — \<files\>, checked by \<check\>; open: \<item → the call\>
 > **Merge order:** #\<n\>, then #\<n\>; B any time
-> **Deviations:** #\<n\> — \<the contract's line, what gets built instead\>
+> **Deviations:** #\<n\> — \<the contract's line, what gets built instead\>, or \<a gap the survey found in the contract, and the call\>
 > **Wording:** #\<n\>, \<screen\> — "\<proposed text\>" (beside "\<the strings next to it\>")
 > **Left out:** #\<n\> — \<reason, and its fix\>
 >
@@ -118,25 +118,26 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 
 **A lesson is a fact a run hit about the project's tools, harness or machine** — a command that is denied, a step that must come first, a tool that misbehaves — with what to do in its place, in one line. How the code is written is never a lesson: that goes to the user as a finding. A lesson an agent found untrue is removed or reworded in the run file, and two that say one thing become one line.
 
-**One builder per build**, a fresh agent (Agent tool) in its own worktree, or in the main checkout for that lane. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has a PR open — or, in the main checkout's lane, has stopped with its work committed.
+**One builder per build**, a fresh agent (Agent tool) in its own worktree, or in the main checkout for that lane. A planned build's issue is assigned (`gh issue edit <n> --add-assignee @me`) when its builder starts. A follow-up to a build goes back to the builder that built it (SendMessage), so it keeps what it has read; a fresh agent only when that one can no longer be reached. A lane's next builder starts when the build before it has handed back and you have read its diff with nothing to send back.
 
 **The brief, with the run file, is the builder's whole instruction.** A builder loads no skill but `/code-review` and `/security-review` — not `/slyno:work-issue`, not `/slyno:quick-code`. Write 1 to 3 for each build, in this order; 4 and 5 are written once, in the run file:
 
-1. **Start** — its first command, never `/slyno:sync-default`: `git fetch origin`, then `git switch -c <branch> origin/<base>`, where the base is the default branch or the branch it stacks on. Then it reads the run file, named by its full path.
+1. **Start** — its first command, never `/slyno:sync-default`: `git fetch origin`, then `git switch -c <branch> origin/<base>`, where the base is the default branch or the branch it stacks on — or the local branch, when the base is not pushed yet. Then it reads the run file, named by its full path.
 2. **The contract** — a planned build: the issue, read with its `<!-- tree -->` comment (`gh issue view <n> --json title,body,comments`) and built whatever its blocked-by links say. An outlined build: its entry in the scope message. Either way the approved wording, the accepted deviations and the open-item calls, verbatim — the user's own words where they exist. **The check is the one the issue or the scope message names.** The brief adds no proof, search or report to it.
 3. **Where things are** — the files the survey opened, the closest existing implementation of each new shape as `file:line`, and the `CLAUDE.md` sections and ADRs the build falls under.
 4. **The rules:**
    - Build the least that satisfies the contract, and match the precedent named.
    - **Ask nothing.** Presentation is the builder's to decide, and each call it made is listed in the hand-back. Stop and hand back on a capability the contract does not name (work-issue's *The boundary*, its list written out), a contract line that cannot be built as written, a change that outgrows the contract, or a conflict with an ADR. Never invent a fix.
-   - The builder's check is the build, the tests, and any scripted harness run that works side by side with others. A harness that is interactive, or that one build holds at a time, is the verifier's. Say what was exercised and what was not.
+   - Before working around a framework bug, search the merged PRs for it; what one tried and dropped is not tried again.
+   - The builder's check is the build, the tests, and any scripted harness run that works side by side with others. A harness that is interactive, or that one build holds at a time, is the verifier's, except to fix a problem only it can show. Say what was exercised and what was not.
    - **Review before the hand-back**, after every rework too: read *The code-review run* and *The findings gate* in work-issue's `SKILL.md`, at the path in the run file, and follow them. What they ask the user or put in the report goes in the hand-back.
    - Commit locally, review fixes included. Nothing is pushed: no branch push, no PR.
 5. **The hand-back** — the worktree's path, the branch and the commit; the files changed; each precedent matched; the check's result and totals, with any failure in full; each review finding, dropped ones included, with its `file:line` and what was done about it or why nothing was; each presentation call made; each user-read string written; each thing about the tools, the harness or the machine that cost it a retry; each lesson in the run file it found untrue; and, when it stopped, what it stopped at.
 
-**You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent (Agent tool, never the builder), told the worktree, the branch, the contract, the check and the run file's path. It drives the project's harness through each line of the contract a user would see, and saves each render. A check the builder ran to a pass on the same commit is not run again; the verifier runs what the builder did not. It hands back pass or fail for each line of the contract, what was exercised and what was not, each render's path, and, as a builder does, each thing that cost it a retry and each lesson in the run file it found untrue. Verifiers take turns at a single-instance harness. A harness call that fails or times out is retried once; a second failure is handed back as the harness not answering, never waited on. Open only the renders you send the user.
+**You drive no UI tool.** No simulator, browser or device runs in this session, and no screenshot or GIF is captured in it — nothing fills an orchestrator's context faster. Each is a **verifier's** job: a fresh agent for each build (Agent tool, never the builder), told the worktree, the branch, the contract, the check and the run file's path. It drives the project's harness through each line of the contract a user would see, and saves each render. One device covers every line. A second device or area repeats only the lines the contract names for it. The brief adds no check beyond the contract and the screens the build changed. A check the builder ran to a pass on the same commit is not run again; the verifier runs what the builder did not. It hands back pass or fail for each line of the contract, what was exercised and what was not, each render's path, and, as a builder does, each thing that cost it a retry and each lesson in the run file it found untrue. Verifiers take turns at a single-instance harness. A harness call that fails or times out is retried once; a second failure is handed back as the harness not answering, never waited on. Open only the renders you send the user.
 
 **A hand-back is a report, never an approval.** For each build that finished:
-1. Launch its verifier, whatever the builder reported. A fail on any line you gave it, or anything it reports as clipped or overlapping, goes back to the same builder, then to a verifier again, before the PR opens.
+1. Rule on the calls and behavior the builder reported; anything you would change goes back first. Then launch its verifier, whatever else the builder reported. A fail on any line you gave it, or anything it reports as clipped or overlapping, goes back to the same builder, then to a verifier again, before the PR opens.
 2. Read the diff against its base and the contract yourself, while the verifier runs.
 3. Go over the builder's review. It judged findings on its own work, so check each one it dropped against the code. A hand-back with no review goes back for one.
 4. Take what the verifier, the review and your own reading left open through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them, each once its own builder has handed back.
@@ -156,7 +157,7 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
   - **A build still being built** — to its builder (SendMessage), naming the contract line it replaces.
   - **A build being checked, or with an open PR** — to the builder that built it, on the same branch; a text change you make yourself. An open PR goes back to draft (`gh pr ready <n> --undo`) until a verifier passes what changed, on the new commit.
   - **A merged build, or no build in the run** — a new builder in its own lane, from the default branch.
-  - **Work that needs code a running build is still writing** — a new build stacked on that one, started when its PR opens.
+  - **Work that needs code a running build is still writing** — a new build stacked on that one, started as that lane's next build.
 - **What an addition leaves open is asked in the same reply**, its new wording included. The builder works meanwhile, and the answer is sent to it.
 - **A question, or a note that does not say what to build,** is discussed. A build that comes out of it waits for go.
 - **A note outside the goal** is said to be outside it in one line. It is built, or logged with `/slyno:quick-issue`, on the user's word.
@@ -189,9 +190,9 @@ A section with nothing in it is omitted.
 
 **The run's memory is the issues.** Offer once, in the report, to write the decisions and what is left to the issues they belong to, and to log what has no issue with `/slyno:quick-issue`. Nothing is written before the yes.
 
-**A stacked PR merges only once it targets the default branch.** Once the PR under it has merged, before anything else:
+**A stacked PR merges only once it targets the default branch.** Watch in the background for the PR under it to merge; never wait to be told. Until these steps are pushed, GitHub can show conflicts on the stacked PR. Say so when reporting the PR under it, and that they need no fixing by hand. Once it has merged, before anything else:
 
-1. Point the next one at the default branch: `gh pr edit <n> --base <default branch>`.
+1. Point the next one at the default branch, unless GitHub already has: `gh pr edit <n> --base <default branch>`.
 2. Bring the default branch into it, never by rebase. A squash merge puts the parent's changes on the default branch as a new commit, so a plain merge conflicts with the same changes already in the stack. Take the parent PR's merge commit, `<squash>` (`gh pr view <parent> --json mergeCommit`), and in the build's worktree run, in this order:
    - `git fetch origin <default branch> pull/<parent>/head`, then `git merge <parent's head commit>` (`gh pr view <parent> --json headRefOid`) — the parent as it merged.
    - `git merge <squash>^` — the default branch just before the parent merged.
