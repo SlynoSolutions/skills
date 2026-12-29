@@ -195,7 +195,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once per branch — when the hook blocks, never run it again; re-run `gh pr create` instead.
+Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once — when the hook blocks, never run it again; re-run `gh pr create` instead. Only the code-review run repeats, on later rework.
 
 **Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes. The one exception is the code-review run, which reviews committed work.
 
@@ -206,24 +206,29 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 1. **`/simplify`** — apply only what this build left behind (dead code, unused state, a duplicate helper) or what drifts from an existing sibling it cites by `file:line`. Everything else is taste: neither applied nor listed. While you're in the diff, two checks nothing else makes:
    - **Platform-first, once more** — of every piece of infrastructure this diff added, does the framework already ship it? The global `CLAUDE.md` asks it before code exists; ask it again now the code does. *"Delete this, the platform does it"* is the best finding in the pass.
    - **ADR immutability** — only when the diff touches `docs/adr/`. Any edit to an `Accepted` ADR's body is wrong; revert it and take the **ADR gate** above.
-2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. Serious / design-level → stop and surface, don't paper over.
+2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. It runs in the code-review run below. Serious / design-level → stop and surface, don't paper over.
 3. **Contract check** — every Definition of Done line satisfied, nothing built beyond it.
 4. **Tests where they warrant it** — complex/branching logic, calculations, state, security, data integrity. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
 5. **Re-shoot what a fix touched.** A review fix in a view or view model gets its screens re-shot in the project's harness and sent — the user approves on those, never by re-testing.
 6. **Re-read the tests a fix touched.** A review fix that changes a signature, a dependency, or what a method reads gets its backing tests read again, not just re-run — a test that still passes can still be testing the old shape.
-7. **Run `/code-review medium` in a subagent** when the diff changes logic in code. See below. What survived the findings gate waits for the report.
+7. **Run `/code-review medium`**, on every build. See below. What survived the findings gate waits for the report.
 
 ### The code-review run
 
-Commit the work first, so the branch diff it reviews is complete, but don't push — the review reads the local branch, and a push can start the repo's CI. Its fixes go in the ship commit below.
+**Whoever built the change runs this and owns its fixes.** `/slyno:build`'s builders follow this same section, so the review is written once, here.
 
-**Run it when the diff changes logic in code** — branching, calculations, state, async/concurrency, data access — at any size; a one-line change can carry a real bug. Docs, infra and non-code files never trigger it.
+**It runs on every build**, at any size and whatever the diff holds; a one-line change can carry a real bug.
 
-**One fresh `general-purpose` agent** (Agent tool), prompted to run `/code-review medium` on the branch diff, change nothing, and return its findings verbatim. Never a fork — a fork inherits the build's reasoning, and the review is worth having because it doesn't. `/code-review` fans out to its own reviewers, so the wrapper is that one agent, never a hand-rolled fan-out.
+1. **Commit first**, so the branch diff it reviews is complete, but don't push — the review reads the local branch, and a push can start the repo's CI.
+2. **Run `/code-review medium origin/<base>...<branch>`** yourself (Skill tool), where the base is the branch the PR targets. It reviews in a fresh agent of its own that has none of the build's reasoning, so no agent is wrapped around it. When the diff touches auth, money, tenancy or PII, run `/security-review` too.
+3. **Take every finding through the findings gate**, and fix each survivor that is trivial and in the diff. A fix that changes what the user sees, or what was already decided, is asked first.
+4. **Run the build's check again** when something was fixed, and re-shoot any screen and re-read any test a fix touched. The fixes go in the ship commit below.
+
+**Later rework that changes code is reviewed again**, before it is pushed.
 
 **Level: always `medium`.** `high` adds findings the reviewer isn't sure of. **Never `high` or `ultra`, and never `--fix`** — it applies every finding before anyone has looked at one. The reviewer reads the diff and nothing else: it cannot see the contract, so it re-litigates decisions already made.
 
-The turn doesn't stop for it. Its findings go through **the findings gate**: fix each survivor that is trivial and in the diff, re-shoot any screen and re-read any test a fix touched; every other survivor rides the report with its disposition. A dropped finding is never reported. The review runs once per branch.
+The turn doesn't stop for it. A survivor that wasn't fixed rides the report with its disposition. A dropped finding is never reported.
 
 **A finding survives if it produces a wrong result the user would see, or contradicts something already decided.** "Could be tighter" is the reviewer's taste, not a defect — its disposition is no change.
 
