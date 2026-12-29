@@ -260,7 +260,7 @@ One question per turn (*A question node*). Walking items only.
      - Each decided design is shown on the page.
      - Then the tree's `Rules` and `Traps`.
 6. **Delete the local file and its PNGs once every post succeeds** — `rm -f trees/<slug>.md`, with each PNG named. A failed post or upload keeps them — say which.
-7. **Reply** — for issues, one coverage line per id — `i4 → #12 (blocked by #11)`, `q8 → #14` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, the URL, and that `/slyno:plan <artifact-url>` resumes it. It ends with: safe to `/clear`, then start with `/slyno:work-issue <first issue>` (or the resume command). *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
+7. **Reply with a link to everything posted** — issue, parked filing, artifact or document, each by its full URL, never a bare number. For issues, one coverage line per id — `i4 → <issue url> <aim> (blocked by #11)`, `q8 → <issue url> <title>` — and that each issue builds with `/slyno:work-issue <n>`; for an artifact, that `/slyno:plan <artifact-url>` resumes it. It ends with: safe to `/clear`, then start with `/slyno:work-issue <first issue>` (or the resume command). *"This is what allows an artifact to be picked up and resumed in case we need multiple rounds."*
 
 ### The issue body
 

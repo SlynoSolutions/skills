@@ -138,7 +138,7 @@ Validated by *seeing it*, not describing it. **Don't hardcode a tool — use the
 - **CLI / library / pure logic** → run it, or a quick test, and show the output.
 - **None available** → say so and describe the manual check; don't invent a harness.
 
-Attach the renders inline for the eventual PR as async-review evidence. A horizontal slice has no screen — show the tests or the call output instead.
+A horizontal slice has no screen — show the tests or the call output instead.
 
 ### 5. React and iterate
 Show, get the reaction, fold it in, next increment.
@@ -247,8 +247,6 @@ The turn doesn't stop for it. A survivor that wasn't fixed rides the report with
    <what the issue said, what got built instead, why — a line or two>
    ```
    Cleanup, renames, small refactors, a Definition of Done line met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
-
-   Attach the harness renders inline with a one-line caption each.
 4. **Open the PR ready for review** (non-draft — the user *is* the reviewer):
    ```bash
    gh pr create --title "<concise title>" --body-file <scratchpad path>
