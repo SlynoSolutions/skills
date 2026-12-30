@@ -222,7 +222,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
 **It runs on every build**, at any size and whatever the diff holds; a one-line change can carry a real bug.
 
 1. **Commit first**, so the branch diff it reviews is complete, but don't push — the review reads the local branch, and a push can start the repo's CI.
-2. **Run `/code-review medium origin/<base>...<branch>`** yourself (Skill tool), where the base is the branch the PR targets. It reviews in a fresh agent of its own that has none of the build's reasoning, so no agent is wrapped around it. When the diff touches auth, money, tenancy or PII, run `/security-review` too.
+2. **Run `/code-review medium origin/<base>...<branch>`** yourself (Skill tool), where the base is the branch the PR targets. It reviews in a fresh agent of its own that has none of the build's reasoning, so no agent is wrapped around it. When the diff touches auth, money, tenancy or PII, also launch one fresh agent (Agent tool) that runs `/security-review` on the branch, whatever the diff's size.
 3. **Take every finding through the findings gate**, and fix each survivor that is trivial and in the diff. A fix that changes what the user sees, or what was already decided, is asked first.
 4. **Run the build's check again** when something was fixed, and re-shoot any screen and re-read any test a fix touched. The fixes go in the ship commit below.
 
