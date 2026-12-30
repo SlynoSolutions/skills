@@ -58,7 +58,7 @@ On go, follow work-issue from Phase 1 through Phase 2 and the hand-off. Four thi
 - **The contract is the approach the user said go to.** It bounds capability, the scope stop measures against it, and Phase 2's contract check reads it in place of the Definition of Done.
 - **There is no issue to deviate from**, so step 5 ends on one line instead: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
 - **The branch is a bare slug** from the target — no `<number>-` prefix, and no issue to assign.
-- **The PR body is the full body**, since nothing else describes the change. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":
+- **The PR body is the full body**, since nothing else describes the change, and takes work-issue's `## Not proven` section, by the rule there. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":
   ```markdown
   ## What & why
   <what got built and the reasoning>
