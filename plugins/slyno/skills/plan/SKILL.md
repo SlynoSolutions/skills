@@ -22,7 +22,7 @@ The user reads on a phone and answers in a word or two, so one question goes out
 - **Each item carries an `Aim:` line — one sentence naming the work, drafted like the goal.** The aim is the title of its issue and its PR, and its slug is the branch. A different concern, view or area is its own item.
 - **One item is one issue is one PR**, so the PR's `Closes #N` closes it on merge. *"keep one issue is one PR so we can say 'closes ###' and have the auto close issues on merge."* A seam — UI then API — is two items, never a PR split.
 - **Item states:** `walking` (an open question under it) → `ready` (none). There is no tree-wide status.
-- `Needs <id>.` in the item, `(needs <id>)` on its index line — landed as GitHub's blocked-by.
+- `Needs <id>.` in the item, `(needs <id>)` on its index line — landed as GitHub's blocked-by. It names an item in the tree or an existing issue (`Needs #<n>.`). **An item that must come after another says so here, never only in a comment or a message.**
 - **Never write `Open`** — it reads as *unanswered* for a question and *unbuilt* for an item. Index states are `Item`, `Question`, `Tentative`, `Parked`.
 
 ## The file
