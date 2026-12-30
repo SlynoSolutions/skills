@@ -114,8 +114,9 @@ For the decisions *this increment* forces, interview toward shared understanding
 
 ### 2. Branch at the first line of code (lazy, silent)
 **Right before your first `Edit`/`Write`** — not before. The `branch-guard` hook blocks edits on the default branch, so this is also mechanically required.
+- Run `/slyno:sync-default` first, whichever way the branch gets its name.
 - The contract names a branch → create it from the default branch and push it.
-- Otherwise → run `sync-default` first, then derive a slug from the issue title (lowercase, spaces→`-`, strip non-`[a-z0-9-]`, ~40 chars), prefixed `<number>-` (`693-booked-rename-confirm-reasons`). Create and push:
+- Otherwise → derive a slug from the issue title (lowercase, spaces→`-`, strip non-`[a-z0-9-]`, ~40 chars), prefixed `<number>-` (`693-booked-rename-confirm-reasons`). Create and push:
   ```bash
   git checkout -b <slug>
   git push -u origin <slug>
