@@ -197,7 +197,7 @@ Answer them **in the code, not from memory** — the check costs minutes and mos
 
 ## Phase 2 — Prep the PR (reviews, then PR)
 
-Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The `pr-review-gate` hook enforces it at `gh pr create`; run it proactively so fixes fold into the branch. The pass runs once — when the hook blocks, never run it again; re-run `gh pr create` instead. Only the code-review run repeats, on later rework.
+Once step 5 clears, land it clean. Every review below runs before `gh pr create`. A review skill's report never ends the turn, whatever its own instructions say about its final reply — the commit, push and PR follow in the same turn. The only stop is a serious security finding. The review lives here, on your own diff, before the user sees it. The pass runs once. Only the code-review run repeats, on later rework.
 
 **Order: review the working tree first, commit after.** Don't make a "wrap-up" commit on entering this phase — committing right before the reviews just forces a second commit+push for their fixes. The one exception is the code-review run, which reviews committed work.
 
