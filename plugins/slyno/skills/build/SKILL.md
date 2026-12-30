@@ -194,7 +194,14 @@ A section with nothing in it is omitted.
 
 **The run's memory is the issues.** Offer once, in the report, to write the decisions and what is left to the issues they belong to, and to log what has no issue with `/slyno:quick-issue`. Nothing is written before the yes.
 
-**A stacked PR merges only once it targets the default branch.** Watch in the background for the PR under it to merge; never wait to be told. Until these steps are pushed, GitHub can show conflicts on the stacked PR. Say so when reporting the PR under it, and that they need no fixing by hand. Once it has merged, before anything else:
+**Every merge gets the same cleanup, before anything else.** Watch each open PR of the run in the background, the lessons PR included; never wait to be told. When one has merged, in this order:
+
+1. Update the PR stacked on it, by the steps below.
+2. Remove its worktree: `git worktree remove <path>`, never with `--force`. A refusal means it holds uncommitted work: leave the worktree and its branches, and tell the user. A build made in the main checkout has no worktree: once no build is left in that lane, switch the checkout to the default branch.
+3. Run `git pull --ff-only` in the main checkout, only when it is on the default branch with no uncommitted change to a tracked file.
+4. Delete its local branches: `git branch -D <branch>`, only when `git rev-parse <branch>` matches the PR's `headRefOid`, then `git branch -d worktree-<the worktree's folder name>`, the branch the harness made the worktree on. A branch that does not match can hold commits the PR never had: leave it, and tell the user.
+
+**A stacked PR merges only once it targets the default branch.** Until these steps are pushed, GitHub can show conflicts on the stacked PR. Say so when reporting the PR under it, and that they need no fixing by hand. Once the PR under it has merged:
 
 1. Point the next one at the default branch, unless GitHub already has: `gh pr edit <n> --base <default branch>`.
 2. Bring the default branch into it, never by rebase. A squash merge puts the parent's changes on the default branch as a new commit, so a plain merge conflicts with the same changes already in the stack. Take the parent PR's merge commit, `<squash>` (`gh pr view <parent> --json mergeCommit`), and in the build's worktree run, in this order:
@@ -205,8 +212,6 @@ A section with nothing in it is omitted.
 
    `-s ours` is for the squash commit alone: on any other commit it discards work. A conflict in the other three is a real one, resolved and checked as in Phase 4.
 3. Push, then read its checks (`gh pr checks <n>`); a red one goes back to its builder, as in Phase 4, before it is said to be ready to merge, and once checks have run, "no CI ran" comes out of the PR body.
-
-**A build's worktree is removed once its PR has merged** (`git worktree remove <path>`).
 
 Then the questions still queued, **one per message**, recommendation first, starting in the report's own message. An answer to a stopped build resumes its builder under the same rules, then the builds held behind it.
 

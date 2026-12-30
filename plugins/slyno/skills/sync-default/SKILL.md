@@ -19,5 +19,8 @@ The user's PR has been merged.
    git fetch --prune
    git branch -vv
    ```
-   Then `git branch -D <name> <name> ...` with every `[gone]` branch written literally — no `xargs`, and plain commands (step 1). None gone → skip.
-3. Report the current branch, latest commit, and any branches deleted.
+   A `+` marks a branch checked out in a worktree, which git will not delete. For each `[gone]` one, find its path with `git worktree list` and run `git worktree remove <path>` first, never with `--force`. A refusal means it holds uncommitted work: leave the worktree and its branch.
+
+   Then `git branch -D <name> <name> ...` with every other `[gone]` branch written literally — no `xargs`, and plain commands (step 1). None gone → skip.
+3. Delete the branches the harness made for agent worktrees, listed as `worktree-agent-...`: `git branch -d <name> <name> ...`, never `-D`. Git refuses one that is checked out or not merged, and it stays. None → skip.
+4. Report the current branch, latest commit, any worktrees and branches deleted, and anything left with its reason.
