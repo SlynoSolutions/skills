@@ -128,7 +128,7 @@ For the decisions *this increment* forces, interview toward shared understanding
   ```
 
 ### 3. Build the increment
-Write it in the project's style — read the files you're touching first and match their patterns, naming, structure. (Formatting is auto-applied by the `dotnet-format-on-edit` hook; don't hand-format. The `no-code-comments` hook hard-blocks any write that adds a non-`TODO:` comment.) Keep production code clean of test-only concerns.
+Write it in the project's style — read the files you're touching first and match their patterns, naming, structure. (Formatting is auto-applied by the `dotnet-format-on-edit` hook; don't hand-format. The `no-code-comments` hook hard-blocks any write that adds a non-`TODO:` comment.) Keep production code clean of test-only concerns, and write a test only where *What earns a test* allows one.
 
 **Build the least that satisfies the Definition of Done line in front of you.** No abstraction with one implementation, no extension point nothing extends, no parameterisation nothing varies, no per-case branch where one choke point covers all cases. If a second caller shows up later, that's when the abstraction is earned.
 
@@ -177,6 +177,16 @@ Then wait. **Don't pick for the user, and never invent a fourth outcome.** Writi
 
 **Most builds touch zero ADRs.** One getting in the way is a signal: usually a **capability** slipped past the boundary, so ask about the capability first — the ADR question follows the answer. Never enumerate "the ADRs this touches" as a checklist; a forced inventory manufactures conflicts.
 
+### What earns a test
+
+**The project's own test rule wins where it has one.** Otherwise a test must do one of these:
+
+1. Cover money math, an auth or permission gate, tenant scoping, messages sent to real people, or a calculation with real branching.
+2. Walk the golden path of a step users depend on today — one test per step, at the lowest layer that runs it.
+3. Guard against a failure that takes the app down, loses data, or shows one customer's data to another.
+
+**Nothing else gets a test** — not simple saves, pass-through calls, basic field validation, screen state, wording, the framework, or a rule already tested at another layer. A test the change leaves failing this rule is deleted.
+
 ### The findings gate — surface, don't file
 
 Out-of-scope findings **accumulate; they are never filed mid-build**. A finding that blocks the current plan is built; each other one that survives the gate rides in the report (*Hand off*) with the disposition you recommend — a tree item under a named id when the contract has ids, a new tree, a finding issue, or an idea issue. **A finding whose disposition is no change is discarded and never reported.** The caller writes the rest wherever the user says.
@@ -211,7 +221,7 @@ Then re-run **the findings gate** over everything the reviews return, before a w
    - **ADR immutability** — only when the diff touches `docs/adr/`. Any edit to an `Accepted` ADR's body is wrong; revert it and take the **ADR gate** above.
 2. **`/security-review`** only when the diff touches auth/authz, money, tenancy, or PII/PHI. It runs in the code-review run below. Serious / design-level → stop and surface, don't paper over.
 3. **Contract check** — every Definition of Done line satisfied, nothing built beyond it.
-4. **Tests where they warrant it** — complex/branching logic, calculations, state, security, data integrity. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
+4. **Every test in the diff earns its place** (*What earns a test*) — add one that is missing, delete one that doesn't. Match the project's test conventions (read an existing test first). Build + tests green (`dotnet build`, `dotnet test`) — the `dotnet-verify-prepush` hook blocks the push otherwise. UI feel isn't unit-tested; the harness renders are its evidence.
 5. **Re-shoot what a fix touched.** A review fix in a view or view model gets its screens re-shot in the project's harness and sent — the user approves on those, never by re-testing.
 6. **Re-read the tests a fix touched.** A review fix that changes a signature, a dependency, or what a method reads gets its backing tests read again, not just re-run — a test that still passes can still be testing the old shape.
 7. **Run `/code-review medium`**, on every build. See below. What survived the findings gate waits for the report.
