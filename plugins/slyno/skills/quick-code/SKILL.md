@@ -3,7 +3,7 @@ name: quick-code
 description: A loose build with no issue behind it — grill, build, show, react, iterate, ship a PR. For prototypes, POCs and UI ideas you discover by building. Runs work-issue's build loop. Use as `/slyno:quick-code` (pick up the current conversation) or `/slyno:quick-code <title>` (fresh).
 user-invocable: true
 arguments: title (optional)
-allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
+allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Agent, Skill
 ---
 
 # Quick Code
@@ -58,7 +58,7 @@ On go, follow work-issue from Phase 1 through Phase 2 and the hand-off. Four thi
 - **The contract is the approach the user said go to.** It bounds capability, the scope stop measures against it, and Phase 2's contract check reads it in place of the Definition of Done.
 - **There is no issue to deviate from**, so step 5 ends on one line instead: *Looks done — say "go" to prep for a PR.* Anything other than "go" is more work first.
 - **The branch is a bare slug** from the target — no `<number>-` prefix, and no issue to assign.
-- **The PR body is the full body**, since nothing else describes the change. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":
+- **The PR body is the full body**, since nothing else describes the change, and takes work-issue's `## Not proven` section, by the rule there. Sections omitted entirely when empty — a present section is a deliberate review signal, never padded with "None":
   ```markdown
   ## What & why
   <what got built and the reasoning>
