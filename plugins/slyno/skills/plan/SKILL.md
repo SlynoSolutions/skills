@@ -277,7 +277,7 @@ No reference to other skills. Open Questions only while one rides the issue. *"T
 - `<path>` — <what changes here>
 
 ## Definition of Done
-- <a condition checkable from the branch alone, naming what proves it>
+- <a condition checkable from the branch alone, naming what proves it: a screen, a run or the code — a test only where work-issue's *What earns a test* allows one>
 
 ## Open Questions
 - **q9** <title> — **open**
