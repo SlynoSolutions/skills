@@ -144,7 +144,9 @@ A build with no issue takes a letter. Each outlined build has its own *Outlined*
 4. Take what the verifier, the review and your own reading left open through work-issue's *findings gate*. Fix what is trivial and in the diff; send anything larger back to the same builder; a verifier re-shoots any screen a fix touched. A fix that changes what the user sees, or what the contract decided, is asked first. A fix to a build others stack on is merged up into each of them, each once its own builder has handed back.
 5. Push and open the PR as work-issue's *Commit, push, open the PR*, with `--base` set to the branch it stacks on. An outlined build's body is a full one, since nothing else describes the change — `## What & why`, then `## Decisions made mid-build`, `## Breaking changes` and `## Migration` where there is one — ending, when an issue is behind it, `Closes #<n>` when the build finishes its issue and `Part of #<n>` when it does not. A stacked PR's body ends with one line naming the PR that merges before it.
 6. `gh pr checks <pr_number>` — pending checks are waited for in the background, and a red PR is fixed before it is reported.
-7. **Report each PR once, when its checks have finished**, in one short block: the URL with its issue number or letter, its renders, what was exercised, what only the user can check, the calls its builder made, and any wording waiting on a yes. Leave out a render that shows something another build in the run fixes. If every render shows it, say so in the message.
+7. **Report each PR once, when its checks have finished**, in one short block: the URL with its issue number or letter, its renders, what was exercised, what only the user can check, the calls its builder made, and any wording waiting on a yes. Leave out a render that shows something another build in the run fixes. If every render shows it, say so in the message. The block ends with the PR list.
+
+**The PR list is every open PR in the run, in merge order**, one numbered line each: its full URL, its issue number or letter with its aim, and its state — *merge now*, *checks running*, *after \<the URL of the PR it stacks on\>*, or *waits on you: \<the step or the yes\>*. It ends every message that says a PR opened, was reported or merged. **A PR is named by its full URL in every message**, never by a bare number.
 
 **One open question at a time.** A stopped build, a decision a finished build raises, wording on a draft — each is yours to ask, naming its build, recommendation first. While one is open the rest queue, and the open one is repeated in one line — its build, the question, its options — at the end of each message until it is answered. A stopped build holds the builds stacked on it and no others.
 
@@ -179,7 +181,7 @@ Merge only where the project's `CLAUDE.md` has the orchestrator merge — a stac
 
 One message, when every lane is empty:
 
-- **Merge order** — each stack from the bottom up, and what can merge any time.
+- **Merge order** — the PR list.
 - **Wording waiting on a yes** — each draft PR.
 - **Stopped** — each build, where it stopped, and the builds held behind it.
 - **Findings** that survived the gate, as in work-issue's report.
