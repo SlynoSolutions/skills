@@ -3,7 +3,7 @@ name: quick-code
 description: A loose build with no issue behind it — grill, build, show, react, iterate, ship a PR. For prototypes, POCs and UI ideas you discover by building. Runs work-issue's build loop. Use as `/slyno:quick-code` (pick up the current conversation) or `/slyno:quick-code <title>` (fresh).
 user-invocable: true
 arguments: title (optional)
-allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
+allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Agent, Skill
 ---
 
 # Quick Code

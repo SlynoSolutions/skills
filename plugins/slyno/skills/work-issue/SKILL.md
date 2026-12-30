@@ -3,7 +3,7 @@ name: work-issue
 description: The build loop from a `ready` issue — grill the decisions code can't answer, build an increment, show it in the project's harness, react, iterate, ship a PR. Auto-branches at the first line of code. A not-ready issue goes back to `/slyno:plan <n>`. Use as `/slyno:work-issue` (pick the next issue) or `/slyno:work-issue <number>`.
 user-invocable: true
 arguments: issue number (optional)
-allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Skill
+allowed-tools: Read, Grep, Glob, Write, Edit, Bash(git:*), Bash(gh:*), Bash(dotnet build:*), Bash(dotnet test:*), Bash(dotnet run:*), mcp__playwright, Agent, Skill
 ---
 
 # Work Issue
@@ -241,12 +241,21 @@ The turn doesn't stop for it. A survivor that wasn't fixed rides the report with
    ```markdown
    Closes #<n>
    ```
-   The user reads the issue and the diff; anything you restate from the issue is a third copy the user has to reconcile. Add **one** band, and only for a real deviation — the built thing changed direction or took a vastly different approach from what the issue described:
+   The user reads the issue and the diff; anything you restate from the issue is a third copy the user has to reconcile. Two sections can join it. The first is only for a real deviation — the built thing changed direction or took a vastly different approach from what the issue described:
    ```markdown
    ## Deviation
    <what the issue said, what got built instead, why — a line or two>
    ```
    Cleanup, renames, small refactors, a Definition of Done line met a slightly different way: not deviations. The diff shows those. A breaking public-interface change or a required `.sql` migration also earns a line — those are things the diff won't announce.
+
+   The second goes in any body, a full one included, when there is something to put in it. It sits above the closing lines, last where there are none:
+   ```markdown
+   ## Not proven
+   <what is untested until the user takes a step, with that step>
+   <what the contract asked to be checked, with what was checked instead>
+   <"no CI ran", with the suites that passed locally, when no CI runs on the PR>
+   ```
+   Whether CI runs is decided from the repo's CI setup, never from an empty first `gh pr checks`. None of these holds the PR.
 4. **Open the PR ready for review** (non-draft — the user *is* the reviewer):
    ```bash
    gh pr create --title "<concise title>" --body-file <scratchpad path>
@@ -259,11 +268,11 @@ Surface CI state once:
 ```bash
 gh pr checks <pr_number>
 ```
-Green/pending → hand off. Failing → fix the named checks first; don't hand over a red PR.
+Green/pending, or no CI runs on it → hand off. Failing → fix the named checks first; don't hand over a red PR.
 
 **The report is the hand-off, and the caller owns what happens to it** — an issue's caller updates the issue, a conversation reads it as chat. It is also handed back when the loop stops short: a scope stop, a spike, an abandoned run.
 
-- **The PR** — its URL, or the branch on a spike.
+- **The PR** — its URL and what its *Not proven* section says, or the branch on a spike.
 - **Stopped at** — on a hand-back, the wait it stopped for and each screenshot's path.
 - **Blockers asked**, each with its answer.
 - **Logged questions**, each tagged with the contract id it came from — plain when the contract has none.
