@@ -127,7 +127,17 @@ From q6.
 
 **A recommendation is concrete or it isn't asked** — the exact name, signature, route or path, never a description of one. "A new method that lists upcoming visits" gets a "go" and leaves the build to coin the name; `ListUpcomingAsync(int accountId, DateOnly from)` gets a "go" that decides it.
 
-**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report (*Precedent*). A node reading "killed by" or "superseded" is a deletion that didn't happen.
+**Every answer is checked against the question it answers before anything is recorded.**
+
+- **It covers the question** → record it (below).
+- **It covers part of it** → record that part and close the id; each remaining decision is a new node with a new id, `From <id>.`. When the split isn't clear, record nothing yet: say which part the answer covers, and ask for the rest or offer to split it.
+- **It doesn't fit the question, or there is a problem with it** → record nothing, say what doesn't fit, and ask for clarification. The id stays open and its question unchanged. *"I don't want to answer something that is really off the mark (happens when planning multiple things across multiple agents)."*
+
+**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.**
+
+**A question is never reworded under its id.** One that no longer fits is deleted and replaced by a new node with a new id. *"You just gave me two different q8 questions. I just answered q8."*
+
+An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report (*Precedent*). A node reading "killed by" or "superseded" is a deletion that didn't happen.
 
 **No question hides in prose.** A sub-question is its own `Questions` node, or it isn't recorded.
 
@@ -208,6 +218,7 @@ One question per turn (*A question node*). Walking items only.
 - **Every question passes one pre-ask check before it goes out — always run, shown only when it fails.** *"We need to know the state and context first."*
   - **Says what exists today** — oriented per *A question node*.
   - **Researched** — if the code or a record answers it, read it and write the contract line instead (*Precedent*). Every code claim was read this session, a value in a recommended option included, or says unverified; a claim that a path is or isn't reachable names the caller or gate it traced.
+  - **Asks one thing** — an option that decides one thing for one case and another for a second case is two questions, split before either is asked. *"I had no way to know that I was only being partially asked."*
   - **Clears the written rules** — every rule file the session loaded: global and project `CLAUDE.md`, subject conventions, `CONTEXT.md`, the ADRs. A rule covers any case its reason covers; an unclear match is tagged "near <rule>" and left to the user. An option that breaks a rule is never listed. Evidence that a rule or a decision should change is its own question, asked first.
   - **Citations go in the node's *Where it is* in the tree file, not the chat.** The chat carries plain-words orientation and the options. *"I don't need everything cited or it's way too much for me to read."*
 - **A vendor's behaviour — what its SDK or API needs, returns or means — is researched from its docs or source, linked, before it is recommended.** The user is asked intent, never vendor mechanics. *"I won't know details like that. That requires research that agents should do."*
