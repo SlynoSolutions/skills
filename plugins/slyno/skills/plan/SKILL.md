@@ -127,7 +127,13 @@ From q6.
 
 **A recommendation is concrete or it isn't asked** — the exact name, signature, route or path, never a description of one. "A new method that lists upcoming visits" gets a "go" and leaves the build to coin the name; `ListUpcomingAsync(int accountId, DateOnly from)` gets a "go" that decides it.
 
-**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer always closes its id. If it shows the question held two decisions, that is the walk's mistake, not a partial answer: say so, and ask the other as a new node with a new id, `From <id>.`.
+**Every answer is checked against the question it answers before anything is recorded.**
+
+- **It covers the question** → record it (below).
+- **It covers part of it** → record that part and close the id; each remaining decision is a new node with a new id, `From <id>.`. When the split isn't clear, record nothing yet: say which part the answer covers, and ask for the rest or offer to split it.
+- **It doesn't fit the question, or there is a problem with it** → record nothing, say what doesn't fit, and ask for clarification. The id stays open and its question unchanged. *"I don't want to answer something that is really off the mark (happens when planning multiple things across multiple agents)."*
+
+**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.**
 
 **A question is never reworded under its id.** One that no longer fits is deleted and replaced by a new node with a new id. *"You just gave me two different q8 questions. I just answered q8."*
 
