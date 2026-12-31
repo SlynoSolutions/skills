@@ -127,7 +127,11 @@ From q6.
 
 **A recommendation is concrete or it isn't asked** — the exact name, signature, route or path, never a description of one. "A new method that lists upcoming visits" gets a "go" and leaves the build to coin the name; `ListUpcomingAsync(int accountId, DateOnly from)` gets a "go" that decides it.
 
-**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report (*Precedent*). A node reading "killed by" or "superseded" is a deletion that didn't happen.
+**Answered → its decision becomes a contract line and the node is deleted, body and index line, in the same turn.** An answer that settles only part of the question still closes that id. What it leaves open is a new node with a new id, `From <id>.`, asked as its own question.
+
+**A question is never reworded under its id.** One that no longer fits is deleted and replaced by a new node with a new id. *"You just gave me two different q8 questions. I just answered q8."*
+
+An answer that kills other nodes deletes them too, each named `(killed q12)` in that turn's one-line report (*Precedent*). A node reading "killed by" or "superseded" is a deletion that didn't happen.
 
 **No question hides in prose.** A sub-question is its own `Questions` node, or it isn't recorded.
 
